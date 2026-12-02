@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deutsch 10 · Woche 2 · Üben</title>
+<title>Deutsch 10 · Lyrik · Üben</title>
 <style>
   :root{
     --green:#1E5631; --green2:#2C6C3F; --lime:#8CC63F; --light:#F1F6EE; --orange:#E07B39;
@@ -52,12 +52,16 @@
   .text li{padding-left:6px}
   .text li::marker{color:#9A9A9A;font-size:12px}
   .text li.p{margin-top:8px}
+  #ng-pick button[aria-pressed="true"],#ng-pick button[aria-pressed="true"]:hover{background:var(--green)!important;color:#fff!important;font-weight:bold}
   .text h3{margin:0 0 2px 40px;font-size:18px}
   .text .src{margin:0 0 8px 40px;font-size:12px;color:var(--grey)}
   details.card summary{cursor:pointer;font-weight:bold;color:var(--green)}
   .tip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
   .tip div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
   .tip b{display:block;color:var(--green)}
+    .poem{background:var(--cream);border:1px solid #D8CFB8;border-radius:10px;padding:10px 14px;font-size:17px;margin:10px 0;line-height:1.55}
+  .poem .src{font-size:12px;color:var(--grey);margin-top:4px}
+  h2.sub{font-size:16px;color:var(--green);margin:18px 0 0}
   footer{color:var(--grey);font-size:12px;padding:18px 16px 28px;text-align:center}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:no-preference){.opts button,.slot{transition:background .15s,border-color .15s}}
@@ -66,9 +70,9 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">Deutsch 10 · Woche 2 · freiwillig</div>
-    <h1>Üben, üben, üben</h1>
-    <p>Elsenztalschule Bammental · sofortige Rückmeldung · so oft du willst</p>
+    <div class="kicker">Deutsch 10 · Lyrik · Woche 8 und 9 · freiwillig</div>
+    <h1>Gedichte knacken</h1>
+    <p>Elsenztalschule Bammental · Übungen zu unseren Gedichten · sofortige Rückmeldung · so oft du willst</p>
   </div>
 </header>
 
@@ -76,22 +80,24 @@
   <nav role="tablist" aria-label="Übungen">
     <button role="tab" aria-selected="true" data-pane="wa">Wortarten</button>
     <button role="tab" aria-selected="false" data-pane="sg">Satzglieder</button>
-    <button role="tab" aria-selected="false" data-pane="rs">Rechtschreibung</button>
-    <button role="tab" aria-selected="false" data-pane="ko">Komma</button>
-    <button role="tab" aria-selected="false" data-pane="le">Lesen</button>
+    <button role="tab" aria-selected="false" data-pane="wz">Werkzeugkasten</button>
+    <button role="tab" aria-selected="false" data-pane="st">Stilmittel</button>
+    <button role="tab" aria-selected="false" data-pane="in">Worum geht’s?</button>
+    <button role="tab" aria-selected="false" data-pane="kw">Kleine Wörter</button>
+    <button role="tab" aria-selected="false" data-pane="ng">Neue Gedichte</button>
   </nav>
 
   <section id="pane-wa" role="tabpanel">
     <details class="card"><summary>Spickzettel: Wortarten</summary>
       <div class="tip">
         <div><b>Nomen</b>Artikelprobe: der, die, das, ein. Großschreibung.</div>
-        <div><b>Verb</b>lässt sich konjugieren: ich lese, du liest.</div>
-        <div><b>Adjektiv</b>lässt sich steigern: spät, später, am spätesten.</div>
-        <div><b>Artikel</b>Begleiter: der, die, das, ein, eine – mein, ihr (Possessivartikel).</div>
-        <div><b>Pronomen</b>steht für ein Nomen: ich, sie, es, man.</div>
-        <div><b>Präposition</b>Verhältniswort: nach, in, auf, wegen.</div>
-        <div><b>Konjunktion</b>verbindet: und, aber – weil, obwohl, dass (Nebensatz).</div>
-        <div><b>Adverb</b>Umstand: heute, nachts, oft, dort.</div>
+        <div><b>Verb</b>lässt sich konjugieren: ich wohne, du wohnst. Auch Hilfs- und Modalverben (würde, könnte).</div>
+        <div><b>Adjektiv</b>lässt sich steigern oder vor ein Nomen stellen: heiter, der heitere Tag.</div>
+        <div><b>Artikel</b>Begleiter: der, die, das, ein, eine, kein.</div>
+        <div><b>Pronomen</b>steht für ein Nomen oder begleitet es: ich, sie, man, sich – mein, ihr (Possessivpronomen).</div>
+        <div><b>Präposition</b>Verhältniswort: hinter, mit, in, um, nach.</div>
+        <div><b>Konjunktion</b>verbindet: und, denn, aber – wenn, weil, als, ob (Nebensatz).</div>
+        <div><b>Adverb</b>Umstand: drüben, schließlich, nebenan, einmal.</div>
       </div>
     </details>
     <div class="card" id="wa"></div>
@@ -105,109 +111,274 @@
         <div><b>Adverbiale der Zeit</b>Wann? Wie lange?</div><div><b>Adverbiale des Ortes</b>Wo? Wohin?</div>
         <div><b>Adverbiale des Grundes</b>Warum?</div><div><b>Adverbiale der Art</b>Wie?</div>
       </div>
+      <p class="muted">Tipp: Mach die Umstellprobe. Was beim Umstellen zusammenbleibt, ist ein Satzglied.</p>
     </details>
     <div class="card" id="sg"></div>
   </section>
 
-  <section id="pane-rs" role="tabpanel" hidden>
-    <details class="card"><summary>Spickzettel: Rechtschreibstrategien</summary>
+  <section id="pane-wz" role="tabpanel" hidden>
+    <details class="card"><summary>Spickzettel: Werkzeugkasten (AB 2)</summary>
       <div class="tip">
-        <div><b>Verlängern</b>Tag → Tage: Jetzt hörst du das g.</div>
-        <div><b>Ableiten</b>häufig → Haufen: ä/äu kommt von a/au.</div>
-        <div><b>Zerlegen</b>Pausen|hof: Teile einzeln prüfen.</div>
-        <div><b>Großschreibung</b>Artikel davor? Endung -ung, -heit, -keit? Dann groß.</div>
+        <div><b>Vers · Strophe</b>Vers = Zeile im Gedicht. Strophe = Versgruppe, dazwischen eine Leerzeile.</div>
+        <div><b>Reimschema</b>aabb Paarreim · abab Kreuzreim · abba umarmender Reim · aaaa Haufenreim</div>
+        <div><b>Metrum</b>Trochäus Xx: HIN-ter EI-nes · Jambus xX: die LUFT ging DURCH</div>
+        <div><b>Sprecher</b>lyrisches Ich (spricht von sich) oder neutraler Sprecher (erzählt von außen). Nie der Autor!</div>
       </div>
     </details>
-    <div class="card" id="rs"></div>
+    <div class="card" id="wz"></div>
   </section>
 
-  <section id="pane-ko" role="tabpanel" hidden>
-    <details class="card"><summary>Spickzettel: Kommaregeln</summary>
+  <section id="pane-st" role="tabpanel" hidden>
+    <details class="card"><summary>Spickzettel: sieben Stilmittel (AB 5)</summary>
       <div class="tip">
-        <div><b>Nebensatz</b>weil, obwohl, dass, wenn, wer … – das Verb steht am Ende. Komma davor oder danach.</div>
-        <div><b>Aufzählung</b>Komma zwischen den Teilen – aber nicht vor „und“ oder „oder“.</div>
-        <div><b>Gegensatz</b>Vor „aber“, „sondern“, „doch“ steht ein Komma.</div>
+        <div><b>Metapher</b>übertragene Bedeutung, ohne „wie“</div>
+        <div><b>Vergleich</b>mit „wie“ oder „als ob“</div>
+        <div><b>Personifikation</b>Dinge oder Natur handeln wie Menschen</div>
+        <div><b>Symbol</b>ein Gegenstand steht für eine Idee</div>
+        <div><b>Ironie</b>man meint etwas anderes, als man sagt</div>
+        <div><b>Anapher</b>Verse beginnen mit demselben Wort</div>
+        <div><b>Alliteration</b>Wörter beginnen mit demselben Laut</div>
+      </div>
+      <p class="muted">Voller Punkt: In V. … verwendet das Gedicht ein(e) … : „…“. Das wirkt …, weil …</p>
+    </details>
+    <h2 class="sub">1 · Welches Stilmittel ist das?</h2>
+    <div class="card" id="st1"></div>
+    <h2 class="sub">2 · Welche Wirkung passt?</h2>
+    <div class="card" id="st2"></div>
+  </section>
+
+  <section id="pane-in" role="tabpanel" hidden>
+    <details class="card"><summary>Spickzettel: Thema, Sprecher, Aufruf</summary>
+      <div class="tip">
+        <div><b>Thema</b>Worum geht es im Ganzen? Nicht nur ein Detail.</div>
+        <div><b>Beleg</b>Zitat in Anführungszeichen mit Versangabe (V. 3).</div>
+        <div><b>Aufruf</b>Imperativ oder Ausruf, kurz, mit „!“, passt zu genau dieser Strophe.</div>
       </div>
     </details>
-    <div class="card" id="ko"></div>
+    <div class="card" id="in"></div>
   </section>
 
-  <section id="pane-le" role="tabpanel" hidden>
-    <div class="text" id="le-text"></div>
-    <div class="card" id="le"></div>
+  <section id="pane-kw" role="tabpanel" hidden>
+    <details class="card"><summary>Spickzettel: Modus, Pronomen, Konjunktion</summary>
+      <div class="tip">
+        <div><b>Indikativ</b>Wirklichkeit: Man verreist.</div>
+        <div><b>Konjunktiv II</b>Wunsch, Vorstellung: man würde, müßte, könnte, wäre.</div>
+        <div><b>Imperativ</b>Aufforderung: Verreise!</div>
+        <div><b>„man“</b>allgemein, gilt für alle, wirkt unpersönlich. „ich“ wirkt persönlich, „du“ spricht direkt an.</div>
+        <div><b>Konjunktion</b>„doch“ = Gegensatz (trotzdem) · „denn“ = Grund · „als ob“ = Vergleich, nur Schein</div>
+      </div>
+    </details>
+    <h2 class="sub">1 · Welcher Modus?</h2>
+    <div class="card" id="kw1"></div>
+    <h2 class="sub">2 · Was bewirkt das kleine Wort?</h2>
+    <div class="card" id="kw2"></div>
+  </section>
+  <section id="pane-ng" role="tabpanel" hidden>
+    <div class="card"><b>Training wie in der KÜ:</b> Such dir ein Gedicht aus, lies es zweimal und bearbeite dann alle Aufgaben dazu. Den Werkzeugkasten und die Stilmittel-Seite aus deinem Dossier darfst du benutzen.</div>
+    <div class="opts" id="ng-pick"></div>
+    <div class="text" id="ng-text"></div>
+    <div class="card" id="ng"></div>
   </section>
 </main>
 
-<footer>Deutsch Klasse 10 · Elsenztalschule Bammental · Woche 2 · Es werden keine Daten gespeichert.</footer>
+<footer>Deutsch Klasse 10 · Elsenztalschule Bammental · Lyrik, Woche 8 und 9 · Gedichte im Reiter „Neue Gedichte“ sind gemeinfrei · Es werden keine Daten gespeichert.</footer>
 
 <script>
 // ---------------- Daten ----------------
+// Gedichte: Heinz Erhardt „Die Made“ · Erich Kästner „Sachliche Romanze“ · Mascha Kaléko „Einmal sollte man“ · Eichendorff „Mondnacht“ · Storm „Die Stadt“
 const WA_OPTS = ['Nomen','Verb','Adjektiv','Artikel','Pronomen','Präposition','Konjunktion','Adverb'];
 const WA = [
-  {s:'Rund 30 Prozent legen ihr Handy [nachts] zu spät weg.', a:'Adverb', w:'„nachts“ ist eine Zeitangabe ohne Artikel – ein Adverb, deshalb klein.'},
-  {s:'Viele schauen aufs Handy, [obwohl] sie lernen wollen.', a:'Konjunktion', w:'„obwohl“ leitet einen Nebensatz ein – eine (unterordnende) Konjunktion.'},
-  {s:'Die [Jugendlichen] geben ihre Handys im Sekretariat ab.', a:'Nomen', w:'Artikelprobe: die Jugendlichen. Ein nominalisiertes Adjektiv ist ein Nomen.'},
-  {s:'Die Schülerzeitung hat einen [deutlichen] Kommentar geschrieben.', a:'Adjektiv', w:'Steigerung: deutlich, deutlicher – ein Adjektiv (hier als Attribut).'},
-  {s:'Erst [nach] der letzten Stunde gibt es die Geräte zurück.', a:'Präposition', w:'„nach“ steht vor „der letzten Stunde“ und bestimmt den Fall – eine Präposition.'},
-  {s:'Selin will die Aktion einmal im Monat [wiederholen].', a:'Verb', w:'Konjugieren: ich wiederhole, du wiederholst – ein Verb (hier im Infinitiv).'},
-  {s:'Lina sagt, [sie] bekomme in einer Minute mit, was los ist.', a:'Pronomen', w:'„sie“ steht für Lina – ein Personalpronomen.'},
-  {s:'Die Zehntklässler dürfen [ihr] Handy behalten.', a:'Artikel', w:'„ihr“ begleitet das Nomen „Handy“ – ein Possessivartikel.'},
-  {s:'Die Programme liefern [manchmal] falsche Angaben.', a:'Adverb', w:'„manchmal“ sagt, wie oft – ein Adverb.'},
-  {s:'Das [Lesen] auf Papier ist für viele entspannter.', a:'Nomen', w:'„das Lesen“: Mit Artikel wird das Verb zum Nomen – deshalb groß.'},
-  {s:'Viele Clips sind stark verkürzt, [und] die Quelle ist oft unklar.', a:'Konjunktion', w:'„und“ verbindet zwei Hauptsätze – eine (nebenordnende) Konjunktion.'},
-  {s:'In der Pause spielten [die] Jugendlichen Karten.', a:'Artikel', w:'„die“ begleitet das Nomen „Jugendlichen“ – ein bestimmter Artikel.'},
+  {s:'Hinter eines Baumes Rinde [wohnt] die Made mit dem Kinde.', a:'Verb', w:'Konjugieren: ich wohne, du wohnst – ein Verb.'},
+  {s:'Hinter eines Baumes [Rinde] wohnt die Made mit dem Kinde.', a:'Nomen', w:'Artikelprobe: die Rinde – ein Nomen.'},
+  {s:'[Hinter] eines Baumes Rinde wohnt die Made.', a:'Präposition', w:'„hinter“ gibt ein Verhältnis (Ort) an und steht vor einem Nomen – eine Präposition.'},
+  {s:'Sie ist Witwe, [denn] der Gatte fiel vom Blatte.', a:'Konjunktion', w:'„denn“ verbindet zwei Hauptsätze und nennt einen Grund – eine (nebenordnende) Konjunktion.'},
+  {s:'Drüben gibt es [frischen] Kohl.', a:'Adjektiv', w:'Der Kohl ist frisch, frischer … – ein Adjektiv (hier als Attribut).'},
+  {s:'[Drüben] gibt es frischen Kohl.', a:'Adverb', w:'„drüben“ sagt, wo – ein Adverb (ohne Artikel, nicht steigerbar).'},
+  {s:'Denn schon kam [ein] bunter Specht.', a:'Artikel', w:'„ein“ begleitet „Specht“ – ein unbestimmter Artikel.'},
+  {s:'Made junior aber [schlich] hinterdrein.', a:'Verb', w:'schleichen, schlich, geschlichen – ein Verb im Präteritum.'},
+  {s:'Kam [ihre] Liebe plötzlich abhanden.', a:'Pronomen', w:'„ihre“ zeigt, wem die Liebe gehört – ein Possessivpronomen.'},
+  {s:'Sie waren traurig, betrugen sich [heiter].', a:'Adjektiv', w:'heiter, heiterer – ein Adjektiv.'},
+  {s:'Da weinte sie [schließlich].', a:'Adverb', w:'„schließlich“ sagt, wann – ein Adverb.'},
+  {s:'Vom Fenster aus konnte [man] Schiffen winken.', a:'Pronomen', w:'„man“ steht für irgendwen – ein Indefinitpronomen.'},
+  {s:'Sie gingen ins [kleinste] Café am Ort.', a:'Adjektiv', w:'klein, kleiner, am kleinsten – ein Adjektiv im Superlativ.'},
+  {s:'[Nebenan] übte ein Mensch Klavier.', a:'Adverb', w:'„nebenan“ sagt, wo – ein Adverb.'},
+  {s:'Nebenan übte ein Mensch [Klavier].', a:'Nomen', w:'Artikelprobe: das Klavier – ein Nomen.'},
+  {s:'Sie sahen [sich] an und wußten nicht weiter.', a:'Pronomen', w:'„sich“ ist ein Reflexivpronomen.'},
+  {s:'[Einmal] sollte man seine Siebensachen fortrollen.', a:'Adverb', w:'„einmal“ sagt, wann – ein Adverb.'},
+  {s:'Man müßte sich zu Baum und [Gräsern] neigen.', a:'Nomen', w:'Artikelprobe: die Gräser (von „das Gras“) – ein Nomen.'},
+  {s:'Und früh am Morgen [unbekannt] verreisen.', a:'Adjektiv', w:'„unbekannt“ ist ein Adjektiv, hier beschreibt es, wie man verreist.'},
+  {s:'Um acht Uhr zehn den Omnibus [besteigen].', a:'Verb', w:'besteigen, bestieg, bestiegen – ein Verb im Infinitiv.'},
+  {s:'Man sollte sich nie mehr [mit] Konferenzen befassen.', a:'Präposition', w:'„mit“ steht vor „Konferenzen“ und bestimmt den Fall (Dativ) – eine Präposition.'},
+  {s:'Man darf sich nur nicht sehr um [sie] bemühen.', a:'Pronomen', w:'„sie“ steht für „Natur“ – ein Personalpronomen.'},
+  {s:'Die Luft ging durch die Felder, [die] Ähren wogten sacht.', a:'Artikel', w:'„die“ begleitet „Ähren“ – ein bestimmter Artikel.'},
+  {s:'Es war, [als] hätt’ der Himmel die Erde still geküßt.', a:'Konjunktion', w:'„als“ (= als ob) leitet einen Vergleichssatz ein – eine Konjunktion.'},
+  {s:'[Weil] die Zeitung jeden Morgen gelesen wird, kennt die Erzählerin die Frau.', a:'Konjunktion', w:'„weil“ leitet einen Nebensatz ein – eine (unterordnende) Konjunktion.'},
+  {s:'Wenn man früh am Morgen verreisen [würde], könnte man die Bäume betrachten.', a:'Verb', w:'„würde“ ist ein Hilfsverb (Konjunktiv II) – Wortart Verb.'},
+  {s:'Wenn man früh am Morgen verreisen würde, [könnte] man die Bäume betrachten.', a:'Verb', w:'„könnte“ ist ein Modalverb (Konjunktiv II von „können“) – Wortart Verb.'},
+  {s:'Doch hängt mein ganzes Herz [an] dir, du graue Stadt am Meer.', a:'Präposition', w:'„an“ steht vor „dir“ – eine Präposition.'},
 ];
 const SG_OPTS = ['Subjekt','Prädikat','Akkusativobjekt','Dativobjekt','Adverbiale der Zeit','Adverbiale des Ortes','Adverbiale des Grundes','Adverbiale der Art'];
 const SG = [
-  {s:'[Die Schülerzeitung] hat den Verantwortlichen einen Kommentar geschrieben.', a:'Subjekt', w:'Wer hat geschrieben? Die Schülerzeitung.'},
-  {s:'Die Schülerzeitung hat [den Verantwortlichen im Ministerium] einen Kommentar geschrieben.', a:'Dativobjekt', w:'Wem hat sie geschrieben? Den Verantwortlichen im Ministerium. „im Ministerium“ ist ein Attribut und gehört dazu.'},
-  {s:'Die Schülerzeitung hat den Verantwortlichen [einen deutlichen Kommentar] geschrieben.', a:'Akkusativobjekt', w:'Wen oder was hat sie geschrieben? Einen deutlichen Kommentar.'},
-  {s:'Rund 30 Prozent der Jugendlichen legen ihr Handy [nachts] zu spät weg.', a:'Adverbiale der Zeit', w:'Wann legen sie es weg? Nachts.'},
-  {s:'Die Jugendlichen [spielten] in der Pause Karten.', a:'Prädikat', w:'Was tun die Jugendlichen? Sie spielten – das Prädikat.'},
-  {s:'Am Ende hängen sie die Ergebnisse [im Schulhaus] aus.', a:'Adverbiale des Ortes', w:'Wo hängen sie die Ergebnisse aus? Im Schulhaus.'},
-  {s:'[Wegen der vielen Streitfälle] führte die Schule die Handyabgabe ein.', a:'Adverbiale des Grundes', w:'Warum führte die Schule sie ein? Wegen der vielen Streitfälle.'},
-  {s:'Emre prüft die Angaben [sehr genau] nach.', a:'Adverbiale der Art', w:'Wie prüft Emre nach? Sehr genau.'},
-  {s:'Die Lehrerin erklärt [den Fünftklässlern] die neuen Regeln.', a:'Dativobjekt', w:'Wem erklärt sie die Regeln? Den Fünftklässlern.'},
-  {s:'[Viele Clips] sind stark verkürzt.', a:'Subjekt', w:'Wer oder was ist verkürzt? Viele Clips.'},
+  {s:'[Die Made] wohnt mit ihrem Kind hinter einer Baumrinde.', a:'Subjekt', w:'Wer wohnt? Die Made.'},
+  {s:'Die Made wohnt mit ihrem Kind [hinter einer Baumrinde].', a:'Adverbiale des Ortes', w:'Wo wohnt sie? Hinter einer Baumrinde.'},
+  {s:'Die Made [wohnt] mit ihrem Kind hinter einer Baumrinde.', a:'Prädikat', w:'Was tut die Made? Sie wohnt – das Prädikat.'},
+  {s:'Der Vater diente [einer Ameise] als Speise.', a:'Dativobjekt', w:'Wem diente er als Speise? Einer Ameise.'},
+  {s:'[Eines Morgens] sprach die Made zu ihrem Kind.', a:'Adverbiale der Zeit', w:'Wann sprach sie? Eines Morgens.'},
+  {s:'Die Made holt drüben [frischen Kohl].', a:'Akkusativobjekt', w:'Wen oder was holt sie? Frischen Kohl.'},
+  {s:'Dann verschlang [ein bunter Specht] die kleine Made.', a:'Subjekt', w:'Wer verschlang die Made? Ein bunter Specht. Das Subjekt steht hier nicht vorne!'},
+  {s:'Dann verschlang ein bunter Specht [die kleine Made].', a:'Akkusativobjekt', w:'Wen verschlang der Specht? Die kleine Made.'},
+  {s:'[Aus Sorge um ihr Kind] warnt die Made den Jungen.', a:'Adverbiale des Grundes', w:'Warum warnt sie ihn? Aus Sorge um ihr Kind.'},
+  {s:'[Nach acht Jahren] kam ihnen die Liebe abhanden.', a:'Adverbiale der Zeit', w:'Wann kam die Liebe abhanden? Nach acht Jahren.'},
+  {s:'Nach acht Jahren kam [ihnen] die Liebe abhanden.', a:'Dativobjekt', w:'Wem kam die Liebe abhanden? Ihnen.'},
+  {s:'Das Paar ging [ins kleinste Café am Ort].', a:'Adverbiale des Ortes', w:'Wohin ging das Paar? Ins kleinste Café am Ort. „am Ort“ ist ein Attribut und gehört dazu.'},
+  {s:'[Am Abend] saßen sie immer noch dort.', a:'Adverbiale der Zeit', w:'Wann saßen sie dort? Am Abend.'},
+  {s:'Die beiden sprachen [kein Wort].', a:'Akkusativobjekt', w:'Wen oder was sprachen sie? Kein Wort.'},
+  {s:'Er reichte [ihr] eine Tasse Kaffee.', a:'Dativobjekt', w:'Wem reichte er die Tasse? Ihr.'},
+  {s:'Nebenan übte [ein Mensch] Klavier.', a:'Subjekt', w:'Wer übte Klavier? Ein Mensch.'},
+  {s:'Die beiden [rührten] stumm in ihren Tassen.', a:'Prädikat', w:'Was taten die beiden? Sie rührten.'},
+  {s:'Die beiden rührten [stumm] in ihren Tassen.', a:'Adverbiale der Art', w:'Wie rührten sie? Stumm.'},
+  {s:'Man müßte [früh am Morgen] unbekannt verreisen.', a:'Adverbiale der Zeit', w:'Wann müßte man verreisen? Früh am Morgen.'},
+  {s:'Man müßte früh am Morgen [unbekannt] verreisen.', a:'Adverbiale der Art', w:'Wie müßte man verreisen? Unbekannt.'},
+  {s:'[Wegen der vielen Konferenzen] fühlt man sich müde.', a:'Adverbiale des Grundes', w:'Warum fühlt man sich müde? Wegen der vielen Konferenzen.'},
+  {s:'Die Natur blüht [auch werktags] weiter.', a:'Adverbiale der Zeit', w:'Wann blüht die Natur? Auch werktags.'},
+  {s:'Der Himmel hat [die Erde] still geküßt.', a:'Akkusativobjekt', w:'Wen hat der Himmel geküßt? Die Erde.'},
+  {s:'Die Seele flog [durch die stillen Lande].', a:'Adverbiale des Ortes', w:'Wo(durch) flog die Seele? Durch die stillen Lande.'},
+  {s:'[Weil die Zeitung jeden Morgen gelesen wird], kennt die Erzählerin die Frau genau.', a:'Adverbiale des Grundes', w:'Warum kennt sie die Frau genau? Der ganze weil-Satz ist das Satzglied (ein Adverbialsatz).'},
+  {s:'Weil die Zeitung jeden Morgen gelesen wird, kennt die Erzählerin [die Gewohnheiten der Frau] genau.', a:'Akkusativobjekt', w:'Wen oder was kennt sie? Die Gewohnheiten der Frau. „der Frau“ ist ein Attribut und gehört dazu.'},
+  {s:'Die Lehrerin zeigt [der Klasse] ein Video von Heinz Erhardt.', a:'Dativobjekt', w:'Wem zeigt sie das Video? Der Klasse.'},
+  {s:'Kästner [schrieb] die „Sachliche Romanze“ im Jahr 1929.', a:'Prädikat', w:'Was tat Kästner? Er schrieb – das Prädikat.'},
 ];
-const RS = [
-  {q:'Am nächsten Morgen fällt das Aufstehen schwer. Welche Schreibung stimmt?', o:['das aufstehen','das Aufstehen','das Aufsteen'], a:1, w:'Großschreibung: „das“ macht das Verb zum Nomen.'},
-  {q:'Er geht über den Pausen__ .', o:['Pausenhof','Pausenhoff','Pausenhov'], a:0, w:'Zerlegen: Pausen | Hof. Dann Verlängern: die Höfe → f.'},
-  {q:'Sie hat ihr Handy frei__ abgegeben.', o:['freiwillich','freiwillig','freiwilick'], a:1, w:'Verlängern: freiwillige → g.'},
-  {q:'Er l__sst das Handy in der Tasche.', o:['lässt','lest','lässst'], a:0, w:'Ableiten: lassen → ä. Und ss bleibt nach kurzem Vokal.'},
-  {q:'Welches Wort ist richtig geschrieben?', o:['heufig','häufig','häuffig'], a:1, w:'Ableiten: häufig kommt von Haufen → äu.'},
-  {q:'Die meisten fanden den Tag anstrengend, aber ___.', o:['lohnent','lonend','lohnend'], a:2, w:'Verlängern: lohnende → d. Und das h bleibt wie in „Lohn“.'},
-  {q:'Welche Schreibung stimmt?', o:['abends','abents','Abends'], a:0, w:'Verlängern: die Abende → d. „abends“ ist ein Adverb und wird kleingeschrieben.'},
-  {q:'Jeder schrieb eine kurze ___.', o:['rückmeldung','Rückmeldung','Rückmäldung'], a:1, w:'Großschreibung: Endung -ung und Artikel „eine“. „melden“ hat ein e – also kein ä.'},
-  {q:'Sie hat das Buch ___ zurückgegeben.', o:['rechtzeitich','rechtzeitig','rechzeitig'], a:1, w:'Zerlegen: recht | zeitig. Dann Verlängern: rechtzeitige → g.'},
-  {q:'Welche Schreibung stimmt?', o:['vibrirte','vibrierte','wibrierte'], a:1, w:'Verben auf -ieren schreibt man mit ie: vibrieren → vibrierte.'},
-  {q:'Er ist ___ müde.', o:['garnicht','gar nicht','Gar nicht'], a:1, w:'„gar nicht“ schreibt man immer getrennt.'},
-  {q:'Lesen auf Papier ist viel ___.', o:['entspannter','endspannter','entspanter'], a:0, w:'Vorsilbe ent- (wie entdecken). Und „spannen“ hat nn.'},
+
+// Werkzeugkasten: p = Gedichtausschnitt (Zeilen mit / getrennt), q = Frage, o = Optionen, a = Index richtig
+const WZ = [
+  {p:'Sie ist Witwe, denn der Gatte, / den sie hatte, fiel vom Blatte. / Diente so auf diese Weise / einer Ameise als Speise.', src:'Erhardt, „Die Made“', q:'Welches Reimschema haben diese vier Verse?', o:['aabb – Paarreim','abab – Kreuzreim','abba – umarmender Reim'], a:0, w:'Gatte/Blatte (a), Weise/Speise (b): Je zwei Verse hintereinander reimen sich – Paarreim.'},
+  {p:'Als sie einander acht Jahre kannten / (und man darf sagen: sie kannten sich gut), / kam ihre Liebe plötzlich abhanden. / Wie andern Leuten ein Stock oder Hut.', src:'Kästner, „Sachliche Romanze“', q:'Welches Reimschema hat die erste Strophe?', o:['aabb – Paarreim','abab – Kreuzreim','abba – umarmender Reim'], a:1, w:'kannten/abhanden (a), gut/Hut (b): Die Reime kreuzen sich – Kreuzreim.'},
+  {p:'Sie gingen ins kleinste Café am Ort / und rührten in ihren Tassen. / Am Abend saßen sie immer noch dort. / Sie saßen allein, und sie sprachen kein Wort / und konnten es einfach nicht fassen.', src:'Kästner, „Sachliche Romanze“', q:'Welches Reimschema hat die letzte Strophe?', o:['abab','abaab','aabba'], a:1, w:'Ort/dort/Wort (a), Tassen/fassen (b): abaab. Ein Kreuzreim mit einem zusätzlichen a-Vers.'},
+  {p:'Einmal sollte man seine Siebensachen / Fortrollen aus diesen glatten Geleisen. / Man müßte sich aus dem Staube machen / Und früh am Morgen unbekannt verreisen.', src:'Kaléko, „Einmal sollte man“', q:'Welches Reimschema hat die erste Strophe?', o:['aabb – Paarreim','abab – Kreuzreim','abba – umarmender Reim'], a:1, w:'Siebensachen/machen (a), Geleisen/verreisen (b) – Kreuzreim.'},
+  {p:'Man sollte nicht mehr pünktlich wie bisher / Um acht Uhr zehn den Omnibus besteigen. / Man müßte sich zu Baum und Gräsern neigen, / Als ob das immer so gewesen wär –', src:'Kaléko, „Einmal sollte man“', q:'Welches Reimschema hat die zweite Strophe?', o:['aabb – Paarreim','abab – Kreuzreim','abba – umarmender Reim'], a:2, w:'bisher/wär (a) außen, besteigen/neigen (b) innen – der äußere Reim umarmt den inneren.'},
+  {p:'Hinter eines Baumes Rinde', src:'Erhardt, „Die Made“', q:'Welches Metrum hat dieser Vers? (Lies laut: HIN-ter EI-nes …)', o:['Trochäus (Xx)','Jambus (xX)'], a:0, w:'HIN-ter EI-nes BAU-mes RIN-de: betont, unbetont – Trochäus.'},
+  {p:'Die Luft ging durch die Felder', src:'Eichendorff, „Mondnacht“', q:'Welches Metrum hat dieser Vers?', o:['Trochäus (Xx)','Jambus (xX)'], a:1, w:'die LUFT ging DURCH die FEL-der: unbetont, betont – Jambus.'},
+  {p:'Eines Morgens sprach die Made', src:'Erhardt, „Die Made“', q:'Welches Metrum hat dieser Vers?', o:['Trochäus (Xx)','Jambus (xX)'], a:0, w:'EI-nes MOR-gens SPRACH die MA-de – Trochäus.'},
+  {q:'Wie heißt eine Zeile in einem Gedicht?', o:['Satz','Vers','Strophe'], a:1, w:'Eine Gedichtzeile heißt Vers. Zitiert wird mit (V. 3).'},
+  {q:'„Die Made“ hat 5 Strophen und 20 Verse. Was ist eine Strophe?', o:['eine Zeile im Gedicht','eine Gruppe von Versen, die zusammengehören','der Reim am Ende'], a:1, w:'Eine Strophe ist eine Versgruppe. Zwischen zwei Strophen steht eine Leerzeile.'},
+  {p:'Sie waren traurig, betrugen sich heiter, / versuchten Küsse, als ob nichts sei,', src:'Kästner, „Sachliche Romanze“', q:'Der Satz läuft über das Versende in den nächsten Vers weiter. Wie heißt das?', o:['Enjambement','Metrum','Refrain'], a:0, w:'Wenn der Satz über das Versende weiterläuft, heißt das Enjambement.'},
+  {q:'Wer spricht in einem Gedicht?', o:['immer der Autor oder die Autorin','das lyrische Ich oder ein neutraler Sprecher','immer die Leserin oder der Leser'], a:1, w:'Die Stimme im Gedicht ist nie einfach der Autor. Sie heißt lyrisches Ich oder Sprecher.'},
 ];
-// Komma: Wörter durch | getrennt; ^ markiert eine Kommastelle nach dem Wort davor
-const KO = [
-  {s:'Viele legen ihr Handy weg ^ obwohl sie es gern behalten würden.', w:'Komma vor „obwohl“: Ein Nebensatz beginnt.'},
-  {s:'Die Schulleitung hofft ^ dass die Regeln weniger Streit bringen.', w:'Komma vor „dass“: Nebensatz.'},
-  {s:'Die Jugendlichen spielten Karten ^ redeten miteinander und gingen auf den Pausenhof.', w:'Aufzählung: Komma zwischen den Teilen, aber nicht vor „und“.'},
-  {s:'Wer sein Handy abgibt ^ hat mehr Zeit für Gespräche.', w:'Der Nebensatz mit „wer“ steht vorne. Komma nach seinem Verb „abgibt“.'},
-  {s:'Lina findet das praktisch ^ aber Fachleute sehen es kritisch.', w:'Komma vor „aber“: Gegensatz.'},
-  {s:'Weil die Antworten sicher klingen ^ fallen Fehler oft nicht auf.', w:'Der Nebensatz mit „weil“ steht vorne. Komma nach „klingen“.'},
-  {s:'Im Feed tauchen Videos ^ Nachrichten und Werbung auf.', w:'Aufzählung: Komma zwischen „Videos“ und „Nachrichten“, keins vor „und“.'},
-  {s:'Die Schule will ^ dass KI-Antworten überprüft werden ^ und plant dafür eine Unterrichtsreihe.', w:'Der dass-Satz ist eingeschoben: Komma davor und danach.'},
-  {s:'Emre prüft alles nach ^ seit er einen Fehler entdeckt hat.', w:'Komma vor „seit“: Nebensatz.'},
-  {s:'In der Pause spielten sie Tischtennis oder Fußball.', w:'Kein Komma: „oder“ verbindet zwei Wörter, es gibt keinen Nebensatz.'},
+
+const ST_OPTS = ['Metapher','Vergleich','Personifikation','Symbol','Ironie','Anapher','Alliteration'];
+const ST1 = [
+  {s:'„Wie andern Leuten ein Stock oder Hut.“ (Kästner)', a:'Vergleich', w:'Die verlorene Liebe wird mit „wie“ mit einem Stock oder Hut verglichen.'},
+  {s:'„versuchten Küsse, als ob nichts sei“ (Kästner)', a:'Vergleich', w:'„als ob“ zeigt einen Vergleich: Sie tun so, als wäre alles normal.'},
+  {s:'„Fortrollen aus diesen glatten Geleisen“ (Kaléko)', a:'Metapher', w:'Das Leben ist keine echte Bahnstrecke. Gemeint ist der immer gleiche Alltag – eine Metapher (ohne „wie“).'},
+  {s:'„Und eines schönen Tags das Leben schwänzen“ (Kaléko)', a:'Metapher', w:'Man kann eigentlich nur die Schule schwänzen. Hier wird das Wort übertragen: einfach mal nicht „mitmachen“.'},
+  {s:'„Man sollte … / Man müßte … / Man sollte … / Man müßte …“ (Kaléko, Versanfänge)', a:'Anapher', w:'Mehrere Verse beginnen mit demselben Wort „Man“ – eine Anapher.'},
+  {s:'„Sie waren traurig … / Sie gingen ins kleinste Café … / Sie saßen allein …“ (Kästner, Versanfänge)', a:'Anapher', w:'Die Verse beginnen immer wieder mit „Sie“ – eine Anapher.'},
+  {s:'„als hätt’ der Himmel / Die Erde still geküßt“ (Eichendorff)', a:'Personifikation', w:'Der Himmel küsst wie ein Mensch – eine Personifikation.'},
+  {s:'„Der Nebel drückt die Dächer schwer“ (Storm)', a:'Personifikation', w:'Der Nebel „drückt“ wie ein Mensch mit seiner Hand – eine Personifikation.'},
+  {s:'„Vom Fenster aus konnte man Schiffen winken.“ (Kästner)', a:'Symbol', w:'Schiffe, die abfahren, stehen für Abschied – ein Symbol.'},
+  {s:'„Diente so auf diese Weise / einer Ameise als Speise.“ (Erhardt)', a:'Ironie', w:'Der Tod des Vaters wird so erzählt, als wäre er nützlich gewesen. Gemeint ist das nicht ernst – Ironie.'},
+  {s:'Titel: „Sachliche Romanze“ (Kästner)', a:'Ironie', w:'Eine Romanze ist eine Liebesgeschichte voller Gefühl. „Sachlich“ passt eigentlich nicht dazu – der Titel ist ironisch.'},
+  {s:'„Milch macht müde Männer munter“ (Werbespruch)', a:'Alliteration', w:'Viele Wörter beginnen mit „M“ – eine Alliteration.'},
 ];
-const LE_LINES = ["In der Stadtbibliothek Talbach gibt es seit diesem","Herbst eine „Offline-Ecke“. Wer dort sitzt, legt sein","Handy in ein kleines Schließfach am Eingang. Dafür gibt es","bequeme Sessel, Zeitschriften und eine Kanne Tee.","Die Idee stammt von zwei Auszubildenden. „Viele","Jugendliche kommen zum Lernen her, schauen aber alle paar","Minuten aufs Handy“, sagt Leonie Brandt, 19. Nach Angaben","der Bibliothek nutzen inzwischen rund 40 Besucherinnen und","Besucher pro Woche die Ecke.","Nicht alle sind begeistert. Ein Schüler meint, er brauche","das Handy zum Nachschlagen. Die Bibliothek verweist auf","die Computer im Erdgeschoss. Im Frühjahr soll eine Umfrage","zeigen, ob die Offline-Ecke vergrößert wird."];
-const LE_STARTS = [1,5,10];
-const LE = [
-  {q:'Welche Aussage trifft zu?', o:['In der Offline-Ecke ist das Handy verboten, Verstöße werden bestraft.','Wer in der Offline-Ecke sitzt, legt sein Handy in ein Schließfach.','Die Offline-Ecke gibt es schon seit vielen Jahren.'], a:1, w:'Z. 2 f.: „legt sein Handy in ein kleines Schließfach am Eingang“. Von Strafen steht nichts im Text.'},
-  {q:'Von wem stammt die Idee?', o:['von der Leiterin der Bibliothek','von zwei Auszubildenden','von einem Schüler'], a:1, w:'Z. 5: „Die Idee stammt von zwei Auszubildenden.“'},
-  {q:'In welchen Zeilen steht etwas zur Kritik an der Offline-Ecke?', o:['Z. 1–4','Z. 5–9','Z. 10–13'], a:2, w:'Der dritte Abschnitt beginnt mit „Nicht alle sind begeistert“ (Z. 10–13).'},
-  {q:'In welchen Zeilen erfährst du, wie die Idee entstanden ist und wie viele die Ecke nutzen?', o:['Z. 1–4','Z. 5–9','Z. 10–13'], a:1, w:'Z. 5–9: Idee der Auszubildenden, Zitat, rund 40 Besucher pro Woche.'},
-  {q:'Richtig oder falsch? „Jede Woche nutzen mehr als 100 Menschen die Offline-Ecke.“', o:['richtig','falsch'], a:1, w:'Falsch: rund 40 Besucherinnen und Besucher pro Woche (Z. 8 f.).'},
-  {q:'Was ist mit „Offline-Ecke“ gemeint?', o:['ein Platz, an dem man ohne Handy und Internet liest und lernt','ein Raum mit Computern im Erdgeschoss','ein Schließfach für Bücher'], a:0, w:'Man legt das Handy weg und sitzt mit Sesseln, Zeitschriften und Tee (Z. 2–4).'},
-  {q:'Welche Antwort ERLÄUTERT, warum die Auszubildenden die Ecke eingerichtet haben?', o:['Die Auszubildenden wollten eine Ecke.','Viele Jugendliche schauen beim Lernen alle paar Minuten aufs Handy (Z. 5–7). Ohne Handy können sie sich in der Ecke besser konzentrieren.','Es gibt Tee.'], a:1, w:'Erläutern heißt: Grund nennen, Zusammenhang zeigen und mit Zeile belegen.'},
-  {q:'Welches Zitat ist richtig angegeben?', o:['„Viele Jugendliche kommen zum Lernen her“ (Z. 5 f.)','„Viele Jugendliche kommen zum Lernen“ (Z. 6)','Viele Jugendliche kommen zum Lernen her (Z. 5 f.)'], a:0, w:'Wörtlich, mit Anführungszeichen, richtige Zeilen: Das Zitat beginnt in Z. 5 und endet in Z. 6.'},
+const ST2 = [
+  {q:'Kästner: „Wie andern Leuten ein Stock oder Hut“ (V. 4). Welche Wirkung passt?', o:['Die Liebe geht so nebenbei verloren wie ein Gegenstand. Das wirkt nüchtern, fast komisch.','Das Paar ist glücklich, weil es einen neuen Hut hat.','Der Vergleich macht das Gedicht spannend wie einen Krimi.'], a:0, w:'Ein Stock oder Hut geht ohne großes Drama verloren – so auch die Liebe. Das passt zum Titel „sachlich“.'},
+  {q:'Kästner: Die Verse beginnen mit „Sie …“ (V. 5, 13, 16). Welche Wirkung passt?', o:['Es wirkt fröhlich und abwechslungsreich.','Es wirkt gleichförmig und monoton, wie die Beziehung: Sie tun alles zusammen, aber nichts passiert mehr.','Es zeigt, dass das Paar sich streitet.'], a:1, w:'Die Wiederholung macht den Ablauf eintönig. Genau so ist die Beziehung geworden.'},
+  {q:'Kaléko: „Man sollte … / Man müßte …“ kehrt immer wieder. Welche Wirkung passt?', o:['Der Wunsch wird eindringlich, wie ein Vorsatz, den man sich immer wieder sagt – aber nie umsetzt.','Es zeigt, dass der Sprecher schon verreist ist.','Es macht das Gedicht lustig.'], a:0, w:'Die Anapher verstärkt den Wunsch. Durch „sollte/müßte“ (Konjunktiv) bleibt es aber beim Wunsch.'},
+  {q:'Kaléko: „Fortrollen aus diesen glatten Geleisen“ (V. 2). Welche Wirkung passt?', o:['Man denkt an eine schöne Zugreise in den Urlaub.','Der Alltag wirkt wie eine feste Bahn: Man kommt nicht weg, alles läuft immer gleich.','Das Bild zeigt, dass der Sprecher Züge mag.'], a:1, w:'Gleise geben die Richtung fest vor. So festgelegt fühlt sich der Alltag an.'},
+  {q:'Storm: „Der Nebel drückt die Dächer schwer“ (V. 3). Welche Wirkung passt?', o:['Die Stadt wirkt bedrückt und schwer, als läge eine Last auf ihr.','Die Stadt wirkt sonnig und hell.','Der Nebel macht die Stadt lustig.'], a:0, w:'Der Nebel wird zum Menschen, der drückt. Das macht die Stimmung trüb und schwer.'},
+  {q:'Kästner: „Vom Fenster aus konnte man Schiffen winken“ (V. 9). Welche Wirkung passt?', o:['Das Paar plant eine Kreuzfahrt.','Die Schiffe deuten den Abschied an: Bald geht jeder seinen Weg.','Es zeigt, dass das Paar am Hafen arbeitet.'], a:1, w:'Wer Schiffen winkt, verabschiedet sich. Das Bild kündigt das Ende der Liebe an.'},
+];
+
+// Worum geht’s? Thema, Sprecher, Aufruf
+const IN = [
+  {q:'„Sachliche Romanze“: Welches Thema trifft am ehesten zu?', o:['Ein Liebespaar feiert sein Jubiläum.','Eine Liebe geht leise zu Ende.','Ein Paar streitet sich heftig.'], a:1, w:'Beleg: „kam ihre Liebe plötzlich abhanden“ (V. 3), „sprachen kein Wort“ (V. 16). Es gibt keinen Streit, sie schweigen.'},
+  {q:'„Sachliche Romanze“: Wer spricht?', o:['ein lyrisches Ich, das von seiner eigenen Liebe erzählt','ein neutraler Sprecher, der das Paar von außen beobachtet','Erich Kästner selbst'], a:1, w:'Er erzählt von „sie“ und „er“, nicht von sich. Und: Der Sprecher ist nie einfach der Autor.'},
+  {q:'„Sachliche Romanze“: Welcher Beleg zeigt am besten, dass das Paar nicht mehr weiterweiß?', o:['„Vom Fenster aus konnte man Schiffen winken“ (V. 9)','„und sahen sich an und wußten nicht weiter“ (V. 7)','„Nebenan übte ein Mensch Klavier“ (V. 12)'], a:1, w:'V. 7 sagt es wörtlich: „wußten nicht weiter“.'},
+  {q:'„Einmal sollte man“: Welches Thema trifft am ehesten zu?', o:['der Wunsch, aus dem eintönigen Alltag auszubrechen','eine Reise, die der Sprecher gerade macht','der Ärger über einen verpassten Bus'], a:0, w:'„Man müßte sich aus dem Staube machen“ (V. 3): Es ist ein Wunsch (Konjunktiv II), keine echte Reise.'},
+  {q:'„Einmal sollte man“, Strophe 3 (V. 9–12): Welche Überschrift ist ein passender Aufruf?', o:['Konferenzen und Prozente','Schwänz das Leben!','Der Sprecher mag keine Akten.'], a:1, w:'Ein Aufruf steht im Imperativ und endet mit „!“. „Schwänz das Leben!“ greift V. 12 auf.'},
+  {q:'„Einmal sollte man“, Strophe 1 (V. 1–4): Welche Überschrift ist ein passender Aufruf?', o:['Brich aus dem Alltag aus!','Lass uns Siebensachen kaufen!','Die glatten Geleise'], a:0, w:'Strophe 1 handelt vom Ausbrechen. „Die glatten Geleise“ ist kein Aufruf, „Siebensachen kaufen“ passt nicht zum Inhalt.'},
+  {q:'„Einmal sollte man“, Strophe 4 (V. 13–15): Welche Überschrift ist ein passender Aufruf?', o:['Natur ist langweilig!','Entdecke die Natur vor deiner Tür!','Werktags arbeiten'], a:1, w:'„Es gibt beinahe überall Natur“ (V. 13): Man muss nicht weit weg.'},
+  {q:'„Die Made“: Welches Thema trifft am ehesten zu?', o:['Ein Kind hört nicht auf die Warnung der Mutter und wird gefressen.','Eine Made findet frischen Kohl.','Ein Specht sucht Freunde.'], a:0, w:'„geh nicht aus“ (V. 12), doch Made junior „schlich hinterdrein“ (V. 14) und wird vom Specht verschlungen.'},
+  {q:'„Mondnacht“: Ab wann spricht ein lyrisches Ich von sich selbst?', o:['schon in Strophe 1','erst in Strophe 3: „Und meine Seele spannte“','gar nicht'], a:1, w:'Das Possessivpronomen „meine“ (V. 9) zeigt ein lyrisches Ich.'},
+  {q:'Storm, „Die Stadt“: Wer spricht?', o:['ein neutraler Sprecher, der nur das Wetter beschreibt','ein lyrisches Ich, das die graue Stadt seit der Jugend liebt','ein Tourist auf der Durchreise'], a:1, w:'„Doch hängt mein ganzes Herz an dir“ (V. 11) und „Der Jugend Zauber“ (V. 13).'},
+];
+
+// Kleine Wörter
+const KW1_OPTS = ['Indikativ','Konjunktiv II','Imperativ'];
+const KW1 = [
+  {s:'„Man müßte sich aus dem Staube machen.“ (Kaléko)', a:'Konjunktiv II', w:'„müßte“ ist Konjunktiv II von „müssen“: ein Wunsch, nicht Wirklichkeit.'},
+  {s:'„Es gibt beinahe überall Natur.“ (Kaléko)', a:'Indikativ', w:'„gibt“ beschreibt die Wirklichkeit – Indikativ.'},
+  {s:'„Als ob das immer so gewesen wär“ (Kaléko)', a:'Konjunktiv II', w:'„wär“ = „wäre“, Konjunktiv II: nur eine Vorstellung.'},
+  {s:'„Am Abend saßen sie immer noch dort.“ (Kästner)', a:'Indikativ', w:'„saßen“ ist Präteritum Indikativ: Es ist wirklich so passiert.'},
+  {s:'„Halt, noch eins! Denk, was geschah, geh nicht aus!“ (Erhardt)', a:'Imperativ', w:'„Denk!“, „Geh nicht aus!“ – die Mutter fordert auf: Imperativ.'},
+  {s:'„Wenn man früh verreisen würde, könnte man die Bäume betrachten.“ (Satz 8)', a:'Konjunktiv II', w:'„würde“ und „könnte“: Konjunktiv II – es ist nur gedacht.'},
+  {s:'„Brich aus dem Alltag aus!“', a:'Imperativ', w:'Eine Aufforderung mit „!“ – Imperativ. So sehen Aufruf-Überschriften aus.'},
+  {s:'„Er sagte, es wäre schon Viertel nach Vier.“ (Kästner)', a:'Konjunktiv II', w:'„wäre“ ist Konjunktiv II. Er gibt wieder, was er gesagt hat.'},
+  {s:'„Da weinte sie schließlich.“ (Kästner)', a:'Indikativ', w:'„weinte“ ist Präteritum Indikativ.'},
+];
+const KW2 = [
+  {q:'Kaléko schreibt „Man sollte …“ statt „Ich sollte …“. Was bewirkt das „man“?', o:['Es klingt allgemein: Der Wunsch gilt für viele Menschen, nicht nur für eine Person.','Es zeigt, dass eine bestimmte Frau spricht.','Es macht das Gedicht lustig.'], a:0, w:'„man“ ist unpersönlich und allgemein. So kann sich jede*r Leser*in angesprochen fühlen.'},
+  {q:'Was ändert sich, wenn man „Man müßte verreisen“ in „Ich müßte verreisen“ umschreibt?', o:['Nichts.','Es wird persönlicher: Jetzt ist es der Wunsch einer einzelnen Person.','Es wird zu einem Befehl.'], a:1, w:'„ich“ macht den Wunsch persönlich, „man“ macht ihn allgemein.'},
+  {q:'Und wenn man „Du müßtest verreisen“ schreibt?', o:['Es spricht die Leser*innen direkt an, fast wie ein Rat.','Es wird unpersönlicher.','Es beschreibt die Wirklichkeit.'], a:0, w:'„du“ spricht direkt an. Das wirkt wie ein Rat oder eine Aufforderung.'},
+  {q:'Storm: „Doch hängt mein ganzes Herz an dir“ (V. 11). Was drückt „doch“ hier aus?', o:['einen Grund','einen Gegensatz: Die Stadt ist grau, trotzdem liebt das Ich sie.','eine Zeitangabe'], a:1, w:'„doch“ = trotzdem, dennoch. Es stellt die Liebe gegen das Graue der Stadt.'},
+  {q:'Durch welches Wort kann man „doch“ in „Doch hängt mein ganzes Herz an dir“ ersetzen?', o:['Denn','Dennoch','Weil'], a:1, w:'„Dennoch“ (oder „trotzdem“) behält den Gegensatz. „Denn“ und „weil“ nennen einen Grund.'},
+  {q:'Kästner: „versuchten Küsse, als ob nichts sei“ (V. 6). Was zeigt „als ob“?', o:['dass wirklich nichts ist','einen Vergleich mit etwas, das nicht stimmt: Sie tun nur so.','einen Grund'], a:1, w:'„als ob“ zeigt einen Schein: In Wahrheit ist etwas, nämlich das Ende ihrer Liebe.'},
+  {q:'Erhardt: „Sie ist Witwe, denn der Gatte … fiel vom Blatte.“ Was drückt „denn“ aus?', o:['einen Grund','einen Gegensatz','eine Bedingung'], a:0, w:'„denn“ nennt den Grund: Sie ist Witwe, weil ihr Mann vom Blatt fiel.'},
+  {q:'Kästner: „Da weinte sie schließlich. Und er stand dabei.“ (V. 8) Wie wirkt das „Und“ hier?', o:['Es stellt zwei Dinge ganz nüchtern nebeneinander: Sie weint, er tut nichts.','Es zeigt, dass er sie tröstet.','Es leitet einen Nebensatz ein.'], a:0, w:'Das schlichte „Und“ stellt beides nebeneinander. Gerade das zeigt, wie hilflos er ist.'},
+];
+
+// ---------------- Neue Gedichte (gemeinfrei) ----------------
+const GED = [
+  { id:'ameisen', titel:'Die Ameisen', autor:'Joachim Ringelnatz (1883–1934)', str:[
+    ['In Hamburg lebten zwei Ameisen,','Die wollten nach Australien reisen.','Bei Altona auf der Chaussee','Da taten ihnen die Beine weh,','Und da verzichteten sie weise','Dann auf den letzten Teil der Reise.']],
+    tasks:[
+      {q:'Welches Reimschema hat das Gedicht?', o:['abab – Kreuzreim','aabbcc – Paarreim','abba – umarmender Reim'], a:1, w:'Ameisen/reisen, Chaussee/weh, weise/Reise: immer zwei Verse hintereinander – Paarreim.'},
+      {q:'Lies V. 1 laut: „In Hamburg lebten zwei Ameisen“. Welches Metrum?', o:['Jambus (xX)','Trochäus (Xx)'], a:0, w:'in HAM-burg LEB-ten ZWEI a-MEI-sen: unbetont, betont – Jambus.'},
+      {q:'Welches Thema trifft am ehesten zu?', o:['Zwei Ameisen schaffen eine große Weltreise.','Große Pläne scheitern schon an den ersten Schwierigkeiten.','Ameisen leben am liebsten in Hamburg.'], a:1, w:'Schon in Altona, gleich neben Hamburg, tun die Beine weh (V. 3–4). Australien erreichen sie nie.'},
+      {q:'Wer spricht in dem Gedicht?', o:['ein lyrisches Ich, das selbst eine Ameise ist','ein neutraler Sprecher, der von „sie“ erzählt','Joachim Ringelnatz selbst'], a:1, w:'Der Sprecher erzählt von außen: „Die wollten …“, „verzichteten sie“ (V. 2, 5).'},
+      {q:'„Und da verzichteten sie weise / Dann auf den letzten Teil der Reise.“ (V. 5–6) Welches Stilmittel steckt darin?', o:['Ironie','Vergleich','Anapher'], a:0, w:'Der „letzte Teil“ ist fast die ganze Reise, und „weise“ ist das Aufgeben eigentlich nicht. Gemeint ist das Gegenteil – Ironie.'},
+      {q:'Welche Wirkung hat diese Ironie?', o:['Sie macht das Ende komisch: Die Ameisen reden sich ihr Scheitern schön.','Sie macht das Gedicht traurig und ernst.','Sie zeigt, dass die Ameisen sehr klug sind.'], a:0, w:'Man lacht, weil die Ameisen ihr Aufgeben als klugen Entschluss verkaufen.'},
+      {q:'Was hat dieses Gedicht mit Kalékos „Einmal sollte man“ gemeinsam?', o:['Beide handeln von einem Wunsch nach Aufbruch, aus dem nichts wird.','Beide spielen in Australien.','Beide haben ein lyrisches Ich.'], a:0, w:'Bei Kaléko bleibt es beim „man müßte“, bei Ringelnatz geben die Ameisen nach ein paar Metern auf.'},
+      {q:'Welche Antwort ist eine gute Stellungnahme zur Frage „Sollte man große Pläne haben?“', o:['Ja.','Ich finde, man sollte große Pläne haben, weil man sonst nie etwas Neues erlebt. Man sollte sich aber auf Probleme vorbereiten, zum Beispiel beim Training für einen Lauf.','Die Ameisen wollten nach Australien.'], a:1, w:'Eine Stellungnahme hat Meinung, Begründung und ein Beispiel aus dem Leben heute.'},
+    ]},
+  { id:'nachtlied', titel:'Wandrers Nachtlied (Ein Gleiches)', autor:'Johann Wolfgang von Goethe (1749–1832)', str:[
+    ['Über allen Gipfeln','Ist Ruh,','In allen Wipfeln','Spürest du','Kaum einen Hauch;','Die Vögelein schweigen im Walde.','Warte nur, balde','Ruhest du auch.']],
+    tasks:[
+      {q:'Welche Verse reimen sich?', o:['V. 1 und V. 3 (Gipfeln – Wipfeln)','V. 1 und V. 2 (Gipfeln – Ruh)','V. 5 und V. 6 (Hauch – Walde)'], a:0, w:'Gipfeln/Wipfeln (a), Ruh/du (b), Hauch/auch (c), Walde/balde (d): ababcddc.'},
+      {q:'Wer wird in dem Gedicht angesprochen?', o:['ein „du“ (V. 4 und V. 8)','die Vögel','niemand'], a:0, w:'„Spürest du“ (V. 4), „Ruhest du auch“ (V. 8). Das lyrische Ich spricht ein Du an, vielleicht auch sich selbst.'},
+      {q:'„Warte nur“ (V. 7): Welcher Modus ist das?', o:['Indikativ','Konjunktiv II','Imperativ'], a:2, w:'„Warte!“ ist eine Aufforderung – Imperativ.'},
+      {q:'Die Verse sind sehr kurz, manche nur zwei Wörter. Wie wirkt das?', o:['hektisch und laut','ruhig und langsam, wie leises Atmen','lustig'], a:1, w:'Kurze Verse und viele Pausen machen das Gedicht still – wie die Natur, die es beschreibt.'},
+      {q:'Welches Thema trifft am ehesten zu?', o:['Ein Wanderer hat sich im Wald verlaufen.','Die Natur kommt am Abend zur Ruhe, und auch der Mensch wird bald Ruhe finden.','Die Vögel singen laut im Wald.'], a:1, w:'„Über allen Gipfeln / Ist Ruh“ (V. 1–2) und „balde / Ruhest du auch“ (V. 7–8).'},
+      {q:'„Warte nur, balde / Ruhest du auch.“ Was kann „Ruhe“ hier bedeuten?', o:['nur Schlaf','nur Tod','beides ist möglich: Schlaf am Abend oder das Ende des Lebens'], a:2, w:'Gedichte lassen oft mehrere Deutungen zu. Wichtig ist, dass du deine Deutung am Text belegst.'},
+      {q:'„Die Vögelein schweigen im Walde“ (V. 6). Warum steht das im Gedicht?', o:['Es zeigt, dass es im Wald gefährlich ist.','Es verstärkt die Stille: Sogar die Vögel sind ruhig.','Es zeigt, dass Vögel nicht singen können.'], a:1, w:'Alles in der Natur wird still – das betont die Ruhe.'},
+    ]},
+  { id:'herbsttag', titel:'Herbsttag', autor:'Rainer Maria Rilke (1875–1926)', str:[
+    ['Herr: es ist Zeit. Der Sommer war sehr groß.','Leg deinen Schatten auf die Sonnenuhren,','und auf den Fluren laß die Winde los.'],
+    ['Befiehl den letzten Früchten voll zu sein;','gib ihnen noch zwei südlichere Tage,','dränge sie zur Vollendung hin und jage','die letzte Süße in den schweren Wein.'],
+    ['Wer jetzt kein Haus hat, baut sich keines mehr.','Wer jetzt allein ist, wird es lange bleiben,','wird wachen, lesen, lange Briefe schreiben','und wird in den Alleen hin und her','unruhig wandern, wenn die Blätter treiben.']],
+    tasks:[
+      {q:'Wie viele Strophen und Verse hat das Gedicht?', o:['3 Strophen, 12 Verse','4 Strophen, 12 Verse','3 Strophen, 10 Verse'], a:0, w:'3 Strophen mit 3, 4 und 5 Versen – sie werden immer länger.'},
+      {q:'Wen spricht das lyrische Ich an?', o:['einen Freund','den „Herrn“, also Gott (V. 1)','den Sommer'], a:1, w:'„Herr: es ist Zeit.“ (V. 1) Das Gedicht ist wie ein Gebet.'},
+      {q:'„Leg deinen Schatten auf die Sonnenuhren“ (V. 2), „Befiehl“ (V. 4), „gib“ (V. 5): Welcher Modus?', o:['Indikativ','Konjunktiv II','Imperativ'], a:2, w:'Lauter Aufforderungen an den Herrn – Imperativ. Es sind Bitten.'},
+      {q:'„Wer jetzt kein Haus hat … / Wer jetzt allein ist …“ (V. 8–9). Welches Stilmittel?', o:['Anapher','Vergleich','Alliteration'], a:0, w:'Zwei Verse beginnen mit „Wer jetzt“ – eine Anapher.'},
+      {q:'Welche Wirkung hat diese Anapher?', o:['Sie betont das „jetzt“: Die Zeit ist vorbei, man kann nichts mehr ändern. Das wirkt eindringlich und traurig.','Sie macht das Gedicht fröhlich.','Sie zeigt, dass alle ein Haus haben.'], a:0, w:'Die Wiederholung hämmert ein: Was jetzt nicht da ist, kommt nicht mehr.'},
+      {q:'„und jage / die letzte Süße in den schweren Wein“ (V. 6–7): Der Satz läuft über das Versende. Wie heißt das?', o:['Enjambement','Reim','Strophe'], a:0, w:'Der Satz geht über das Versende hinaus weiter – ein Enjambement.'},
+      {q:'Welches Thema trifft am ehesten zu?', o:['ein Ausflug in die Weinberge','Der Herbst kommt: Der Sommer ist vorbei, und wer allein ist, bleibt einsam.','eine Anleitung zum Weinmachen'], a:1, w:'Strophe 1 und 2: Ende des Sommers. Strophe 3: Einsamkeit, „Wer jetzt allein ist, wird es lange bleiben“ (V. 9).'},
+      {q:'Welche Überschrift passt als Aufruf zu Strophe 2 (V. 4–7)?', o:['Lass die Früchte reifen!','Der schwere Wein','Wer allein ist, bleibt allein.'], a:0, w:'Strophe 2 bittet um Reife für die Früchte. Ein Aufruf: Imperativ mit „!“.'},
+    ]},
+  { id:'heine', titel:'Ein Jüngling liebt ein Mädchen', autor:'Heinrich Heine (1797–1856)', str:[
+    ['Ein Jüngling liebt ein Mädchen,','Die hat einen andern erwählt;','Der andre liebt eine andre,','Und hat sich mit dieser vermählt.'],
+    ['Das Mädchen heiratet aus Ärger','Den ersten besten Mann,','Der ihr in den Weg gelaufen;','Der Jüngling ist übel dran.'],
+    ['Es ist eine alte Geschichte,','Doch bleibt sie immer neu;','Und wem sie just passieret,','Dem bricht das Herz entzwei.']],
+    tasks:[
+      {q:'Welches Reimschema hat Strophe 1?', o:['abab – Kreuzreim','abcb – nur jeder zweite Vers reimt sich','aabb – Paarreim'], a:1, w:'Nur erwählt/vermählt (V. 2 und 4) reimen sich. Mädchen und andre reimen sich nicht: abcb.'},
+      {q:'Welches Thema trifft am ehesten zu?', o:['Eine glückliche Hochzeit.','Unglückliche Liebe ist eine alte Geschichte, die immer wieder passiert und wehtut.','Ein Mädchen sucht einen Job.'], a:1, w:'„Es ist eine alte Geschichte, / Doch bleibt sie immer neu“ (V. 9–10).'},
+      {q:'Wer spricht in Strophe 1 und 2?', o:['ein lyrisches Ich, das selbst der Jüngling ist','ein neutraler Sprecher, der von außen erzählt','das Mädchen'], a:1, w:'Der Sprecher erzählt von „ein Jüngling“, „das Mädchen“ – von außen. In Strophe 3 kommentiert er allgemein.'},
+      {q:'„Doch bleibt sie immer neu“ (V. 10). Was drückt „doch“ aus?', o:['einen Grund','einen Gegensatz: alt, aber trotzdem immer neu','eine Zeitangabe'], a:1, w:'„doch“ stellt „alte Geschichte“ und „immer neu“ gegeneinander. Ersatz: „aber“ oder „trotzdem“.'},
+      {q:'„Dem bricht das Herz entzwei“ (V. 12). Welches Stilmittel?', o:['Metapher','Vergleich','Anapher'], a:0, w:'Das Herz bricht nicht wirklich. Gemeint ist großer Liebeskummer – eine Metapher.'},
+      {q:'„Und wem sie just passieret“ (V. 11): Was bewirkt das allgemeine „wem“?', o:['Es meint nur den Jüngling.','Es gilt für alle: Jede*r kann so etwas erleben.','Es meint nur Heinrich Heine.'], a:1, w:'Wie „man“ bei Kaléko macht „wem“ die Aussage allgemein.'},
+      {q:'„Das Mädchen heiratet aus Ärger / Den ersten besten Mann“ (V. 5–6). Wie wirkt das?', o:['romantisch','fast komisch und bitter zugleich: Heiraten aus Trotz','spannend wie ein Krimi'], a:1, w:'Eine Hochzeit aus Ärger mit irgendwem – das ist absurd und traurig zugleich.'},
+    ]},
 ];
 
 // ---------------- Hilfen ----------------
@@ -260,64 +431,31 @@ function quiz(el, items, opts) {
   render();
 }
 
-// Komma-Übung: Lücken zwischen Wörtern antippen
-function comma(el, items) {
-  let order = shuffle(items.map((_, i) => i)), pos = 0, score = 0, checked = false;
-  function render() {
-    const it = items[order[pos]];
-    const raw = it.s.replace(/\.$/, '').split(' ');
-    const words = [], need = new Set();
-    raw.forEach(w => { if (w === '^') need.add(words.length - 1); else words.push(w); });
-    checked = false;
-    let html = '';
-    words.forEach((w, i) => {
-      html += `<span>${esc(w)}</span>`;
-      if (i < words.length - 1) html += `<button class="slot" type="button" data-i="${i}" aria-label="Komma nach ${esc(w)}"></button> `;
-    });
-    el.innerHTML = `<div class="muted">Satz ${pos + 1} von ${items.length}</div>
-      <p>Tippe die Stellen an, an die ein Komma gehört. Manchmal ist es mehr als eins – manchmal keins.</p>
-      <div class="comma-line">${html}.</div>
-      <div class="row"><button class="btn primary ck">Prüfen</button><button class="btn ghost nx">Weiter</button><span class="score">${score} von ${pos} richtig</span></div>
-      <div class="feedback" role="status" aria-live="polite"></div>`;
-    el.querySelectorAll('.slot').forEach(s => s.onclick = () => { if (checked) return; s.classList.toggle('on'); s.textContent = s.classList.contains('on') ? ',' : ''; });
-    el.querySelector('.ck').onclick = () => {
-      if (checked) return; checked = true;
-      let ok = true;
-      el.querySelectorAll('.slot').forEach(s => {
-        const i = +s.dataset.i, on = s.classList.contains('on'), should = need.has(i);
-        if (on && should) s.classList.add('ok');
-        else if (on && !should) { s.classList.add('bad'); ok = false; }
-        else if (!on && should) { s.classList.add('miss'); s.textContent = ','; s.style.color = 'var(--red)'; ok = false; }
-      });
-      if (ok) score++;
-      const fb = el.querySelector('.feedback');
-      fb.className = 'feedback show ' + (ok ? 'good' : 'warn');
-      fb.textContent = (ok ? 'Richtig! ' : 'Nicht ganz – rot zeigt, wo es hakt. ') + it.w;
-      el.querySelector('.score').textContent = `${score} von ${pos + 1} richtig`;
-    };
-    el.querySelector('.nx').onclick = () => {
-      pos++;
-      if (pos >= items.length) {
-        el.innerHTML = `<div class="prompt"><b>Geschafft!</b> ${score} von ${items.length} Sätzen ganz richtig.</div><div class="row"><button class="btn primary again">Noch einmal</button></div>`;
-        el.querySelector('.again').onclick = () => { order = shuffle(items.map((_, i) => i)); pos = 0; score = 0; render(); };
-        return;
-      }
-      render();
-    };
-  }
-  render();
-}
+
+const poemHtml = it => it.p ? `<div class="poem">${it.p.split(' / ').map(esc).join('<br>')}${it.src ? `<div class="src">${esc(it.src)}</div>` : ''}</div>` : '';
 
 // ---------------- Start ----------------
 quiz(document.getElementById('wa'), WA, { options: WA_OPTS, prompt: it => 'Welche Wortart hat das markierte Wort?<br>' + markBr(it.s) });
 quiz(document.getElementById('sg'), SG, { options: SG_OPTS, prompt: it => 'Welches Satzglied ist markiert?<br>' + markBr(it.s) });
-quiz(document.getElementById('rs'), RS, { prompt: it => esc(it.q) });
-comma(document.getElementById('ko'), KO);
+quiz(document.getElementById('wz'), WZ, { wide: true, prompt: it => poemHtml(it) + esc(it.q) });
+quiz(document.getElementById('st1'), ST1, { options: ST_OPTS, prompt: it => esc(it.s) });
+quiz(document.getElementById('st2'), ST2, { wide: true, prompt: it => esc(it.q) });
+quiz(document.getElementById('in'), IN, { wide: true, prompt: it => esc(it.q) });
+quiz(document.getElementById('kw1'), KW1, { options: KW1_OPTS, prompt: it => esc(it.s) });
+quiz(document.getElementById('kw2'), KW2, { wide: true, prompt: it => esc(it.q) });
+
 (function () {
-  const t = document.getElementById('le-text');
-  t.innerHTML = '<h3>Handy ins Fach, Kopf frei</h3><p class="src">Bericht · Talbach-Anzeiger (erfunden)</p><ol>' +
-    LE_LINES.map((l, i) => `<li class="${LE_STARTS.includes(i + 1) && i ? 'p' : ''}">${esc(l)}</li>`).join('') + '</ol>';
-  quiz(document.getElementById('le'), LE, { wide: true, prompt: it => esc(it.q) });
+  const pick = document.getElementById('ng-pick'), text = document.getElementById('ng-text'), box = document.getElementById('ng');
+  function show(k) {
+    const gd = GED[k];
+    pick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    let html = `<h3>${esc(gd.titel)}</h3><p class="src">${esc(gd.autor)} · gemeinfrei</p><ol>`;
+    gd.str.forEach((st, si) => st.forEach((l, li) => { html += `<li class="${si && !li ? 'p' : ''}">${esc(l)}</li>`; }));
+    text.innerHTML = html + '</ol>';
+    quiz(box, gd.tasks, { wide: true, prompt: it => esc(it.q) });
+  }
+  GED.forEach((gd, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = gd.titel; b.onclick = () => show(k); pick.appendChild(b); });
+  show(0);
 })();
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
