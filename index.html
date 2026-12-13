@@ -65,20 +65,248 @@
   footer{color:var(--grey);font-size:12px;padding:18px 16px 28px;text-align:center}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:no-preference){.opts button,.slot{transition:background .15s,border-color .15s}}
+  /* ---------- Spielhalle ---------- */
+  .prof{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px}
+  .prof .lvname{font-weight:bold;color:#fff}
+  .prof .xpbar{flex:1 1 140px;height:10px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+  .prof .xpbar i{display:block;height:100%;background:var(--lime);width:0;transition:width .4s}
+  .prof .xptxt{font-size:13px;color:#D6E6D0}
+  .prof button{border:0;border-radius:99px;background:#fff;color:var(--green);font:inherit;font-size:13px;font-weight:bold;padding:6px 10px;cursor:pointer;min-height:32px}
+  .hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+  .gcard{border:0;text-align:left;background:var(--light);border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:var(--ink);min-height:120px;display:flex;flex-direction:column;gap:3px;position:relative}
+  .gcard:hover,.gcard:focus-visible{background:#E3F0DC}
+  .gcard .ic{font-size:30px;line-height:1}
+  .gcard b{color:var(--green);font-size:15px}
+  .gcard .tp{font-size:12px;color:var(--grey)}
+  .gcard .hs{font-size:12px;margin-top:auto;color:var(--orange);font-weight:bold}
+  .gcard.lock{opacity:.55}
+  .gcard .medal{position:absolute;top:8px;right:10px;font-size:18px}
+  .gcard.boss{background:#2b2b2b;color:#fff}.gcard.boss b{color:#F5D2BB}.gcard.boss .tp{color:#ccc}
+  .ghead{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+  .ghead b{font-size:18px;color:var(--green)}
+  .hud{display:flex;gap:12px;align-items:center;font-weight:bold;margin:4px 0 8px;flex-wrap:wrap;min-height:28px}
+  .hud .sc{color:var(--green);font-size:18px}
+  .hud .li{color:var(--red);letter-spacing:2px}
+  .hud .st{color:var(--orange)}
+  .hud .inf{margin-left:auto;background:var(--orange);color:#fff;border-radius:99px;padding:3px 10px;font-size:14px}
+  .stage{position:relative;height:min(68vh,460px);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0f3019 0%,#1E5631 100%);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+  .stage .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(10,30,16,.88);z-index:50;gap:10px}
+  .stage .ov h3{margin:0;font-size:24px;color:var(--lime)}
+  .stage .ov p{margin:0;max-width:460px;font-size:15px;color:#E6F0E2}
+  .stage .ov .big{font-size:40px;font-weight:bold;color:#fff}
+  .stage .ov .btn{background:var(--orange);color:#fff;font-size:17px;padding:12px 26px}
+  .ctrl{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+  .ctrl button{flex:1 1 0;min-height:54px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;padding:6px}
+  .ctrl button.alt{background:var(--orange)}
+  .ctrl button:active{filter:brightness(1.25)}
+  .ctrl button.ok{background:#2E8B57}.ctrl button.bad{background:var(--red)}
+  .sp{position:absolute;will-change:transform;white-space:nowrap}
+  .chip{background:#fff;color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:bold;font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .qbox{background:#FFFDF5;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;white-space:normal;box-shadow:0 3px 0 rgba(0,0,0,.3);border:2px solid #F5D2BB;cursor:pointer}
+  .flash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:26px;font-weight:bold;z-index:40;pointer-events:none;text-shadow:0 2px 4px rgba(0,0,0,.5);animation:fl .8s forwards}
+  @keyframes fl{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-90%) scale(1.3)}}
+  .lane-lab{position:absolute;bottom:4px;text-align:center;font-size:12px;font-weight:bold;color:var(--lime)}
+  .lane-line{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(255,255,255,.18)}
+  .gate{position:absolute;display:flex;gap:0}
+  .gate div{background:#FFFDF5;color:var(--ink);border-radius:10px;text-align:center;font-weight:bold;padding:8px 4px;margin:0 4px;font-size:15px;white-space:normal}
+  .sign{position:absolute;left:6%;width:88%;background:#F7D560;color:#222;border:3px solid #222;border-radius:10px;padding:8px;font-weight:bold;text-align:center;font-size:15px;white-space:normal}
+  .syl{display:inline-block;margin:4px 2px;padding:8px 9px;border-radius:8px;background:rgba(255,255,255,.12);font-size:20px;font-weight:bold;transition:background .1s}
+  .syl.cur{background:#F7D560;color:#222}
+  .syl.hit{background:#2E8B57;color:#fff}
+  .syl.err{background:var(--red);color:#fff}
+  .syl.miss{outline:3px solid var(--red)}
+  .center{position:absolute;left:0;right:0;text-align:center;padding:0 14px}
+  .verse{font-size:19px;line-height:1.4}
+  .verse.next{opacity:.5;font-size:16px}
+  .tbar{position:absolute;left:10%;width:80%;height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .tbar i{display:block;height:100%;background:var(--orange);width:100%}
+  .holes{position:absolute;inset:44px 8px 8px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:8px}
+  .hole{background:rgba(0,0,0,.28);border-radius:50% 50% 14px 14px/30% 30% 14px 14px;display:flex;align-items:center;justify-content:center;padding:4px;overflow:hidden}
+  .hole .qbox{font-size:13px;padding:6px;animation:pop .15s}
+  @keyframes pop{from{transform:translateY(60%)}to{transform:none}}
+  .stack{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column-reverse;gap:5px}
+  .stack .qbox{font-size:14px;padding:6px 8px}
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;height:100%}
+  .mem button{border:0;border-radius:10px;background:var(--orange);color:#fff;font:inherit;font-size:12px;font-weight:bold;padding:4px;cursor:pointer;white-space:normal;line-height:1.2}
+  .mem button.open{background:#FFFDF5;color:var(--ink)}
+  .mem button.done{background:#2E8B57;color:#fff}
+  .mil{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+  .mil .q{font-size:17px;font-weight:bold;background:rgba(0,0,0,.25);border-radius:12px;padding:10px}
+  .mil .ans{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .mil .ans button{border:2px solid #F7D560;background:#123d22;color:#fff;border-radius:99px;padding:10px;font:inherit;font-size:14px;cursor:pointer;min-height:48px}
+  .mil .ans button.ok{background:#2E8B57}.mil .ans button.bad{background:var(--red)}
+  .mil .ladder{display:flex;gap:3px;flex-wrap:wrap;font-size:11px}
+  .mil .ladder span{padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.12)}
+  .mil .ladder span.on{background:#F7D560;color:#222}
+  .mil .jk{display:flex;gap:6px}
+  .mil .jk button{flex:1;border:0;border-radius:10px;padding:8px;background:var(--orange);color:#fff;font:inherit;font-weight:bold;cursor:pointer}
+  .mil .jk button:disabled{opacity:.35}
+  .bossg{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+  .bossg .hp{height:14px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+  .bossg .hp i{display:block;height:100%;background:var(--red);transition:width .3s}
+  .bossg .bossimg{font-size:54px;text-align:center;line-height:1}
+  .bossg .bossimg.hit{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-10px) rotate(-6deg)}75%{transform:translateX(10px) rotate(6deg)}}
+  .bossg details{background:#FFFDF5;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:14px}
+  .bossg .q{font-weight:bold;font-size:16px}
+  .bossg .ans{display:grid;gap:6px}
+  .bossg .ans button{border:0;border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;min-height:44px}
+  .bossg .ans button.ok{background:#C9E8C0}.boss .ans button.bad{background:#F6C9C4}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-weight:bold;z-index:999;animation:fl2 2.6s forwards;max-width:90vw;text-align:center}
+  @keyframes fl2{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+  .conf{position:fixed;top:-10px;width:9px;height:14px;z-index:998;pointer-events:none;animation:cf 1.8s linear forwards}
+  @keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:900;padding:16px}
+  .urk{background:#FFFDF5;border:6px double var(--green);border-radius:14px;padding:20px;max-width:460px;width:100%;text-align:center;color:var(--ink)}
+  .urk h2{color:var(--green);margin:4px 0}
+  .urk input{font:inherit;font-size:18px;text-align:center;border:0;border-bottom:2px solid var(--green);background:transparent;width:80%;margin:8px 0}
+  .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:8px 0}
+  .badges span{background:var(--light);border-radius:99px;padding:3px 8px;font-size:12px}
+  @media print{body>*:not(.modal){display:none!important}.modal{position:static;background:none}}
+  /* ================= LYRIK-ARCADE (Spielhalle 2.0) ================= */
+  #pane-sh{--ax-font:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Trebuchet MS",system-ui,sans-serif}
+  #pane-sh .ax-hero{border-radius:22px;padding:18px 16px 16px;color:#fff;background:linear-gradient(135deg,#7b2ff7 0%,#f107a3 55%,#ff8a00 100%);box-shadow:0 8px 0 rgba(90,20,120,.25);margin:6px 0 16px;font-family:var(--ax-font);position:relative;overflow:hidden}
+  #pane-sh .ax-hero h2{margin:0 0 4px;font-size:28px;font-weight:900;letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.2);color:#fff}
+  #pane-sh .ax-hero p{margin:0;font-size:15px;line-height:1.4;max-width:560px;color:#fff}
+  #pane-sh .ax-hero .deco{position:absolute;right:-6px;top:-8px;font-size:78px;opacity:.9;transform:rotate(12deg)}
+  #pane-sh .ax-lvl{display:flex;gap:10px;align-items:center;margin-top:12px;background:rgba(255,255,255,.2);border-radius:99px;padding:6px 8px 6px 14px;font-weight:800;font-size:14px;flex-wrap:wrap}
+  #pane-sh .ax-lvl .bar{flex:1 1 120px;height:12px;border-radius:99px;background:rgba(0,0,0,.2);overflow:hidden}
+  #pane-sh .ax-lvl .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe259,#ffa751);border-radius:99px}
+  #pane-sh .ax-lvl button{border:0;border-radius:99px;background:#fff;color:#7b2ff7;font:inherit;font-weight:900;padding:7px 12px;cursor:pointer}
+  #pane-sh .ax-sec{font-family:var(--ax-font);font-weight:900;font-size:19px;margin:18px 2px 8px;color:#3a1a5e;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+  #pane-sh .ax-sec small{font-weight:700;font-size:13px;color:#8a7a99}
+  #pane-sh .ax-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  #pane-sh .ax-card{position:relative;border:0;border-radius:22px;padding:14px 12px 12px;min-height:168px;text-align:left;color:#fff;cursor:pointer;font-family:var(--ax-font);display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 7px 0 var(--c3),0 10px 18px rgba(0,0,0,.18);transition:transform .12s}
+  #pane-sh .ax-card:hover{transform:translateY(-3px)}
+  #pane-sh .ax-card:active{transform:translateY(4px);box-shadow:0 3px 0 var(--c3)}
+  #pane-sh .ax-card .ic{font-size:46px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));animation:axbob 2.4s ease-in-out infinite}
+  #pane-sh .ax-card:nth-child(2n) .ic{animation-delay:-1.2s}
+  #pane-sh .ax-card b{font-size:17px;font-weight:900;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+  #pane-sh .ax-card .chip{align-self:flex-start;background:rgba(255,255,255,.28);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:800}
+  #pane-sh .ax-card .stars{margin-top:auto;font-size:18px;letter-spacing:1px}
+  #pane-sh .ax-card .stars .off{opacity:.35;filter:grayscale(1)}
+  #pane-sh .ax-card .rec{font-size:12px;font-weight:800;opacity:.92}
+  #pane-sh .ax-card.lock{filter:grayscale(.85);opacity:.8}
+  #pane-sh .ax-card .new{position:absolute;top:10px;right:10px;background:#ffe259;color:#7a3b00;border-radius:99px;font-size:11px;font-weight:900;padding:2px 8px;transform:rotate(6deg)}
+  @keyframes axbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+  #pane-sh .ax-reset{margin-top:18px;text-align:right}
+  #pane-sh .ax-reset button{border:0;background:none;color:#8a7a99;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+
+  /* ---------- Spielansicht ---------- */
+  #pane-sh .ax-arena{font-family:var(--ax-font)}
+  #pane-sh .ax-top{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+  #pane-sh .ax-top .ttl{font-weight:900;font-size:18px;color:#3a1a5e;flex:1;line-height:1.1}
+  #pane-sh .ax-rbtn{border:0;border-radius:99px;font:inherit;font-weight:900;font-size:15px;padding:9px 14px;cursor:pointer;background:#efe6fb;color:#5a2a9e;box-shadow:0 4px 0 #d3c2ee;min-height:42px}
+  #pane-sh .ax-rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #d3c2ee}
+  #pane-sh .ax-stage{position:relative;height:min(74vh,580px);min-height:430px;border-radius:24px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#222;box-shadow:0 8px 0 rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+  #pane-sh .ax-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #pane-sh .ax-layer{position:absolute;inset:0;pointer-events:none}
+  #pane-sh .ax-layer .pe{pointer-events:auto}
+  #pane-sh .ax-hud{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;align-items:center;z-index:5;pointer-events:none;flex-wrap:wrap}
+  #pane-sh .ax-pill{background:rgba(255,255,255,.92);color:#3a1a5e;border-radius:99px;padding:4px 11px;font-weight:900;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap}
+  #pane-sh .ax-pill.sc{font-size:17px;min-width:64px;text-align:center}
+  #pane-sh .ax-pill.sc.pump{animation:axpump .25s}
+  #pane-sh .ax-pill.hearts{letter-spacing:1px;font-size:14px}
+  #pane-sh .ax-pill.combo{background:linear-gradient(90deg,#ff512f,#f09819);color:#fff;animation:axpump .3s}
+  #pane-sh .ax-pill.lv{margin-left:auto;background:#3a1a5e;color:#ffe259}
+  #pane-sh .ax-pill.pw{background:#00c6ff;color:#fff}
+  @keyframes axpump{50%{transform:scale(1.25)}}
+  #pane-sh .ax-banner{position:absolute;left:8px;right:8px;top:46px;z-index:4;background:#fff;color:#2a1640;border-radius:16px;padding:8px 12px;font-weight:800;font-size:15px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.25);text-align:center}
+  #pane-sh .ax-banner .k{display:block;font-size:11px;font-weight:900;color:#a070d0;text-transform:uppercase;letter-spacing:.8px}
+  #pane-sh .ax-banner .tg{color:#f107a3;font-size:20px;font-weight:900}
+  #pane-sh .ax-banner mark{background:#ffe259;color:#2a1640;border-radius:5px;padding:0 4px}
+  #pane-sh .ax-banner.pop{animation:axin .35s}
+  @keyframes axin{from{transform:translateY(-12px) scale(.95);opacity:0}}
+  #pane-sh .ax-ov{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12),rgba(20,8,40,.86) 70%)}
+  #pane-sh .ax-ov .big{font-size:76px;line-height:1;animation:axbob 2s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+  #pane-sh .ax-ov h3{margin:0;font-size:30px;font-weight:900;color:#ffe259;text-shadow:0 3px 0 #b5179e,0 6px 0 rgba(0,0,0,.25);line-height:1.1}
+  #pane-sh .ax-ov p{margin:0;max-width:420px;font-size:15px;line-height:1.4;color:#fff}
+  #pane-sh .ax-ov .sub{font-size:13px;color:#d9c8f5}
+  #pane-sh .ax-play{border:0;border-radius:99px;font:inherit;font-weight:900;font-size:22px;padding:14px 38px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#5ee35e,#1fae3b);box-shadow:0 7px 0 #137a28,0 10px 20px rgba(0,0,0,.3);animation:axpulse 1.4s infinite}
+  #pane-sh .ax-play:active{transform:translateY(5px);box-shadow:0 2px 0 #137a28}
+  @keyframes axpulse{50%{transform:scale(1.06)}}
+  #pane-sh .ax-btn2{border:0;border-radius:99px;font:inherit;font-weight:900;font-size:15px;padding:10px 18px;cursor:pointer;color:#5a2a9e;background:#fff;box-shadow:0 5px 0 #c9b3ec}
+  #pane-sh .ax-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  #pane-sh .ax-count{font-size:110px;font-weight:900;color:#fff;text-shadow:0 6px 0 #f107a3,0 12px 0 rgba(0,0,0,.25);animation:axcount .8s}
+  @keyframes axcount{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+  #pane-sh .ax-stars{font-size:46px;letter-spacing:4px}
+  #pane-sh .ax-stars span{display:inline-block;animation:axstar .5s backwards}
+  #pane-sh .ax-stars span.off{filter:grayscale(1);opacity:.3}
+  @keyframes axstar{from{transform:scale(0) rotate(-180deg)}}
+  #pane-sh .ax-score{font-size:46px;font-weight:900;color:#fff;line-height:1}
+  #pane-sh .ax-rec{background:#ffe259;color:#7a3b00;border-radius:99px;padding:3px 12px;font-weight:900;font-size:14px;animation:axpump .6s 3}
+  #pane-sh .ax-fix{background:rgba(255,255,255,.95);color:#2a1640;border-radius:16px;padding:10px 12px;text-align:left;font-size:13.5px;line-height:1.35;max-width:440px;width:100%;max-height:30%;overflow:auto}
+  #pane-sh .ax-fix b{color:#b5179e}
+  #pane-sh .ax-fix div{margin:3px 0}
+  #pane-sh .ax-ctrl{display:flex;gap:8px;margin:10px 0 0}
+  #pane-sh .ax-ctrl:empty{display:none}
+  #pane-sh .ax-ctrl button{flex:1 1 0;min-height:58px;border:0;border-radius:18px;font:inherit;font-weight:900;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#a66cff,#7b2ff7);box-shadow:0 6px 0 #4f1aa8;padding:6px;line-height:1.15}
+  #pane-sh .ax-ctrl button:active,#pane-sh .ax-ctrl button.down{transform:translateY(4px);box-shadow:0 2px 0 #4f1aa8}
+  #pane-sh .ax-ctrl button.b2{background:linear-gradient(180deg,#ff9a44,#fc6076);box-shadow:0 6px 0 #b83a4b}
+  #pane-sh .ax-ctrl button.b3{background:linear-gradient(180deg,#43e97b,#1fae5b);box-shadow:0 6px 0 #137a3c}
+  #pane-sh .ax-ctrl button.b4{background:linear-gradient(180deg,#4facfe,#2b6fd6);box-shadow:0 6px 0 #1b4a99}
+  #pane-sh .ax-ctrl button.drum{min-height:88px;font-size:22px;background:radial-gradient(circle at 50% 40%,#ff6fd8,#b5179e);box-shadow:0 8px 0 #6d0b5f}
+  #pane-sh .ax-learn{margin:18px 0 6px;border-radius:22px;background:#fffaf0;border:3px solid #ffe0a3;padding:14px 16px;color:#2a1640;font-family:inherit}
+  #pane-sh .ax-learn h3{margin:0 0 6px;font-family:var(--ax-font);font-weight:900;color:#b35c00;font-size:19px}
+  #pane-sh .ax-learn h4{margin:12px 0 4px;color:#7b2ff7;font-size:15px}
+  #pane-sh .ax-learn p{margin:4px 0;line-height:1.45}
+  #pane-sh .ax-learn{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+  #pane-sh .ax-learn table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+  #pane-sh .ax-learn td,#pane-sh .ax-learn th{border:1px solid #f1d9a8;padding:5px 7px;vertical-align:top;text-align:left}
+  #pane-sh .ax-learn th{background:#fff0cf;hyphens:manual;-webkit-hyphens:manual}
+  #pane-sh .ax-learn td:first-child{hyphens:manual;-webkit-hyphens:manual}
+
+  #pane-sh .ax-learn .merke{background:#7b2ff7;color:#fff;border-radius:14px;padding:9px 12px;margin-top:10px;font-weight:700}
+  #pane-sh .ax-learn .bsp{background:#fff;border-left:5px solid #ffb347;border-radius:8px;padding:6px 10px;margin:6px 0;font-style:italic}
+  #pane-sh .ax-learn .tab-scroll{overflow-x:auto}
+  #pane-sh .ax-modal{position:absolute;inset:0;z-index:30;background:rgba(20,8,40,.75);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+  #pane-sh .ax-modal .ax-learn{margin:0;max-width:520px;width:100%;position:relative}
+  #pane-sh .ax-modal .x{position:sticky;top:0;float:right;border:0;border-radius:99px;background:#7b2ff7;color:#fff;font-weight:900;font-size:16px;width:36px;height:36px;cursor:pointer}
+  /* DOM-Spiele im neuen Look */
+  #pane-sh .ax-dom{position:absolute;inset:0;padding:52px 12px 12px;display:flex;flex-direction:column;gap:8px;overflow:auto;pointer-events:auto}
+  #pane-sh .ax-q{background:#fff;color:#2a1640;border-radius:18px;padding:10px 12px;font-weight:800;font-size:16px;line-height:1.3;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+  #pane-sh .ax-ans{display:grid;gap:8px}
+  #pane-sh .ax-ans.two{grid-template-columns:1fr 1fr}
+  #pane-sh .ax-ans button{border:0;border-radius:16px;padding:11px 12px;font:inherit;font-weight:800;font-size:14.5px;text-align:left;cursor:pointer;color:#2a1640;background:#fff;box-shadow:0 5px 0 #c9b3ec;line-height:1.25;min-height:48px}
+  #pane-sh .ax-ans button b{display:inline-block;background:#7b2ff7;color:#fff;border-radius:99px;width:24px;height:24px;text-align:center;line-height:24px;margin-right:6px;font-size:13px}
+  #pane-sh .ax-ans button.ok{background:#5ee35e;color:#fff;box-shadow:0 5px 0 #137a28}
+  #pane-sh .ax-ans button.bad{background:#ff5f6d;color:#fff;box-shadow:0 5px 0 #a3202d;animation:axshake .4s}
+  #pane-sh .ax-ans button:disabled{cursor:default}
+  @keyframes axshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  #pane-sh .ax-ladder{display:flex;flex-wrap:wrap;gap:4px}
+  #pane-sh .ax-ladder span{background:rgba(255,255,255,.2);color:#fff;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:800}
+  #pane-sh .ax-ladder span.on{background:#ffe259;color:#7a3b00;transform:scale(1.15)}
+  #pane-sh .ax-ladder span.safe{outline:2px solid #ffe259}
+  #pane-sh .ax-jk{display:flex;gap:8px}
+  #pane-sh .ax-jk button{flex:1;border:0;border-radius:14px;padding:9px;font:inherit;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff9a44,#fc6076);box-shadow:0 4px 0 #b83a4b}
+  #pane-sh .ax-jk button:disabled{opacity:.3}
+  #pane-sh .ax-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1}
+  #pane-sh .ax-mem button{border:0;border-radius:14px;font:inherit;font-weight:800;font-size:12px;line-height:1.15;padding:4px;cursor:pointer;color:#fff;background:linear-gradient(160deg,#ff6fd8,#7b2ff7);box-shadow:0 4px 0 #4f1aa8;transition:transform .25s;min-height:64px}
+  #pane-sh .ax-mem button.open{background:#fff;color:#2a1640;transform:rotateY(360deg)}
+  #pane-sh .ax-mem button.done{background:#5ee35e;color:#fff;box-shadow:0 4px 0 #137a28}
+  #pane-sh .ax-poem{background:#fffaf0;color:#2a1640;border-radius:14px;padding:6px 10px;font-size:13.5px}
+  #pane-sh .ax-poem summary{font-weight:900;cursor:pointer}
+  @media (max-width:420px){#pane-sh .ax-grid{grid-template-columns:1fr 1fr;gap:10px}#pane-sh .ax-card{min-height:156px;padding:12px 10px}#pane-sh .ax-card b{font-size:15.5px}#pane-sh .ax-card .ic{font-size:40px}}
+  @media (prefers-reduced-motion:reduce){#pane-sh .ax-card .ic,#pane-sh .ax-play,#pane-sh .ax-ov .big{animation:none}}
+  #pane-sh .ax-hero-grid{grid-template-columns:1fr}
+  #pane-sh .ax-hero-grid .ax-card{min-height:120px;border:3px solid #ff3df2;font-family:"Courier New",monospace}
+  #pane-sh .ax-hero-grid .ax-card b{color:#ffe14d;font-size:22px;letter-spacing:2px;text-transform:uppercase;text-shadow:2px 2px 0 #ff3df2}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="kicker">Deutsch 10 · Lyrik · Woche 8 und 9 · freiwillig</div>
+    <div class="kicker">Deutsch 10 · Lyrik · Spielhalle und Übungen · fit für die KÜ</div>
     <h1>Gedichte knacken</h1>
-    <p>Elsenztalschule Bammental · Übungen zu unseren Gedichten · sofortige Rückmeldung · so oft du willst</p>
+    <p>Elsenztalschule Bammental · Lyrik-Arcade mit 11 Spielen und alle Übungen zu unseren Gedichten · sammle XP und steig auf</p>
+    <div class="prof" id="prof"><span class="lvname"></span><span class="xpbar"><i></i></span><span class="xptxt"></span><button type="button" id="urk-btn">🏅 Urkunde</button></div>
   </div>
 </header>
 
 <main class="wrap">
   <nav role="tablist" aria-label="Übungen">
-    <button role="tab" aria-selected="true" data-pane="wa">Wortarten</button>
+    <button role="tab" aria-selected="true" data-pane="sh">🎮 Spielhalle</button>
+    <button role="tab" aria-selected="false" data-pane="wa">Wortarten</button>
     <button role="tab" aria-selected="false" data-pane="sg">Satzglieder</button>
     <button role="tab" aria-selected="false" data-pane="wz">Werkzeugkasten</button>
     <button role="tab" aria-selected="false" data-pane="st">Stilmittel</button>
@@ -87,7 +315,12 @@
     <button role="tab" aria-selected="false" data-pane="ng">Neue Gedichte</button>
   </nav>
 
-  <section id="pane-wa" role="tabpanel">
+  <section id="pane-sh" role="tabpanel">
+    <div id="hall"></div>
+    <div id="arena" hidden></div>
+  </section>
+
+  <section id="pane-wa" role="tabpanel" hidden>
     <details class="card"><summary>Spickzettel: Wortarten</summary>
       <div class="tip">
         <div><b>Nomen</b>Artikelprobe: der, die, das, ein. Großschreibung.</div>
@@ -181,7 +414,7 @@
   </section>
 </main>
 
-<footer>Deutsch Klasse 10 · Elsenztalschule Bammental · Lyrik, Woche 8 und 9 · Gedichte im Reiter „Neue Gedichte“ sind gemeinfrei · Es werden keine Daten gespeichert.</footer>
+<footer>Deutsch Klasse 10 · Elsenztalschule Bammental · Lyrik · Übungsgedichte „Ein herrlicher Montag“ und „Man müsste mal“ für diese Klasse geschrieben · Gedichte im Reiter „Neue Gedichte“ sind gemeinfrei · Punkte und Rekorde werden nur auf deinem Gerät gespeichert, nichts wird verschickt.</footer>
 
 <script>
 // ---------------- Daten ----------------
@@ -404,7 +637,7 @@ function quiz(el, items, opts) {
       b.onclick = () => {
         if (answered) return; answered = true; done++;
         const right = opts.options ? t === it.a : i === it.a;
-        if (right) score++;
+        if (right) { score++; if (typeof addXP === 'function') addXP(5); }
         box.querySelectorAll('button').forEach((x, j) => {
           x.disabled = true;
           const isA = opts.options ? x.textContent === it.a : j === it.a;
@@ -458,9 +691,1420 @@ quiz(document.getElementById('kw2'), KW2, { wide: true, prompt: it => esc(it.q) 
   show(0);
 })();
 
+const INVADERS_HTML = "<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Vers-Invaders · Deutsch 10<\/title><style>:root{--bg:#0b0b16;--scr:#05050c;--g:#39ff14;--y:#ffe14d;--m:#ff3df2;--c:#2de2ff;--r:#ff4d4d;--w:#f2f2f2;--dim:#7a7a99;--mono:\"Courier New\",ui-monospace,Menlo,Consolas,monospace}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--bg);color:var(--w);font:17px/1.5 var(--mono)}\nbutton{font:inherit}\n.rt-wrap{max-width:640px;margin:0 auto;padding:10px 10px 40px}\n.rt-cab{background:linear-gradient(#2a1f4a,#16112b);border:4px solid #3d2f6b;border-radius:14px;padding:10px;box-shadow:0 0 0 4px #0b0b16,0 0 24px rgba(255,61,242,.25)}\n.rt-marquee{text-align:center;font-weight:bold;letter-spacing:4px;color:var(--y);text-shadow:0 0 6px var(--m),2px 2px 0 var(--m);font-size:22px;margin:2px 0 8px;text-transform:uppercase}\n.rt-screen{position:relative;background:var(--scr);border:3px solid #000;border-radius:8px;overflow:hidden}\n.rt-screen::after{content:\"\";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);z-index:9}\n.rt-screen canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}\n.rt-ctrl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:10px}\n.rt-ctrl button{min-height:60px;border:0;border-radius:10px;font-weight:bold;font-size:18px;color:#111;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none}\n.rt-ctrl .mv{background:#c9c9d9}\n.rt-ctrl .fire{background:var(--r);color:#fff;letter-spacing:2px}\n.rt-ctrl button:active,.rt-ctrl button.dn{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.5)}\n.rt-ctrl[hidden]{display:none}\n.rt-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}\n.rt-btn{border:2px solid var(--c);background:transparent;color:var(--c);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:bold;min-height:40px}\n.rt-btn.big{border-color:var(--g);color:#000;background:var(--g);font-size:20px;padding:12px 26px;box-shadow:0 0 14px rgba(57,255,20,.6)}\n.rt-btn.y{border-color:var(--y);color:var(--y)}\n/* Frage-Phase (über dem Bildschirm) */\n.rt-q{position:absolute;inset:0;z-index:5;background:rgba(5,5,12,.97);overflow:auto;padding:12px 12px 16px}\n.rt-q .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--y);font-weight:bold;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-bottom:2px dashed #33334d;padding-bottom:6px;margin-bottom:8px}\n.rt-q .hd span:last-child{color:var(--c)}\n.rt-poem{border:2px solid #33334d;border-radius:6px;padding:8px 8px;margin:0 0 10px;font-size:15.5px;line-height:1.45;color:#e8e8ff}\n.rt-poem summary{color:var(--c);cursor:pointer;font-weight:bold}\n.rt-poem .t{color:var(--y);font-weight:bold;margin-top:4px}.rt-poem .a{color:var(--dim);font-size:13px;margin-bottom:4px}\n.rt-v{display:grid;grid-template-columns:26px 1fr;border-radius:4px;padding:1px 3px}\n.rt-v .n{color:var(--dim);font-size:12px;text-align:right;padding-right:6px;padding-top:2px}\n.rt-v.gap{height:8px}\n.rt-v.pk{cursor:pointer;outline:1px dashed #33334d;margin:2px 0}\n.rt-v.pk:hover{background:#1a1a33}\n.rt-v.right{background:#0f3d14;outline:2px solid var(--g)}.rt-v.wrong{background:#3d0f0f;outline:2px solid var(--r)}\n.rt-task{font-weight:bold;font-size:16.5px;margin:4px 0 8px;color:#fff}\n.rt-opts{display:grid;gap:8px}\n.rt-opt{border:2px solid #4a4a77;background:#11112a;color:#fff;border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;line-height:1.35;min-height:48px;font-size:15.5px}\n.rt-opt:hover{border-color:var(--c)}\n.rt-opt.right{border-color:var(--g);background:#0f3d14}.rt-opt.wrong{border-color:var(--r);background:#3d0f0f}\n.rt-opt:disabled{cursor:default}\n.rt-fb{margin:10px 0;padding:10px 12px;border-radius:8px;font-size:15px;line-height:1.4}\n.rt-fb.ok{background:#0f3d14;border-left:5px solid var(--g)}.rt-fb.no{background:#3d0f0f;border-left:5px solid var(--r)}\n.rt-loot{margin:10px 0;padding:10px 12px;border:2px solid var(--y);border-radius:8px;color:var(--y);font-weight:bold;text-align:center}\n.rt-build{background:#11112a;border:2px solid #4a4a77;border-radius:8px;padding:10px;line-height:2.3;font-size:15.5px}\n.rt-build select{font:inherit;font-size:15px;background:#000;color:var(--c);border:2px solid var(--c);border-radius:6px;padding:2px 4px;max-width:100%}\n.rt-build select.right{border-color:var(--g);color:var(--g)}.rt-build select.wrong{border-color:var(--r);color:var(--r)}\n.rt-typed{white-space:pre-wrap;color:var(--g);background:#000;border:2px solid var(--g);border-radius:8px;padding:10px;margin-top:8px;min-height:3em}\n.rt-typed::after{content:\"█\";animation:rtblink 1s steps(1) infinite}\n@keyframes rtblink{50%{opacity:0}}\n/* Lernkarte */\n.rt-learn{margin-top:16px;background:#fffbe8;color:#1d1a10;border-radius:10px;padding:12px 14px;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:15.5px;line-height:1.45}\n.rt-learn h3{margin:0 0 6px;font-family:var(--mono);font-size:17px;color:#6b2fb3}\n.rt-learn table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}\n.rt-learn td,.rt-learn th{border:1px solid #e3d9a8;padding:5px 6px;text-align:left;vertical-align:top}\n.rt-learn th{background:#fff0b8}\n.rt-learn .merke{background:#6b2fb3;color:#fff;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:600}\n.rt-learn .bsp{border-left:4px solid #e0b100;background:#fff;padding:5px 9px;margin:6px 0;font-style:italic}\n/* Auswertung */\n.rt-res table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}\n.rt-res td{border-bottom:1px dashed #33334d;padding:5px 4px}\n.rt-res .ok{color:var(--g)}.rt-res .no{color:var(--r)}\n.rt-center{text-align:center}\n.rt-title{color:var(--y);font-size:26px;font-weight:bold;letter-spacing:2px;text-shadow:2px 2px 0 var(--m);margin:6px 0}\n.rt-blink{animation:rtblink 1.2s steps(1) infinite}\n\n.rt-screen.qmode canvas{display:none}\n.rt-screen.qmode .rt-q{position:static;inset:auto;overflow:visible;min-height:320px}\n.rt-screen.qmode::after{opacity:.5}\n<\/style><\/head><body><div class=\"rt-wrap\">\n<div class=\"rt-bar\"><span style=\"color:var(--dim);font-size:13px\">Deutsch 10 · Lyrik · Retro-Arcade<\/span><button type=\"button\" class=\"rt-btn\" id=\"rt-snd\">♪ TON AUS<\/button><\/div>\n<div class=\"rt-cab\"><div class=\"rt-marquee\">Vers-Invaders<\/div><div class=\"rt-screen\"><canvas id=\"rt-cv\"><\/canvas><\/div>\n<div class=\"rt-ctrl\" id=\"rt-ctrl\" hidden><button type=\"button\" class=\"mv\" id=\"rt-l\" aria-label=\"links\">◀<\/button><button type=\"button\" class=\"mv\" id=\"rt-r\" aria-label=\"rechts\">▶<\/button><button type=\"button\" class=\"fire\" id=\"rt-f\">FEUER<\/button><\/div><\/div>\n<section class=\"rt-learn\" id=\"rt-learn\"><\/section>\n<p style=\"color:var(--dim);font-size:12.5px;margin-top:14px\">Gedicht: Jakob van Hoddis, „Weltende“ (1911), gemeinfrei. Punkte werden nur auf diesem Gerät gespeichert.<\/p><\/div>\n<script>// =====================================================================\n// VERS-INVADERS · Retro-Arcade (Prototyp)\n// Prinzip: ruhige Frage-Phase am ganzen Gedicht → Tinte/Schilde → Action-Welle\n// =====================================================================\nconst RT_SAVE = 'deutsch10_lyrik_retro_v1';\nlet RTS = { hs: {}, sound: false };\ntry { const r = localStorage.getItem(RT_SAVE); if (r) RTS = Object.assign(RTS, JSON.parse(r)); } catch (e) {}\nconst rtSave = () => { try { localStorage.setItem(RT_SAVE, JSON.stringify(RTS)); } catch (e) {} };\nconst esc = t => String(t).replace(/&/g, '&amp;').replace(/<\/g, '&lt;').replace(/\"/g, '&quot;');\nconst shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };\nconst el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };\nconst $ = s => document.querySelector(s);\n\n// ---------------------------------------------------------------- 8-BIT-SOUND\nconst SFX = (() => {\n  let ac = null;\n  const ctx = () => { if (!ac) try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} if (ac && ac.state === 'suspended') ac.resume(); return ac; };\n  const tone = (f1, f2, d, type = 'square', v = .07, dl = 0) => { const a = ctx(); if (!a) return; const t = a.currentTime + dl, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .02); };\n  const noise = (d, v = .12) => { const a = ctx(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * d, a.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length); const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = v; s.connect(g); g.connect(a.destination); s.start(); };\n  const fx = {\n    shot: () => tone(880, 220, .09), boom: () => noise(.18), hit: () => { noise(.35, .2); tone(200, 50, .4, 'sawtooth', .08); },\n    step: (n) => tone([98, 92, 87, 82][n % 4], 0, .07, 'square', .06), ufo: () => tone(600, 900, .12, 'sine', .05),\n    ok: () => [523, 659, 784].forEach((f, i) => tone(f, 0, .1, 'square', .06, i * .08)), no: () => tone(196, 98, .3, 'square', .07),\n    coin: () => { tone(988, 0, .06); tone(1319, 0, .2, 'square', .07, .06); }, type: () => tone(1800, 0, .015, 'square', .02),\n    win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, 0, .14, 'square', .06, i * .1)), over: () => [392, 330, 262, 196].forEach((f, i) => tone(f, 0, .22, 'triangle', .1, i * .2)),\n  };\n  return { play: (n, a) => { if (RTS.sound && fx[n]) try { fx[n](a); } catch (e) {} }, unlock: () => { if (RTS.sound) ctx(); } };\n})();\n\n// ---------------------------------------------------------------- PIXEL-SPRITES (eigene Figuren)\nconst SPR = {\n  // Tintenklecks-Monster, Buchstaben-Wurm, Fehlerteufel – je 2 Bilder, 11 × 8\n  klecks: [['...XXXXX...', '..XXXXXXX..', '.XX.XXX.XX.', '.XXXXXXXXX.', '.XXXXXXXXX.', '..X.X.X.X..', '.X.X...X.X.', '...........'],\n           ['...XXXXX...', '..XXXXXXX..', '.XX.XXX.XX.', '.XXXXXXXXX.', '.XXXXXXXXX.', '..X.X.X.X..', '..X.X.X.X..', '.X.......X.']],\n  wurm: [['..X.....X..', '...X...X...', '..XXXXXXX..', '.XX.XXX.XX.', 'XXXXXXXXXXX', 'X.XXXXXXX.X', 'X.X.....X.X', '...XX.XX...'],\n         ['..X.....X..', 'X..X...X..X', 'X.XXXXXXX.X', 'XXX.XXX.XXX', 'XXXXXXXXXXX', '.XXXXXXXXX.', '..X.....X..', '.X.......X.']],\n  teufel: [['.X.......X.', '.XX.....XX.', '..XXXXXXX..', '.XX.XXX.XX.', '.XXXXXXXXX.', '..XX...XX..', '...XXXXX...', '..X.....X..'],\n           ['.X.......X.', '..XX...XX..', '..XXXXXXX..', '.XX.XXX.XX.', '.XXXXXXXXX.', '..XX...XX..', '...XXXXX...', '...X...X...']],\n  fueller: ['.....X.....', '....XXX....', '....X.X....', '...XXXXX...', '...XXXXX...', '.XXXXXXXXX.', 'XXXXXXXXXXX', 'XXXXXXXXXXX'],\n  buch: ['..XXXXXXXXXX..', '.XX....XX...X.', 'XXXXXXXXXXXXXX', '.X.X.X.X.X.X..'],\n  herz: ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'],\n  boom: ['X...X...X', '.X.X.X.X.', '..X...X..', 'XX.....XX', '..X...X..', '.X.X.X.X.', 'X...X...X'],\n};\nfunction drawSpr(c, rows, x, y, col) { c.fillStyle = col; rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === 'X') c.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); }); }\nfunction pixText(c, t, x, y, col = '#fff', align = 'left', size = 8) { c.font = `bold ${size}px \"Courier New\",monospace`; c.textAlign = align; c.textBaseline = 'top'; c.fillStyle = '#000'; c.fillText(t, Math.round(x) + 1, Math.round(y) + 1); c.fillStyle = col; c.fillText(t, Math.round(x), Math.round(y)); }\n\n// ---------------------------------------------------------------- SPIELZUSTAND\nconst W = 180, H = 240;\nlet cv, c, G = null, raf = 0;\nfunction setup() {\n  cv = $('#rt-cv'); cv.width = W; cv.height = H; c = cv.getContext('2d'); c.imageSmoothingEnabled = false;\n  $('#rt-snd').onclick = e => { RTS.sound = !RTS.sound; rtSave(); e.target.textContent = RTS.sound ? '♪ TON AN' : '♪ TON AUS'; SFX.unlock(); SFX.play('coin'); };\n  $('#rt-snd').textContent = RTS.sound ? '♪ TON AN' : '♪ TON AUS';\n  const hold = (btn, k) => { const on = e => { e.preventDefault(); keys[k] = true; btn.classList.add('dn'); }, off = () => { keys[k] = false; btn.classList.remove('dn'); }; btn.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, off)); };\n  hold($('#rt-l'), 'l'); hold($('#rt-r'), 'r'); hold($('#rt-f'), 'f');\n  document.addEventListener('keydown', e => { if (!G || G.phase !== 'wave') return; if (e.key === 'ArrowLeft') keys.l = true; if (e.key === 'ArrowRight') keys.r = true; if (e.key === ' ') { keys.f = true; e.preventDefault(); } });\n  document.addEventListener('keyup', e => { if (e.key === 'ArrowLeft') keys.l = false; if (e.key === 'ArrowRight') keys.r = false; if (e.key === ' ') keys.f = false; });\n  cv.addEventListener('pointerdown', e => { drag = true; dragTo(e); });\n  cv.addEventListener('pointermove', e => { if (drag) dragTo(e); });\n  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => drag = false));\n  titleScreen();\n}\nconst keys = { l: false, r: false, f: false }; let drag = false;\nfunction dragTo(e) { if (!G || G.phase !== 'wave') return; const r = cv.getBoundingClientRect(); G.px = Math.max(6, Math.min(W - 6, (e.clientX - r.left) / r.width * W)); }\n\n// ---------------------------------------------------------------- TITEL + LEVELWAHL\nfunction titleScreen() {\n  cancelAnimationFrame(raf); G = null; $('#rt-ctrl').hidden = true; setLearn(null);\n  const ov = overlay();\n  ov.innerHTML = `<div class=\"rt-center\"><div class=\"rt-title\">VERS-INVADERS<\/div>\n    <p style=\"color:var(--c);margin:4px 0 12px\">Die Tintenklecks-Monster greifen an!<br>Nur wer das Gedicht versteht, hat genug Tinte im Füller.<\/p>\n    <p style=\"font-size:14.5px;text-align:left;color:#ddd\">1. Lies das Gedicht und löse die KÜ-Aufgabe. Richtig beim ersten Versuch = viel Tinte. Mit Beleg-Vers gibt es extra.<br>2. Dann kommt die Welle: Bewege den Füller und schieß die Monster ab, bevor sie unten ankommen. Übrige Tinte nimmst du in die nächste Welle mit. Ist sie leer, ziehen die Monster ab: kein Leben weg, aber auch keine Punkte mehr.<br>3. Acht Aufgaben, acht Wellen, ein Gedicht.<\/p>\n    <p class=\"rt-blink\" style=\"color:var(--y);font-weight:bold;margin:10px 0\">LEVEL WÄHLEN<\/p><\/div><div class=\"rt-opts lv\"><\/div>`;\n  const box = ov.querySelector('.lv');\n  LEVELS.forEach(L => {\n    const b = el('button', 'rt-opt', `<b style=\"color:var(--y)\">${esc(L.name)}<\/b>${L.q ? '' : ' <span style=\"color:var(--dim)\">(kommt noch)<\/span>'}<br><span style=\"color:var(--dim);font-size:13.5px\">${esc(L.info)}${RTS.hs[L.id] ? ' · Rekord ' + RTS.hs[L.id] : ''}<\/span>`);\n    b.type = 'button'; b.disabled = !L.q; if (!L.q) b.style.opacity = .45;\n    b.onclick = () => { SFX.unlock(); SFX.play('coin'); start(L); };\n    box.appendChild(b);\n  });\n  drawAttract();\n}\nfunction drawAttract() {\n  let t = 0; const loop = () => { t++; c.fillStyle = '#05050c'; c.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) drawSpr(c, SPR[['klecks', 'wurm', 'teufel'][i % 3]][Math.floor(t / 20) % 2], 20 + i * 25, 60 + Math.sin(t / 15 + i) * 4, ['#ff3df2', '#2de2ff', '#39ff14'][i % 3]); raf = requestAnimationFrame(loop); }; loop();\n}\nfunction overlay() { let o = $('#rt-q'); if (!o) { o = el('div', 'rt-q'); o.id = 'rt-q'; $('.rt-screen').appendChild(o); } o.hidden = false; o.scrollTop = 0; $('.rt-screen').classList.add('qmode'); return o; }\n\n// ---------------------------------------------------------------- RUNDE\nfunction start(L) {\n  cancelAnimationFrame(raf);\n  G = { L, qi: 0, ammo: 20, shield: 0, lives: 3, score: 0, res: [], phase: 'q', wave: 0, cont: 0 };\n  question();\n}\nfunction poemHTML(p, pick) {\n  let n = 0;\n  return `<div class=\"t\">${esc(p.titel)}<\/div><div class=\"a\">${esc(p.autor)}<\/div>` + p.str.map((st, si) => (si ? '<div class=\"rt-v gap\"><\/div>' : '') + st.map(v => { n++; return `<div class=\"rt-v${pick ? ' pk' : ''}\" data-v=\"${n}\"><span class=\"n\">${n}<\/span><span>${esc(v)}<\/span><\/div>`; }).join('')).join('');\n}\nfunction hud() { return `<span>Aufgabe ${G.qi + 1}/${G.L.q.length}: ${esc(G.L.q[G.qi].typ.replace(/^\\d+ /, ''))}<\/span><span>Tinte ${G.ammo} · Schild ${G.shield} · Leben ${G.lives} · ${G.score} P.<\/span>`; }\nfunction question() {\n  $('.rt-cab').scrollIntoView({ block: 'start', behavior: 'smooth' });\n  G.phase = 'q'; $('#rt-ctrl').hidden = true; cancelAnimationFrame(raf); drawFrame();\n  const Q = G.L.q[G.qi]; setLearn(Q.learn);\n  const ov = overlay();\n  ov.innerHTML = `<div class=\"hd\">${hud()}<\/div>\n    <details class=\"rt-poem\" open><summary>Gedicht ein-/ausklappen<\/summary>${poemHTML(G.L.poem)}<\/details>\n    <div class=\"qs\"><\/div>`;\n  const box = ov.querySelector('.qs'); let si = 0, perfect = true, loot = 0;\n  const next = () => {\n    const S = Q.steps[si]; const sb = el('div'); box.appendChild(sb);\n    STEP[S.t](sb, S, first => {\n      if (first) { loot += S.tinte || 12; } else { perfect = false; loot += 6; }\n      si++;\n      if (si < Q.steps.length) { const b = el('button', 'rt-btn', 'WEITER ▶'); b.type = 'button'; b.style.marginTop = '8px'; b.onclick = () => { b.remove(); next(); }; sb.appendChild(b); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }\n      else {\n        if (perfect) loot += 8; G.res.push({ typ: Q.typ, ok: perfect }); G.ammo += loot; if (perfect) G.shield++;\n        SFX.play(perfect ? 'win' : 'coin');\n        const lt = el('div', 'rt-loot', `${perfect ? 'PERFEKT! ' : ''}+${loot} TINTE${perfect ? ' · +1 SCHILD' : ''}<br><span style=\"font-size:13px;color:#ddd\">Tinte gesamt: ${G.ammo}<\/span>`);\n        sb.appendChild(lt);\n        const go = el('button', 'rt-btn big', `▶ WELLE ${G.qi + 1} STARTEN`); go.type = 'button'; go.style.cssText += ';display:block;margin:10px auto 0';\n        go.onclick = wave; sb.appendChild(go); go.scrollIntoView({ block: 'center', behavior: 'smooth' });\n      }\n    });\n    if (si > 0) sb.scrollIntoView({ block: 'start', behavior: 'smooth' });\n  };\n  next();\n}\nconst fb = (box, ok, html) => { box.querySelectorAll(':scope > .rt-fb').forEach(e => e.remove()); const f = el('div', 'rt-fb ' + (ok ? 'ok' : 'no'), html); box.appendChild(f); return f; };\nconst STEP = {\n  mc(box, S, done) {\n    box.innerHTML = `<p class=\"rt-task\">${S.frage}<\/p>`; const o = el('div', 'rt-opts'); box.appendChild(o);\n    let tries = 0, ok = false;\n    (S.fest ? S.opts : shuf(S.opts)).forEach(op => {\n      const b = el('button', 'rt-opt', esc(op[0])); b.type = 'button';\n      b.onclick = () => { if (ok) return; tries++;\n        if (op[1]) { ok = true; b.classList.add('right'); o.querySelectorAll('button').forEach(x => x.disabled = true); fb(box, true, '✔ ' + (op[2] || 'Richtig!')); SFX.play('ok'); done(tries === 1); }\n        else { b.classList.add('wrong'); b.disabled = true; fb(box, false, '✘ ' + (op[2] || 'Nicht ganz. Lies noch einmal.')); SFX.play('no'); } };\n      o.appendChild(b);\n    });\n  },\n  vers(box, S, done) {\n    box.innerHTML = `<p class=\"rt-task\">${S.frage}<\/p>`; const p = el('div', 'rt-poem', poemHTML(G.L.poem, true)); box.appendChild(p);\n    let tries = 0, ok = false;\n    p.querySelectorAll('.rt-v[data-v]').forEach(v => v.onclick = () => { if (ok) return; tries++; const n = +v.dataset.v;\n      if (S.ok.includes(n)) { ok = true; v.classList.add('right'); fb(box, true, '✔ ' + S.richtig.replace('{v}', n)); SFX.play('ok'); done(tries === 1); }\n      else { v.classList.add('wrong'); fb(box, false, '✘ ' + ((S.falsch || {})[n] || S.sonst || 'Das ist nicht der gesuchte Vers.')); SFX.play('no'); } });\n  },\n  satz(box, S, done) {\n    box.innerHTML = `<p class=\"rt-task\">${S.frage}<\/p>`; const b = el('div', 'rt-build'); box.appendChild(b); const sels = [];\n    S.teile.forEach(t => { if (typeof t === 'string') { b.appendChild(document.createTextNode(t)); return; } const s = el('select'); s.innerHTML = '<option value=\"\">… wählen …<\/option>' + shuf(t).map(x => `<option>${esc(x)}<\/option>`).join(''); s.dataset.ok = t[0]; sels.push(s); b.appendChild(s); });\n    const chk = el('button', 'rt-btn y', 'PRÜFEN'); chk.type = 'button'; chk.style.marginTop = '8px'; box.appendChild(chk); let tries = 0;\n    chk.onclick = () => { tries++; let bad = 0; sels.forEach(s => { const ok = s.value === s.dataset.ok; s.classList.toggle('right', ok); s.classList.toggle('wrong', !ok); if (!ok) bad++; });\n      if (bad) { fb(box, false, `✘ ${bad} Lücke${bad > 1 ? 'n' : ''} passen noch nicht. ${S.tipp || 'Schau ins Gedicht.'}`); SFX.play('no'); return; }\n      chk.remove(); sels.forEach(s => s.disabled = true); SFX.play('ok');\n      const full = S.teile.map(t => typeof t === 'string' ? t : t[0]).join('');\n      const f = fb(box, true, '✔ ' + (S.richtig || 'So sieht eine vollständige KÜ-Antwort aus:')); const ty = el('div', 'rt-typed'); f.appendChild(ty);\n      let i = 0; const tick = () => { if (i <= full.length) { ty.textContent = full.slice(0, i); if (i % 3 === 0) SFX.play('type'); i += 2; setTimeout(tick, 18); } else done(tries === 1); }; tick();\n    };\n  },\n};\n\n// ---------------------------------------------------------------- ACTION-WELLE\nfunction wave() {\n  $('#rt-q').hidden = true; $('.rt-screen').classList.remove('qmode'); $('#rt-ctrl').hidden = false;\n  $('.rt-cab').scrollIntoView({ block: 'start', behavior: 'smooth' });\n  G.phase = 'wave'; G.wave++;\n  const rows = G.wave >= 4 ? 3 : 2, cols = 6;\n  G.inv = []; const kinds = ['teufel', 'wurm', 'klecks', 'klecks'], cols2 = { teufel: '#ff4d4d', wurm: '#2de2ff', klecks: '#ff3df2' };\n  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) G.inv.push({ x: k * 18, y: r * 14, kind: kinds[r], col: cols2[kinds[r]], alive: true, pts: [30, 20, 10, 10][r] });\n  Object.assign(G, { ox: 30, oy: 34, dir: 1, stepT: 0, frame: 0, px: W / 2, cool: 0, shots: [], bombs: [], booms: [], inv0: G.inv.length, ufo: null, ufoT: 6 + Math.random() * 6, hurt: 0, msg: `WELLE ${G.wave}: ${G.inv.length} MONSTER`, msgT: 1.8, nstep: 0, done: false });\n  let last = performance.now();\n  const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (G.phase !== 'wave') return; update(dt); drawFrame(); raf = requestAnimationFrame(loop); };\n  raf = requestAnimationFrame(loop);\n}\nconst PY = H - 22;\nfunction update(dt) {\n  if (G.msgT > 0) G.msgT -= dt;\n  if (G.done) return;\n  const sp = 70;\n  if (keys.l) G.px -= sp * dt; if (keys.r) G.px += sp * dt; G.px = Math.max(6, Math.min(W - 6, G.px));\n  G.cool -= dt;\n  if (keys.f && G.cool <= 0) { G.cool = .32; if (G.ammo > 0) { G.ammo--; G.shots.push({ x: G.px, y: PY - 4 }); SFX.play('shot'); } else if (G.msgT <= 0) { G.msg = 'KEINE TINTE!'; G.msgT = 1.2; } }\n  const alive = G.inv.filter(i => i.alive);\n  // Marsch: je weniger Monster, desto schneller\n  const interval = Math.max(.07, .55 * alive.length / G.inv0) / (1 + G.wave * .06);\n  G.stepT += dt;\n  if (G.stepT >= interval) {\n    G.stepT = 0; G.frame ^= 1; SFX.play('step', G.nstep++);\n    const minX = Math.min(...alive.map(i => i.x)) + G.ox, maxX = Math.max(...alive.map(i => i.x)) + G.ox + 11;\n    if ((G.dir > 0 && maxX + 3 > W - 2) || (G.dir < 0 && minX - 3 < 2)) { G.oy += 6; G.dir *= -1; } else G.ox += 3 * G.dir;\n  }\n  // Bomben\n  if (Math.random() < dt * (.6 + G.wave * .12) && alive.length) {\n    const colsAlive = {}; alive.forEach(i => { if (!colsAlive[i.x] || colsAlive[i.x].y < i.y) colsAlive[i.x] = i; });\n    const sh = Object.values(colsAlive)[Math.floor(Math.random() * Object.keys(colsAlive).length)];\n    G.bombs.push({ x: G.ox + sh.x + 5, y: G.oy + sh.y + 8 });\n  }\n  G.shots.forEach(s => s.y -= 150 * dt); G.bombs.forEach(b => b.y += 55 * dt);\n  // UFO-Buch\n  G.ufoT -= dt; if (G.ufoT <= 0 && !G.ufo) { G.ufo = { x: -16, v: 30 }; G.ufoT = 12 + Math.random() * 8; }\n  if (G.ufo) { G.ufo.x += G.ufo.v * dt; if (Math.floor(G.ufo.x) % 8 === 0) SFX.play('ufo'); if (G.ufo.x > W + 4) G.ufo = null; }\n  // Treffer\n  G.shots.forEach(s => {\n    alive.forEach(i => { if (!s.dead && i.alive && s.x >= G.ox + i.x && s.x <= G.ox + i.x + 11 && s.y >= G.oy + i.y && s.y <= G.oy + i.y + 8) { i.alive = false; s.dead = true; G.score += i.pts; G.booms.push({ x: G.ox + i.x + 1, y: G.oy + i.y, t: .25, col: i.col }); SFX.play('boom'); } });\n    if (G.ufo && !s.dead && s.y < 22 && s.y > 12 && s.x > G.ufo.x && s.x < G.ufo.x + 14) { s.dead = true; G.score += 100; G.booms.push({ x: G.ufo.x + 2, y: 14, t: .5, col: '#ffe14d', txt: '+100' }); G.ufo = null; SFX.play('win'); }\n  });\n  G.bombs.forEach(b => { if (!b.dead && b.y > PY - 2 && b.y < PY + 8 && Math.abs(b.x - G.px) < 6 && G.hurt <= 0) { b.dead = true; playerHit(); } });\n  G.shots = G.shots.filter(s => !s.dead && s.y > 0); G.bombs = G.bombs.filter(b => !b.dead && b.y < H);\n  G.booms.forEach(b => b.t -= dt); G.booms = G.booms.filter(b => b.t > 0);\n  G.hurt -= dt;\n  const left = G.inv.filter(i => i.alive);\n  if (!left.length) return waveEnd(true);\n  if (G.ammo <= 0 && !G.shots.length) return waveEnd('leer');\n  if (Math.max(...left.map(i => i.y)) + G.oy + 8 >= PY - 4) { G.lives--; SFX.play('hit'); return waveEnd(false); }\n}\nfunction playerHit() {\n  G.hurt = 1.2; SFX.play('hit');\n  if (G.shield > 0) { G.shield--; G.msg = 'SCHILD HÄLT!'; G.msgT = 1; return; }\n  G.lives--; G.msg = 'TREFFER!'; G.msgT = 1;\n  if (G.lives <= 0) waveEnd(false);\n}\nfunction waveEnd(won) {\n  G.done = true; G.msg = won === 'leer' ? 'TINTE LEER - RÜCKZUG!' : won ? 'WELLE GESCHAFFT! +50' : (G.lives <= 0 ? 'GAME OVER' : 'DIE MONSTER SIND GELANDET!'); G.msgT = 2;\n  if (won === true) G.score += 50;\n  setTimeout(() => {\n    G.phase = 'pause'; cancelAnimationFrame(raf); drawFrame();\n    if (G.lives <= 0) return continueScreen();\n    G.qi++; if (G.qi >= G.L.q.length) return results(); question();\n  }, 1600);\n}\nfunction continueScreen() {\n  const ov = overlay(); $('#rt-ctrl').hidden = true; SFX.play('over');\n  ov.innerHTML = `<div class=\"rt-center\" style=\"padding-top:40px\"><div class=\"rt-title\" style=\"color:var(--r)\">GAME OVER<\/div><p>Weiterspielen? Dann bekommst du wieder 3 Leben, aber deine Punkte werden halbiert.<\/p>\n    <p class=\"rt-title rt-blink cnt\">10<\/p><button type=\"button\" class=\"rt-btn big\">▶ WEITER<\/button><\/div>`;\n  let n = 10; const iv = setInterval(() => { n--; const e = ov.querySelector('.cnt'); if (e) e.textContent = n; if (n <= 0) { clearInterval(iv); results(); } }, 1000);\n  ov.querySelector('button').onclick = () => { clearInterval(iv); G.lives = 3; G.score = Math.floor(G.score / 2); G.cont++; SFX.play('coin'); G.qi++; if (G.qi >= G.L.q.length) return results(); question(); };\n}\nfunction results() {\n  cancelAnimationFrame(raf); $('#rt-ctrl').hidden = true; G.phase = 'end'; setLearn(null);\n  const ok = G.res.filter(r => r.ok).length, rec = G.score > (RTS.hs[G.L.id] || 0);\n  if (rec) { RTS.hs[G.L.id] = G.score; rtSave(); }\n  try { if (window.parent !== window && window.parent.addXP) { window.parent.addXP(Math.round(G.score / 4)); if (window.parent.setHS) window.parent.setHS('invaders', G.score); } } catch (e) {}\n  SFX.play('win');\n  const ov = overlay();\n  ov.innerHTML = `<div class=\"rt-center\"><div class=\"rt-title\">AUSWERTUNG<\/div><p style=\"font-size:30px;color:var(--y);margin:0\">${G.score}<\/p>${rec ? '<p class=\"rt-blink\" style=\"color:var(--g);font-weight:bold\">NEUER REKORD!<\/p>' : `<p style=\"color:var(--dim)\">Rekord: ${RTS.hs[G.L.id] || 0}<\/p>`}<\/div>\n    <div class=\"rt-res\"><p style=\"margin:6px 0\">${ok} von ${G.res.length} KÜ-Aufgaben beim ersten Versuch richtig:<\/p><table>${G.res.map(r => `<tr><td>${esc(r.typ)}<\/td><td class=\"${r.ok ? 'ok' : 'no'}\">${r.ok ? '✔ sitzt' : '✘ nochmal üben'}<\/td><\/tr>`).join('')}<\/table>\n    ${G.res.some(r => !r.ok) ? '<p style=\"font-size:14.5px;color:#ddd\">Tipp: Lies zu den roten Aufgaben die Lernkarten im Ferien-Lernpaket (Teil A) und spiel das Level noch einmal.<\/p>' : '<p style=\"color:var(--g)\">Alles sitzt. Stark!<\/p>'}<\/div>\n    <div class=\"rt-center\" style=\"margin-top:10px\"><button type=\"button\" class=\"rt-btn big again\">▶ NOCHMAL<\/button> <button type=\"button\" class=\"rt-btn menu\">LEVELWAHL<\/button><\/div>`;\n  ov.querySelector('.again').onclick = () => start(G.L); ov.querySelector('.menu').onclick = titleScreen;\n}\n\n// ---------------------------------------------------------------- ZEICHNEN\nfunction drawFrame() {\n  c.fillStyle = '#05050c'; c.fillRect(0, 0, W, H);\n  for (let i = 0; i < 30; i++) { c.fillStyle = i % 3 ? '#222244' : '#444477'; c.fillRect((i * 53) % W, (i * 37) % (H - 40) + 20, 1, 1); }\n  if (!G || !G.inv) return;\n  pixText(c, `PUNKTE ${G.score}`, 2, 2, '#fff'); pixText(c, `TINTE ${G.ammo}`, W - 2, 2, G.ammo > 0 ? '#39ff14' : '#ff4d4d', 'right');\n  for (let i = 0; i < G.lives; i++) drawSpr(c, SPR.herz, 2 + i * 9, H - 9, '#ff4d4d'); if (G.shield) pixText(c, `SCHILD ${G.shield}`, 32, H - 10, '#2de2ff');\n  pixText(c, `WELLE ${G.wave}/${G.L.q.length}`, W - 2, H - 10, '#7a7a99', 'right');\n  c.fillStyle = '#39ff14'; c.fillRect(0, H - 12, W, 1);\n  G.inv.forEach(i => { if (i.alive) drawSpr(c, SPR[i.kind][G.frame], G.ox + i.x, G.oy + i.y, i.col); });\n  if (G.ufo) drawSpr(c, SPR.buch, G.ufo.x, 14, '#ffe14d');\n  G.booms.forEach(b => { drawSpr(c, SPR.boom, b.x, b.y, b.col); if (b.txt) pixText(c, b.txt, b.x, b.y + 8, '#ffe14d'); });\n  c.fillStyle = '#2de2ff'; G.shots.forEach(s => { c.fillRect(Math.round(s.x), Math.round(s.y), 1, 4); });\n  c.fillStyle = '#ff4d4d'; G.bombs.forEach(b => { const z = Math.floor(b.y / 3) % 2; c.fillRect(Math.round(b.x) + z, Math.round(b.y), 1, 2); c.fillRect(Math.round(b.x) + 1 - z, Math.round(b.y) + 2, 1, 2); });\n  if (!(G.hurt > 0 && Math.floor(G.hurt * 10) % 2)) { drawSpr(c, SPR.fueller, G.px - 5, PY, '#39ff14'); if (G.shield) { c.strokeStyle = '#2de2ff'; c.strokeRect(Math.round(G.px) - 8.5, PY - 3.5, 17, 13); } }\n  if (G.msgT > 0) pixText(c, G.msg, W / 2, H / 2 - 4, '#ffe14d', 'center', 10);\n}\n\n// ---------------------------------------------------------------- LERNKARTE\nfunction setLearn(k) { const b = $('#rt-learn'); if (!k || !LERN[k]) { b.innerHTML = '<h3>📖 Lernkarte<\/h3><p>Hier erscheint zu jeder Aufgabe die passende Erklärung mit Beispielen aus unseren Gedichten.<\/p>'; return; } b.innerHTML = `<h3>📖 Lernkarte: ${LERN[k].t}<\/h3>${LERN[k].h}`; }\n\n// =====================================================================\n// LEVEL-DATEN + LERNKARTEN (Prototyp: Level „Weltende“)\n// =====================================================================\nconst P_WELTENDE = { titel: 'Weltende', autor: 'Jakob van Hoddis (1887–1942), erschienen 1911', str: [\n  ['Dem Bürger fliegt vom spitzen Kopf der Hut,', 'In allen Lüften hallt es wie Geschrei.', 'Dachdecker stürzen ab und gehn entzwei', 'Und an den Küsten – liest man – steigt die Flut.'],\n  ['Der Sturm ist da, die wilden Meere hupfen', 'An Land, um dicke Dämme zu zerdrücken.', 'Die meisten Menschen haben einen Schnupfen.', 'Die Eisenbahnen fallen von den Brücken.'],\n] };\n\nconst LEVELS = [\n  { id: 'weltende', name: 'Level 1 · „Weltende“ (van Hoddis)', info: 'unbekanntes Gedicht · 8 KÜ-Aufgaben · 8 Wellen', poem: P_WELTENDE, q: [\n    { typ: '1 Thema', learn: 'thema', steps: [\n      { t: 'mc', frage: 'Lies das ganze Gedicht. Welches Thema trifft am ehesten zu?', opts: [\n        ['Der Weltuntergang wird beschrieben, aber so nebenbei und komisch, als wäre er eine kleine Zeitungsmeldung.', true, 'Genau. Katastrophen und ein Schnupfen stehen gleichwertig nebeneinander. Das wirkt seltsam und komisch.'],\n        ['Ein Sturm zerstört eine Stadt, und die Menschen retten sich gemeinsam.', false, 'Von Rettung steht nichts im Gedicht. Und was haben die meisten Menschen in V. 7?'],\n        ['Ein Mann verliert bei einem Spaziergang seinen Hut.', false, 'Das ist nur ein Detail aus V. 1. Das Thema muss zum ganzen Gedicht passen, also auch zu Strophe 2.'],\n      ] },\n      { t: 'vers', frage: 'Beleg: Tippe auf den Vers, der am deutlichsten zeigt, dass die Katastrophe ganz nebenbei und komisch erzählt wird.', ok: [7], richtig: 'V. {v}: „Die meisten Menschen haben einen Schnupfen.“ Mitten im Weltuntergang ist ein Schnupfen das Problem. Das ist komisch.', falsch: { 1: 'Auch komisch, aber noch kein Weltuntergang. Such in Strophe 2 einen Vers, in dem etwas ganz Harmloses neben der Katastrophe steht.', 8: 'Das ist eine Katastrophe. Gesucht ist der Vers, der nicht dazu passt.' }, sonst: 'Such den Vers, der überhaupt nicht zu einem Weltuntergang passt.' },\n    ] },\n    { typ: '2 Überschriften', learn: 'thema', steps: [\n      { t: 'mc', frage: 'Welche Überschriften passen zu Strophe 1 und Strophe 2?', opts: [\n        ['Str. 1: Erste Unglücke · Str. 2: Der Sturm bricht los', true, 'Richtig. In Strophe 1 beginnen die Unglücke, in Strophe 2 ist der Sturm da („Der Sturm ist da“, V. 5).'],\n        ['Str. 1: Ein schöner Tag am Meer · Str. 2: Alle sind erkältet', false, 'Strophe 1 ist kein schöner Tag: Dachdecker stürzen ab. Und Strophe 2 handelt nicht nur vom Schnupfen.'],\n        ['Str. 1: Der Sturm bricht los · Str. 2: Erste Unglücke', false, 'Vertauscht. Wo steht „Der Sturm ist da“?'],\n      ] },\n      { t: 'mc', frage: 'Formuliere Strophe 2 als Aufruf. Welche Überschrift ist ein Aufruf?', opts: [\n        ['Rettet euch vor der Flut!', true, 'Richtig. Ein Aufruf fordert auf, meist mit Imperativ und Ausrufezeichen.'],\n        ['Die Flut kommt', false, 'Das ist eine Zusammenfassung, keine Aufforderung.'],\n        ['Meere und Eisenbahnen', false, 'Das ist eine Aufzählung von Nomen, kein Aufruf.'],\n      ] },\n    ] },\n    { typ: '3 Modus', learn: 'modus', steps: [\n      { t: 'mc', frage: 'In welchem Modus stehen fast alle Verben (fliegt, stürzen, steigt, fallen)?', fest: true, opts: [\n        ['Indikativ', true, 'Richtig. Alles steht im Indikativ, im Präsens.'],\n        ['Konjunktiv II', false, 'Konjunktiv II wäre „würde fliegen“, „stürzten ab, wenn …“. Hier wird nichts gewünscht oder vorgestellt.'],\n        ['Imperativ', false, 'Ein Imperativ fordert auf („Flieg!“). Hier wird nur berichtet.'],\n      ] },\n      { t: 'mc', frage: 'Was zeigt der Indikativ hier?', opts: [\n        ['Die Katastrophen werden als Tatsachen berichtet, nüchtern wie in einer Zeitung.', true, 'Genau. Der Indikativ stellt alles als wirklich hin. Ohne Gefühl, wie eine Meldung.'],\n        ['Der Sprecher wünscht sich den Weltuntergang.', false, 'Ein Wunsch stünde im Konjunktiv II. Der Indikativ berichtet.'],\n        ['Der Sprecher fordert die Menschen zur Flucht auf.', false, 'Dafür bräuchte es einen Imperativ.'],\n      ] },\n    ] },\n    { typ: '4 Pronomen', learn: 'pronomen', steps: [\n      { t: 'vers', frage: 'Tippe auf den Vers mit dem Pronomen „man“.', ok: [4], richtig: 'V. {v}: „– liest man –“.', sonst: 'Such das kleine Wort „man“. Es steht zwischen zwei Gedankenstrichen.' },\n      { t: 'satz', frage: 'Bau die KÜ-Antwort zur Wirkung von „man“:', tipp: '„man“ meint niemanden Bestimmtes.', teile: [\n        'Das Pronomen „man“ in V. 4 wirkt ', ['allgemein und unpersönlich', 'sehr persönlich', 'höflich'], ', weil ', ['die Flut nur aus der Zeitung bekannt ist und niemand persönlich betroffen scheint', 'der Sprecher selbst ertrinkt', 'der Leser direkt angesprochen wird'], '.'] },\n    ] },\n    { typ: '5 Konjunktion', learn: 'konjunktion', steps: [\n      { t: 'mc', frage: '„die wilden Meere hupfen / An Land, um dicke Dämme zu zerdrücken“ (V. 5–6). Was drückt „um … zu“ aus?', opts: [\n        ['einen Zweck oder eine Absicht', true, 'Richtig. „um … zu“ sagt, wozu etwas geschieht. Die Meere wirken dadurch, als hätten sie einen Plan.'],\n        ['einen Gegensatz', false, 'Ein Gegensatz wäre „aber“ oder „doch“.'],\n        ['eine Bedingung', false, 'Eine Bedingung wäre „wenn“ oder „falls“.'],\n      ] },\n      { t: 'mc', frage: 'Durch welche Konjunktion kann man „um … zu“ ersetzen?', fest: true, opts: [\n        ['damit: „… an Land, damit sie dicke Dämme zerdrücken“', true, 'Genau. „damit“ drückt ebenfalls einen Zweck aus.'],\n        ['obwohl', false, '„obwohl“ drückt einen Gegensatz aus.'],\n        ['weil', false, '„weil“ nennt einen Grund, nicht den Zweck.'],\n      ] },\n    ] },\n    { typ: '6 Stilmittel', learn: 'stilmittel', tinte: 9, steps: [\n      { t: 'vers', frage: 'Stilmittel 1: Tippe auf den Vers mit einem Vergleich.', ok: [2], richtig: 'V. {v}: „hallt es wie Geschrei“. Vergleich mit „wie“.', sonst: 'Ein Vergleich hat ein „wie“ oder „als“.' },\n      { t: 'mc', frage: '„die wilden Meere hupfen / An Land“ (V. 5–6). Welches Stilmittel steht hier?', opts: [\n        ['Personifikation: Meere hüpfen wie Lebewesen', true, 'Richtig. Meere können nicht hüpfen. Sie wirken dadurch lebendig, fast wie verspielte Tiere.'],\n        ['Vergleich', false, 'Hier fehlt das „wie“.'],\n        ['Anapher', false, 'Eine Anapher ist ein gleicher Versanfang.'],\n      ] },\n      { t: 'mc', frage: 'Welche Wirkung hat es, dass „hupfen“ so harmlos klingt?', opts: [\n        ['Die gefährliche Flut wirkt verharmlost, fast lustig. Das passt zum ironischen Ton.', true, 'Genau. Das kindliche Wort „hupfen“ nimmt der Katastrophe den Schrecken. Das ist typisch für das ganze Gedicht.'],\n        ['Die Flut wirkt besonders bedrohlich.', false, 'Klingt „hupfen“ bedrohlich? Eher nach Kinderspiel.'],\n        ['Man versteht, dass das Meer ruhig ist.', false, '„wilde Meere“ sind nicht ruhig.'],\n      ] },\n    ] },\n    { typ: '7 Sprecher', learn: 'sprecher', steps: [\n      { t: 'mc', frage: 'Welche Aussage über den Sprecher stimmt?', opts: [\n        ['Ein neutraler Sprecher berichtet von außen und ohne Gefühle, wie ein Nachrichtensprecher.', true, 'Richtig. Kein „ich“, keine Gefühle, nur kurze Meldungen.'],\n        ['Ein lyrisches Ich erzählt von seiner Angst vor dem Sturm.', false, 'Kommt „ich“ vor? Und wo zeigt jemand Angst?'],\n        ['Der Sprecher spricht die Leser*innen direkt an und warnt sie.', false, 'Es gibt kein „du“ oder „ihr“ und keine Warnung.'],\n      ] },\n      { t: 'vers', frage: 'Beleg: Tippe auf den Vers, der zeigt, dass der Sprecher die Ereignisse nur aus zweiter Hand kennt.', ok: [4], richtig: 'V. {v}: „– liest man –“. Er weiß es nur aus der Zeitung.', sonst: 'Achte auf den Einschub zwischen den Gedankenstrichen.' },\n    ] },\n    { typ: '8 Stellungnahme', learn: 'stellung', tinte: 20, steps: [\n      { t: 'satz', frage: 'Frage: „Nehmen wir schlimme Nachrichten heute auch so nebenbei hin wie im Gedicht?“ Bau eine Stellungnahme mit Situation von heute.', tipp: 'Eine Situation von heute ist ein konkretes Beispiel aus deinem Alltag.', teile: [\n        'Ich denke, ', ['ja, oft', 'nein, nie'], '. Zum Beispiel ', ['scrollen wir auf dem Handy von einer Unwetter-Meldung direkt weiter zu einem lustigen Video', 'gab es früher keine Zeitungen'], '. Außerdem ', ['bekommen wir so viele Push-Nachrichten, dass wir sie kaum noch lesen', 'ist das Gedicht über 100 Jahre alt'], '. Deshalb ', ['ist das Gedicht heute noch aktuell', 'ist das Gedicht langweilig'], '.'],\n        richtig: 'Meinung, zwei Begründungen mit Situationen von heute und ein Schluss. So bekommst du in der KÜ die vollen Punkte.' },\n    ] },\n  ] },\n  { id: 'made', name: 'Level 0 · „Die Made“ (zum Aufwärmen)', info: 'kennst du schon · kommt im fertigen Spiel' },\n  { id: 'gefunden', name: 'Level 2 · Goethe, „Gefunden“', info: 'unbekannt · kommt im fertigen Spiel' },\n  { id: 'herbsttag', name: 'Level 3 · Rilke, „Herbsttag“', info: 'kommt im fertigen Spiel' },\n];\n\nconst LERN = {\n  thema: { t: 'Thema und Überschriften', h: `<p><b>Thema<\/b> (KÜ-Aufgabe 1): Worum geht es im <b>ganzen<\/b> Gedicht? Satzanfang: „Das Gedicht handelt von …“. Begründe immer mit Zitat und Versangabe.<\/p>\n    <p class=\"bsp\">Erhardt, „Die Made“: Ein Kind hört nicht auf seine Mutter und wird gefressen, komisch erzählt.<\/p>\n    <p><b>Überschriften<\/b> (KÜ-Aufgabe 2): pro Strophe eine, die den Kern trifft. Achte darauf, ob eine Zusammenfassung („Stumm im Café“) oder ein <b>Aufruf<\/b> („Hör auf deine Mutter!“) verlangt ist.<\/p>\n    <div class=\"merke\">Falle: Eine Antwort, die nur zu einem Detail passt (der Hut in V. 1), ist kein Thema.<\/div>` },\n  modus: { t: 'Modus', h: `<table><tr><th>Modus<\/th><th>zeigt<\/th><th>Beispiel<\/th><\/tr><tr><td><b>Indikativ<\/b><\/td><td>Wirklichkeit, Tatsache<\/td><td>„Sie waren traurig.“ (Kästner)<\/td><\/tr><tr><td><b>Konjunktiv II<\/b><\/td><td>Wunsch, Vorstellung, Nicht-Wirkliches<\/td><td>„Man müßte sich aus dem Staube machen“ (Kaléko)<\/td><\/tr><tr><td><b>Imperativ<\/b><\/td><td>Aufforderung, Bitte<\/td><td>„geh nicht aus, denk an Papa!“ (Erhardt)<\/td><\/tr><\/table>\n    <p>Konjunktiv II erkennst du an <b>würde, wäre, hätte, müsste, könnte<\/b>. Test: Passt „würde“ hinein?<\/p><div class=\"merke\">In der KÜ: Fachbegriff nennen <b>und<\/b> sagen, was er zeigt.<\/div>` },\n  pronomen: { t: 'Wirkung von Pronomen', h: `<table><tr><th>Pronomen<\/th><th>typische Wirkung<\/th><\/tr><tr><td><b>man<\/b><\/td><td>allgemein, unpersönlich, gilt für alle<\/td><\/tr><tr><td><b>du<\/b><\/td><td>direkt angesprochen, man fühlt sich gemeint<\/td><\/tr><tr><td><b>ich<\/b><\/td><td>persönlich, Gefühle von innen<\/td><\/tr><tr><td><b>wir<\/b><\/td><td>Gemeinschaft<\/td><\/tr><tr><td><b>er, sie<\/b><\/td><td>von außen beobachtet<\/td><\/tr><\/table>\n    <p>Die Wirkung hängt immer vom Gedicht ab. Frag dich: Wer ist gemeint, und was macht das mit mir als Leser*in?<\/p><div class=\"merke\">Antwortmuster: „Das Pronomen ‚man‘ in V. 4 wirkt …, weil …“<\/div>` },\n  konjunktion: { t: 'Konjunktionen', h: `<table><tr><th>Bedeutung<\/th><th>Konjunktionen<\/th><th>Ersatz<\/th><\/tr><tr><td>Gegensatz<\/td><td>doch, aber<\/td><td>trotzdem<\/td><\/tr><tr><td>Grund<\/td><td>denn, weil, da<\/td><td>weil<\/td><\/tr><tr><td>Bedingung<\/td><td>wenn, falls<\/td><td>falls<\/td><\/tr><tr><td>Vergleich<\/td><td>als ob, wie<\/td><td>als<\/td><\/tr><tr><td>Zweck<\/td><td>um … zu, damit<\/td><td>damit<\/td><\/tr><\/table>\n    <div class=\"merke\">In der KÜ: Bedeutung nennen <b>und<\/b> ein Ersatzwort angeben.<\/div>` },\n  stilmittel: { t: 'Stilmittel', h: `<table><tr><th>Stilmittel<\/th><th>erkennen<\/th><th>Beispiel<\/th><\/tr><tr><td>Metapher<\/td><td>Bild ohne „wie“<\/td><td>„glatte Geleise“ (Kaléko)<\/td><\/tr><tr><td>Vergleich<\/td><td>mit „wie“, „als“<\/td><td>„wie ein Stock oder Hut“ (Kästner)<\/td><\/tr><tr><td>Personifikation<\/td><td>Dinge handeln wie Menschen<\/td><td>„Der Nebel drückt die Dächer“ (Storm)<\/td><\/tr><tr><td>Symbol<\/td><td>Ding steht für eine Idee<\/td><td>„Schiffen winken“ = Abschied<\/td><\/tr><tr><td>Ironie<\/td><td>Gegenteil ist gemeint<\/td><td>„Das ist ein altes Stück“ (Heine)<\/td><\/tr><tr><td>Anapher<\/td><td>gleicher Versanfang<\/td><td>„Man sollte … / Man müßte …“<\/td><\/tr><tr><td>Alliteration<\/td><td>gleicher Anlaut<\/td><td>„dicke Dämme“ (van Hoddis)<\/td><\/tr><\/table>\n    <div class=\"merke\">Volle Punkte: Name + zwei Zitate mit Vers + Wirkung mit „weil“.<\/div>` },\n  sprecher: { t: 'Sprecher', h: `<p><b>lyrisches Ich<\/b>: sagt „ich“, „mein“, „wir“ und spricht über eigene Gefühle. <b>neutraler Sprecher<\/b>: kein „ich“, beobachtet von außen.<\/p><p>Achte auch auf die <b>Haltung<\/b>: spöttisch, traurig, nüchtern, begeistert?<\/p><div class=\"merke\">Ankreuzen reicht nicht. Belege mit Zitat und Vers.<\/div>` },\n  stellung: { t: 'Stellung nehmen', h: `<p>Aufbau: <b>Meinung<\/b> · <b>zwei Begründungen<\/b> · <b>zwei Situationen von heute<\/b> · <b>Schluss<\/b>.<\/p><p class=\"bsp\">Situation von heute = ein konkretes Beispiel aus deinem Alltag: Handy, Schule, Freunde, Nachrichten.<\/p><div class=\"merke\">Häufigster Punktverlust: Meinung ohne konkrete Situation von heute.<\/div>` },\n};\n\nsetup();<\/script><\/body><\/html>";
+// =====================================================================
+// SPIELHALLE · 14 Lyrik-Spiele mit Punkten, Leveln, Abzeichen, Urkunde
+// =====================================================================
+const SAVE = 'deutsch10_lyrik_spielhalle_v1';
+let PL = { xp: 0, hs: {}, badges: {}, name: '' };
+try { const raw = localStorage.getItem(SAVE); if (raw) PL = Object.assign(PL, JSON.parse(raw)); } catch (e) {}
+const persist = () => { try { localStorage.setItem(SAVE, JSON.stringify(PL)); } catch (e) {} };
+const LEVELS = [[0, 'Lyrik-Lehrling'], [250, 'Reim-Profi'], [700, 'Vers-Meister*in'], [1500, 'Lyrik-Legende']];
+const BOSS_XP = 250;
+const lvlIdx = xp => LEVELS.reduce((a, l, i) => xp >= l[0] ? i : a, 0);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const escS = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function toast(t) { const e = h('div', 'toast', escS(t)); document.body.appendChild(e); setTimeout(() => e.remove(), 2700); }
+function confetti(n = 60) {
+  const cols = ['#8CC63F', '#E07B39', '#F7D560', '#1E5631', '#F5D2BB'];
+  for (let i = 0; i < n; i++) {
+    const c = h('div', 'conf'); c.style.left = Math.random() * 100 + 'vw'; c.style.background = pick(cols);
+    c.style.animationDelay = Math.random() * .6 + 's'; c.style.animationDuration = 1.4 + Math.random() + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3200);
+  }
+}
+function addXP(n) {
+  if (n <= 0) return;
+  const before = lvlIdx(PL.xp); PL.xp += n; persist(); renderProfile();
+  const after = lvlIdx(PL.xp);
+  if (after > before) {
+    confetti(90); toast(`Level geschafft: ${LEVELS[after][1]}!`);
+    if (PL.xp >= BOSS_XP && before < 1) setTimeout(() => toast('Der Endgegner ist freigeschaltet!'), 1500);
+    if (after === 3) badge('legende', 'Lyrik-Legende');
+    if (!document.getElementById('pane-sh').hidden) renderHall();
+  }
+}
+function badge(id, name) { if (PL.badges[id]) return; PL.badges[id] = name; persist(); toast('Abzeichen: ' + name); renderProfile(); }
+function renderProfile() {
+  const i = lvlIdx(PL.xp), cur = LEVELS[i], nxt = LEVELS[i + 1];
+  const pct = nxt ? (PL.xp - cur[0]) / (nxt[0] - cur[0]) * 100 : 100;
+  const el = document.getElementById('prof'); if (!el) return;
+  el.querySelector('.lvname').textContent = '★ ' + cur[1];
+  el.querySelector('.xpbar i').style.width = pct + '%';
+  el.querySelector('.xptxt').textContent = `${PL.xp} XP` + (nxt ? ` · noch ${nxt[0] - PL.xp} bis ${nxt[1]}` : ' · höchstes Level') + ` · ${Object.keys(PL.badges).length} Abzeichen`;
+}
+
+// ---------------------------------------------------------------- DATEN
+const WORTARTEN = {
+  Nomen: ['Baumes', 'Rinde', 'Made', 'Kinde', 'Witwe', 'Gatte', 'Blatte', 'Ameise', 'Speise', 'Morgen', 'Kohl', 'Specht', 'Gnade', 'Liebe', 'Hut', 'Küsse', 'Fenster', 'Schiffen', 'Tassen', 'Abend', 'Himmel', 'Erde', 'Felder', 'Nacht', 'Seele', 'Flügel', 'Nebel', 'Stadt', 'Handy', 'Schnecken'],
+  Verb: ['wohnt', 'sprach', 'hol', 'geschah', 'schlich', 'verschlang', 'kannten', 'weinte', 'stand', 'winken', 'rührten', 'saßen', 'träumen', 'rauschten', 'flog', 'verreisen', 'besteigen', 'summt', 'gähnt', 'kriechen', 'denkt'],
+  Adjektiv: ['bunter', 'kleine', 'fade', 'traurig', 'heiter', 'kleinste', 'still', 'sacht', 'sternklar', 'glatten', 'pünktlich', 'grauen', 'schwer', 'eintönig', 'müder', 'frisch'],
+  Pronomen: ['sie', 'er', 'man', 'ich', 'mein', 'ihre', 'sich', 'ihm', 'wir', 'du', 'dir', 'seine'],
+  Präposition: ['hinter', 'mit', 'durch', 'nach', 'um', 'aus', 'an', 'in', 'vom', 'ins', 'auf', 'zu'],
+  Konjunktion: ['denn', 'und', 'als', 'ob', 'doch', 'wenn', 'weil', 'daß', 'aber', 'oder'],
+};
+// Stilmittel-Zitate (kurz, für Blaster und Hau-drauf)
+const QUOTES = [
+  ['der Morgen gähnt', 'Personifikation'], ['die Decke hält mich an der Hand', 'Personifikation'], ['die Stunden kriechen', 'Personifikation'],
+  ['klopft die Sonne an', 'Personifikation'], ['Der Nebel drückt die Dächer', 'Personifikation'], ['Der Mond lacht', 'Personifikation'], ['Die Bäume flüstern', 'Personifikation'],
+  ['wie Hühner dicht', 'Vergleich'], ['wie die Schnecken', 'Vergleich'], ['wie ein Stock oder Hut', 'Vergleich'], ['als ob nichts sei', 'Vergleich'],
+  ['wie ein Tanz von Kraft', 'Vergleich'], ['schnell wie der Wind', 'Vergleich'], ['als flöge sie nach Haus', 'Vergleich'],
+  ['glatte Geleise', 'Metapher'], ['die Schule ist ein grauer Berg', 'Metapher'], ['ich bin ein müder Zwerg', 'Metapher'], ['das Leben schwänzen', 'Metapher'],
+  ['mein Herz ist ein leeres Zimmer', 'Metapher'], ['Aktenstaub', 'Metapher'], ['Vorhang der Pupille', 'Metapher'],
+  ['Schiffen winken (Abschied)', 'Symbol'], ['weiße Taube (Frieden)', 'Symbol'], ['rote Rose (Liebe)', 'Symbol'], ['Herz (Liebe)', 'Symbol'], ['Licht im Fenster (Heimat)', 'Symbol'],
+  ['Ein herrlicher Montag (und alles nervt)', 'Ironie'], ['Na toll, Regen. Mein Lieblingswetter!', 'Ironie'], ['Das ist ein altes Stück', 'Ironie'], ['Super, schon wieder Mathe!', 'Ironie'],
+  ['Man sollte … / Man müßte …', 'Anapher'], ['Sie waren … / Sie gingen … / Sie saßen …', 'Anapher'], ['Wir warten. / Wir hoffen.', 'Anapher'], ['Ich will … / Ich kann …', 'Anapher'],
+  ['Milch macht müde Männer munter', 'Alliteration'], ['Köpfe krumm', 'Alliteration'], ['Hehres … heil’ges', 'Alliteration'], ['kühl kam der kalte Wind', 'Alliteration'], ['stehn und schauen', 'Alliteration'],
+];
+const STILMITTEL = ['Metapher', 'Vergleich', 'Personifikation', 'Symbol', 'Ironie', 'Anapher', 'Alliteration'];
+const RHYMES = [
+  ['Rinde', 'Kinde'], ['Gatte', 'Blatte'], ['Weise', 'Speise'], ['Made', 'grade'], ['Kohl', 'wohl'], ['schlecht', 'Specht'], ['entwich', 'schlich'], ['fade', 'Gnade'],
+  ['kannten', 'abhanden'], ['gut', 'Hut'], ['heiter', 'weiter'], ['sei', 'dabei'], ['winken', 'trinken'], ['Vier', 'Klavier'], ['Tassen', 'fassen'],
+  ['Siebensachen', 'machen'], ['Geleisen', 'verreisen'], ['besteigen', 'neigen'], ['befassen', 'verlassen'], ['geküßt', 'müßt'], ['Felder', 'Wälder'], ['sacht', 'Nacht'],
+  ['Gesicht', 'nicht'], ['Fensterrand', 'Hand'], ['gesenkt', 'denkt'], ['Berg', 'Zwerg'], ['Schnecken', 'verstecken'], ['aus', 'Haus'], ['Meer', 'schwer'], ['Stäbe', 'gäbe'],
+];
+// Vers-Paare für den Reim-Stapel (ganze Verse)
+const RVERSE = [
+  ['Hinter eines Baumes Rinde', 'wohnt die Made mit dem Kinde.', 'Made'], ['Sie ist Witwe, denn der Gatte,', 'den sie hatte, fiel vom Blatte.', 'Made'],
+  ['Diente so auf diese Weise', 'einer Ameise als Speise.', 'Made'], ['drüben gibt es frischen Kohl,', 'den ich hol. So leb denn wohl!', 'Made'],
+  ['Made junior aber schlich', 'Also sprach sie und entwich. –', 'Made'], ['Denn schon kam ein bunter Specht', 'hinterdrein; und das war schlecht!', 'Made'],
+  ['Wie andern Leuten ein Stock oder Hut.', '(und man darf sagen: sie kannten sich gut),', 'Romanze'], ['Sie waren traurig, betrugen sich heiter,', 'und sahen sich an und wußten nicht weiter.', 'Romanze'],
+  ['Vom Fenster aus konnte man Schiffen winken.', 'und Zeit, irgendwo Kaffee zu trinken.', 'Romanze'], ['Er sagte, es wäre schon Viertel nach Vier', 'Nebenan übte ein Mensch Klavier.', 'Romanze'],
+  ['Einmal sollte man seine Siebensachen', 'Man müßte sich aus dem Staube machen', 'Kaléko'], ['Fortrollen aus diesen glatten Geleisen.', 'Und früh am Morgen unbekannt verreisen.', 'Kaléko'],
+  ['Um acht Uhr zehn den Omnibus besteigen.', 'Man müßte sich zu Baum und Gräsern neigen,', 'Kaléko'], ['Das Handy summt mir ins Gesicht,', 'Ich will noch nicht, ich kann noch nicht,', 'Montag'],
+  ['der Morgen gähnt am Fensterrand.', 'die Decke hält mich an der Hand.', 'Montag'], ['Die Schule ist ein grauer Berg,', 'Ich bin ein kleiner, müder Zwerg', 'Montag'],
+  ['die Stunden kriechen wie die Schnecken.', 'und möchte mich im Bett verstecken.', 'Montag'], ['ich schalte alles, alles aus.', 'Die Welt ist größer als ein Haus.', 'Montag'],
+  ['Am grauen Strand, am grauen Meer', 'Der Nebel drückt die Dächer schwer,', 'Storm'], ['Die Luft ging durch die Felder,', 'Es rauschten leis die Wälder,', 'Mondnacht'],
+];
+// Metrum-Trommel: Silben, X = betont
+const METRUM = [
+  ['Hin-ter ei-nes Bau-mes Rin-de', 'XxXxXxXx', 'Trochäus', 'Erhardt'], ['wohnt die Ma-de mit dem Kin-de', 'XxXxXxXx', 'Trochäus', 'Erhardt'],
+  ['Ei-nes Mor-gens sprach die Ma-de', 'XxXxXxXx', 'Trochäus', 'Erhardt'], ['Markt und Stra-ßen stehn ver-las-sen', 'XxXxXxXx', 'Trochäus', 'Eichendorff'],
+  ['Al-les sieht so fest-lich aus', 'XxXxXxX', 'Trochäus', 'Eichendorff'], ['Das Han-dy summt mir ins Ge-sicht', 'xXxXxXxX', 'Jambus', 'Übungsgedicht'],
+  ['Die Schu-le ist ein grau-er Berg', 'xXxXxXxX', 'Jambus', 'Übungsgedicht'], ['Am grau-en Strand, am grau-en Meer', 'xXxXxXxX', 'Jambus', 'Storm'],
+  ['Es war, als hätt’ der Him-mel', 'xXxXxXx', 'Jambus', 'Eichendorff'], ['Das Fräu-lein stand am Mee-re', 'xXxXxXx', 'Jambus', 'Heine'],
+  ['Der wei-che Gang ge-schmei-dig star-ker Schrit-te', 'xXxXxXxXxXx', 'Jambus', 'Rilke'],
+];
+const MODUS = [
+  ['Man müßte sich aus dem Staube machen.', 1], ['Sie waren traurig.', 0], ['Geh nicht aus, denk an Papa!', 2], ['Als flöge sie nach Haus.', 1],
+  ['Es gibt beinahe überall Natur.', 0], ['Mein Fräulein! Sein Sie munter!', 2], ['Der Kopf wär leer, das Herz wär frei.', 1], ['Der Daumen tanzt wie ganz allein.', 0],
+  ['Man würde sich für Wald entscheiden.', 1], ['Halt, noch eins!', 2], ['Das Handy summt mir ins Gesicht.', 0], ['Ihm ist, als ob es tausend Stäbe gäbe.', 1],
+  ['Bleib doch noch ein bisschen!', 2], ['Markt und Straßen stehn verlassen.', 0], ['Wenn ich Zeit hätte, käme ich mit.', 1], ['Schalte das Handy aus!', 2],
+  ['Die Wandergans fliegt vorbei.', 0], ['Man könnte wieder Briefe schreiben.', 1], ['Hör auf die Sterne!', 2], ['Er sagte, es wäre schon Viertel nach Vier.', 1],
+];
+const MODUS_LANES = ['Indikativ', 'Konjunktiv II', 'Imperativ'];
+const ENJ = [
+  ['Einmal sollte man seine Siebensachen', 'Fortrollen aus diesen glatten Geleisen.', true], ['Es war, als hätt’ der Himmel', 'Die Erde still geküßt,', true],
+  ['Daß sie im Blütenschimmer', 'Von ihm nun träumen müßt’.', true], ['Und meine Seele spannte', 'Weit ihre Flügel aus,', true],
+  ['Sein Blick ist vom Vorübergehn der Stäbe', 'so müd geworden, daß er nichts mehr hält.', true], ['Nur manchmal schiebt der Vorhang der Pupille', 'sich lautlos auf –.', true],
+  ['Sie ist Witwe, denn der Gatte,', 'den sie hatte, fiel vom Blatte.', true], ['Diente so auf diese Weise', 'einer Ameise als Speise.', true],
+  ['Man sollte sich nie mehr mit Konferenzen,', 'Prozenten oder Aktenstaub befassen.', true], ['Man sollte nicht mehr pünktlich wie bisher', 'Um acht Uhr zehn den Omnibus besteigen.', true],
+  ['Die Wandergans mit hartem Schrei', 'Nur fliegt in Herbstesnacht vorbei,', true], ['An den Fenstern haben Frauen', 'Buntes Spielzeug fromm geschmückt,', true],
+  ['Man könnte wieder Briefe schreiben', 'mit Füller, Tinte und Papier,', true],
+  ['kam ihre Liebe plötzlich abhanden.', 'Wie andern Leuten ein Stock oder Hut.', false], ['und sahen sich an und wußten nicht weiter.', 'Da weinte sie schließlich. Und er stand dabei.', false],
+  ['und Zeit, irgendwo Kaffee zu trinken.', 'Nebenan übte ein Mensch Klavier.', false], ['Das Handy summt mir ins Gesicht,', 'der Morgen gähnt am Fensterrand.', false],
+  ['Markt und Straßen stehn verlassen,', 'Still erleuchtet jedes Haus,', false], ['Es rauschten leis die Wälder,', 'So sternklar war die Nacht.', false],
+  ['Der Sonnenuntergang.', 'Mein Fräulein! sein Sie munter,', false], ['Die Schule ist ein grauer Berg,', 'die Stunden kriechen wie die Schnecken.', false],
+  ['Man müsste mal. Man sollte eben.', 'Vielleicht im nächsten Jahr, ganz klar.', false],
+];
+const KONJ = [
+  ['„[Doch] hängt mein ganzes Herz an dir“ (Storm)', 'Gegensatz', 'trotzdem'], ['„Sie ist Witwe, [denn] der Gatte … fiel vom Blatte“ (Erhardt)', 'Grund', 'weil'],
+  ['„versuchten Küsse, [als ob] nichts sei“ (Kästner)', 'Vergleich', 'als'], ['„[Wenn] man früh am Morgen unbekannt verreisen würde, …“ (Satz 8)', 'Bedingung', 'falls'],
+  ['„[Doch] mittags klopft die Sonne an“ (Übungsgedicht)', 'Gegensatz', 'aber'], ['„[weil] nur das Bildschirmlicht noch denkt“ (Übungsgedicht)', 'Grund', 'da'],
+  ['„[Als] flöge sie nach Haus“ (Eichendorff)', 'Vergleich', 'als ob'], ['„Ihm ist, [als ob] es tausend Stäbe gäbe“ (Rilke)', 'Vergleich', 'als'],
+  ['„Ich komme mit, [falls] es nicht regnet.“', 'Bedingung', 'wenn'], ['„Sie lacht, [aber] ihre Augen sind traurig.“', 'Gegensatz', 'doch'],
+  ['„Ich bin müde, [denn] ich habe schlecht geschlafen.“', 'Grund', 'weil'], ['„[Wenn] du willst, schreib mir.“', 'Bedingung', 'falls'],
+  ['„Er tut so, [als] wäre nichts passiert.“', 'Vergleich', 'als ob'], ['„[Doch] morgens flüstert’s auf dem Tisch“ (Übungsgedicht)', 'Gegensatz', 'trotzdem'],
+  ['„Wir bleiben drin, [weil] es stürmt.“', 'Grund', 'da'],
+];
+const KONJ_LANES = ['Gegensatz', 'Grund', 'Bedingung', 'Vergleich'];
+const ERSATZ = ['aber', 'trotzdem', 'weil', 'da', 'falls', 'wenn', 'als', 'als ob', 'doch'];
+const THEMA = [
+  ['Hinter eines Baumes Rinde / wohnt die Made mit dem Kinde. … / und verschlang die kleine fade / Made ohne Gnade. Schade!', 'Erhardt, „Die Made“', ['Ein Kind hört nicht auf seine Mutter und wird gefressen, komisch erzählt', 'Ein Specht sucht Futter für den Winter', 'Eine Made zieht in einen neuen Baum']],
+  ['Als sie einander acht Jahre kannten / … / kam ihre Liebe plötzlich abhanden.', 'Kästner, „Sachliche Romanze“', ['Eine Liebe geht leise zu Ende, ohne dass beide es verstehen', 'Ein Paar feiert seinen Hochzeitstag', 'Zwei Fremde verlieben sich im Café']],
+  ['Einmal sollte man seine Siebensachen / Fortrollen aus diesen glatten Geleisen. / Man müßte sich aus dem Staube machen …', 'Kaléko, „Einmal sollte man“', ['Der Wunsch, aus dem gleichförmigen Alltag auszubrechen', 'Eine Zugfahrt in den Urlaub', 'Ein Umzug in eine neue Stadt']],
+  ['Es war, als hätt’ der Himmel / Die Erde still geküßt, / … / Und meine Seele spannte / Weit ihre Flügel aus', 'Eichendorff, „Mondnacht“', ['Eine friedliche Nacht, in der sich die Seele frei und zu Hause fühlt', 'Ein Gewitter in der Nacht', 'Ein Vogel fliegt nach Süden']],
+  ['Am grauen Strand, am grauen Meer / … / Doch hängt mein ganzes Herz an dir, / Du graue Stadt am Meer', 'Storm, „Die Stadt“', ['Liebe zur Heimatstadt, obwohl sie grau und trist ist', 'Eine Reise ans Meer im Sommer', 'Eine Stadt wird vom Meer überflutet']],
+  ['Das Handy summt mir ins Gesicht, / … / Doch mittags klopft die Sonne an, / ich schalte alles, alles aus.', 'Übungsgedicht, „Ein herrlicher Montag“', ['Ein müder, handyvoller Morgen, aus dem der Sprecher am Ende ausbricht', 'Die Vorteile eines neuen Handys', 'Ein sonniger Ferientag am See']],
+  ['Man müsste mal den Bildschirm meiden … / Doch morgens flüstert’s auf dem Tisch … / so nah und doch so unsichtbar.', 'Übungsgedicht, „Man müsste mal“', ['Der Wunsch, offline zu leben, und die Wirklichkeit, die es nicht zulässt', 'Ein Wochenende im Wald', 'Briefe sind besser als Nachrichten']],
+  ['Das Fräulein stand am Meere / Und seufzte lang und bang, / … / Hier vorne geht sie unter / Und kehrt von hinten zurück.', 'Heine', ['Ein Sprecher macht sich über übertriebene Rührung lustig', 'Eine junge Frau verliebt sich am Meer', 'Ein Schiff geht im Sturm unter']],
+  ['Markt und Straßen stehn verlassen, / Still erleuchtet jedes Haus, / … / O du gnadenreiche Zeit!', 'Eichendorff, „Weihnachten“', ['Die stille, feierliche Stimmung des Weihnachtsabends', 'Der Stress beim Geschenkekauf', 'Ein Stromausfall in der Stadt']],
+  ['Sein Blick ist vom Vorübergehn der Stäbe / so müd geworden, daß er nichts mehr hält. / Ihm ist, als ob es tausend Stäbe gäbe …', 'Rilke, „Der Panther“', ['Ein gefangenes Tier verliert seinen Lebenswillen', 'Ein Ausflug in den Zoo mit der Klasse', 'Ein Panther jagt in der Savanne']],
+];
+const ANREDE = [
+  ['[Man] sollte nicht mehr pünktlich wie bisher …', 0], ['und [du] willst wieder online sein', 1], ['[Ich] will noch nicht, ich kann noch nicht', 2], ['[Wir] reden nicht, wir lachen nicht', 3],
+  ['[Sie] waren traurig, betrugen sich heiter', 4], ['[Du] graue Stadt am Meer', 1], ['Mein Fräulein! sein [Sie] munter', 5], ['Sinnend geh [ich] durch die Gassen', 2],
+  ['[Man] müsste mal den Bildschirm meiden', 0], ['O [du] gnadenreiche Zeit!', 1], ['Und [meine] Seele spannte / Weit ihre Flügel aus', 2], ['[Sein] Blick ist vom Vorübergehn der Stäbe …', 4],
+  ['Vom Fenster aus konnte [man] Schiffen winken', 0], ['Im Bus stehn [wir] wie Hühner dicht', 3], ['[Er] sagte, es wäre schon Viertel nach Vier', 4],
+];
+const ANREDE_W = ['allgemein, gilt für alle', 'direkt angesprochen', 'persönlich, Ich-Gefühl', 'Gemeinschaft', 'von außen beobachtet', 'höflich, mit Abstand'];
+// Millionär: [Frage, richtige Antwort, falsch, falsch, falsch, Tipp] in drei Stufen
+const MIL = [
+  [['Wie heißt eine Zeile in einem Gedicht?', 'Vers', 'Satz', 'Strophe', 'Reim', 'Ein Absatz im Gedicht ist die Strophe.'],
+   ['Welches Reimschema ist ein Paarreim?', 'aabb', 'abab', 'abba', 'abcd', 'Paare stehen direkt untereinander.'],
+   ['Was ist ein Vergleich?', 'ein Bild mit „wie“', 'ein Bild ohne „wie“', 'eine Wiederholung am Versanfang', 'ein gleicher Anlaut', '„schnell wie der Wind“'],
+   ['Wer spricht in einem Gedicht mit „ich“?', 'das lyrische Ich', 'immer der Autor', 'der Erzähler', 'die Leser*innen', 'Achtung: Der Autor ist nicht gemeint.'],
+   ['Was ist eine Anapher?', 'gleicher Versanfang', 'gleiches Versende', 'Übertreibung', 'Gegensatz', '„Man sollte … / Man müßte …“'],
+   ['„Der Morgen gähnt“ ist eine …', 'Personifikation', 'Alliteration', 'Anapher', 'Ironie', 'Kann ein Morgen gähnen?'],
+   ['Wie viele Punkte gibt es in der KÜ?', '20', '10', '40', '100', 'Teil B Lyrik'],
+   ['Wie heißt die Wiederholung des gleichen Anlauts?', 'Alliteration', 'Anapher', 'Metapher', 'Symbol', '„Milch macht müde Männer munter“']],
+  [['„Man müßte sich aus dem Staube machen“: Welcher Modus?', 'Konjunktiv II', 'Indikativ', 'Imperativ', 'Präteritum', 'Setze „würde“ ein.'],
+   ['Welches Metrum hat „HIN-ter EI-nes BAU-mes RIN-de“?', 'Trochäus', 'Jambus', 'Daktylus', 'gar keins', 'betont, unbetont'],
+   ['Was drückt „doch“ in „Doch hängt mein ganzes Herz an dir“ aus?', 'Gegensatz', 'Grund', 'Bedingung', 'Zeit', 'Ersetze durch „trotzdem“.'],
+   ['Was ist ein Enjambement?', 'Der Satz läuft über das Versende weiter.', 'Zwei Verse reimen sich.', 'Ein Vers ist besonders kurz.', 'Der Vers beginnt mit „und“.', 'Beim Lesen keine Pause am Versende.'],
+   ['Welche Wirkung hat „man“ oft?', 'allgemein, gilt für alle', 'sehr persönlich', 'spricht dich direkt an', 'beleidigend', 'Das Ich versteckt sich dahinter.'],
+   ['Was gehört in einen vollen Stilmittel-Punkt?', 'Name, Zitat mit Vers, Wirkung', 'nur der Name', 'Name und Reimschema', 'nur ein Zitat', 'Drei Teile.'],
+   ['„Schiffen winken“ steht für Abschied. Das ist ein …', 'Symbol', 'Vergleich', 'Ironie', 'Anapher', 'Ein Gegenstand steht für eine Idee.'],
+   ['Welches Reimschema hat abba?', 'umarmender Reim', 'Kreuzreim', 'Paarreim', 'Haufenreim', 'Die äußeren Verse umarmen die inneren.']],
+  [['Was verlangt die Stellungnahme in der KÜ zusätzlich zur Meinung?', 'zwei Situationen aus der heutigen Zeit', 'eine Inhaltsangabe', 'das Reimschema', 'drei Stilmittel', 'Aufgabe 18'],
+   ['Kästner sagt nur „sie“ und „er“. Welcher Sprecher ist das?', 'neutraler Sprecher', 'lyrisches Ich', 'Du-Sprecher', 'auktorialer Erzähler', 'Er beobachtet von außen.'],
+   ['„Das ist ein altes Stück“ (Heine) über den Sonnenuntergang ist …', 'Ironie', 'Metapher', 'Alliteration', 'Anapher', 'Er meint es spöttisch.'],
+   ['„Er sagte, es wäre schon Viertel nach Vier“: Warum Konjunktiv II?', 'wiedergegebene Rede', 'ein Befehl', 'Wirklichkeit', 'ein Wunsch des Sprechers', 'Jemand erzählt, was er sagte.'],
+   ['Rilke: „Ihm ist, als ob es tausend Stäbe gäbe“. Wie wirkt die Wiederholung „tausend Stäbe … tausend Stäben“?', 'endlos, eingesperrt', 'fröhlich', 'spannend', 'neutral', 'Der Panther sieht nur Gitter.'],
+   ['Welches Metrum hat „Am GRAU-en STRAND, am GRAU-en MEER“?', 'Jambus', 'Trochäus', 'Daktylus', 'freie Rhythmen', 'unbetont, betont'],
+   ['In „Man müsste mal“ steht erst Konjunktiv II, dann Indikativ. Was zeigt das?', 'Wunsch gegen Wirklichkeit', 'Vergangenheit gegen Gegenwart', 'Befehl gegen Bitte', 'nichts Besonderes', 'Strophe 1 träumt, Strophe 3 ist echt.'],
+   ['Wie viele Punkte bringt „zwei wiederkehrende Stilmittel mit Wirkung“?', '4', '1', '2', '8', 'je Stilmittel zwei Punkte']],
+];
+const MEMO = {
+  Metapher: ['glatte Geleise', 'die Schule ist ein grauer Berg', 'Aktenstaub'], Vergleich: ['wie Hühner dicht', 'wie ein Stock oder Hut'],
+  Personifikation: ['der Morgen gähnt', 'der Nebel drückt'], Symbol: ['Schiffen winken (Abschied)', 'weiße Taube (Frieden)'],
+  Ironie: ['Ein herrlicher Montag (alles nervt)', 'Das ist ein altes Stück'], Anapher: ['Man sollte … / Man müßte …', 'Sie waren … / Sie gingen …'],
+  Alliteration: ['Milch macht müde Männer munter', 'Köpfe krumm'], Enjambement: ['Satz läuft über das Versende', '„der Stäbe / so müd geworden“'],
+};
+const BOSS = [
+  ['Welches Thema trifft am ehesten zu?', ['Ein gefangenes Tier verliert seinen Lebenswillen.', 'Ein Ausflug in den Zoo.', 'Die Schönheit von Paris.'], 0],
+  ['Welche Überschrift passt zu Strophe 1?', ['Nur noch Stäbe', 'Der Tanz der Kraft', 'Das Bild im Herzen'], 0],
+  ['„als ob es tausend Stäbe gäbe“ (V. 3): Modus und Wirkung?', ['Konjunktiv II: So wirkt es für den Panther, wirklich sind es nicht tausend.', 'Indikativ: Es gibt wirklich tausend Stäbe.', 'Imperativ: Der Panther soll Stäbe zählen.'], 0],
+  ['„Sein Blick“, „Ihm ist“: Wie wirken die Pronomen?', ['Von außen beobachtet: Wir sehen den Panther wie Besucher*innen vor dem Käfig.', 'Persönlich: Der Panther erzählt selbst.', 'Direkt angesprochen: Die Leser*innen sind gemeint.'], 0],
+  ['„als ob“ (V. 3): Was drückt die Konjunktion aus, wie kann man sie ersetzen?', ['unwirklicher Vergleich, Ersatz „als“', 'Grund, Ersatz „weil“', 'Gegensatz, Ersatz „aber“'], 0],
+  ['Wiederkehrendes Stilmittel 1: „tausend Stäbe … tausend Stäben“ (V. 3–4)', ['Wiederholung: Die Gitter wirken endlos, der Panther ist eingesperrt.', 'Alliteration: klingt fröhlich.', 'Ironie: Der Sprecher macht sich lustig.'], 0],
+  ['„wie ein Tanz von Kraft um eine Mitte“ (V. 7)', ['Vergleich: Die Kraft ist noch da, aber sie dreht sich nur im Kreis.', 'Metapher: Der Panther tanzt wirklich.', 'Symbol für eine Party.'], 0],
+  ['„der Vorhang der Pupille“ (V. 9) ist …', ['eine Metapher für das Augenlid', 'ein Vergleich mit „wie“', 'eine Anapher'], 0],
+  ['Wer spricht?', ['ein neutraler Sprecher, der den Panther von außen beobachtet', 'der Panther selbst als lyrisches Ich', 'ein Zoowärter, der „ich“ sagt'], 0],
+  ['Welche Stellungnahme zu „Sollte es heute noch Zoos geben?“ bekommt volle Punkte?', ['Ich finde, Zoos sind nur mit großen Gehegen okay. Erstens retten Zuchtprogramme bedrohte Arten wie den Schneeleoparden. Zweitens sieht man in kleinen Käfigen Tiere, die wie Rilkes Panther im Kreis laufen. Deshalb …', 'Zoos sind blöd.', 'Im Gedicht geht es um einen Panther, der in Paris lebt.'], 0],
+];
+
+// =====================================================================
+// LYRIK-ARCADE · Spiele 1–4
+// =====================================================================
+function bgSpace(E, c, stars) {
+  const g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#1a0b3d'); g.addColorStop(.6, '#3b1a7a'); g.addColorStop(1, '#6a2c91');
+  c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+  c.fillStyle = '#ff9ad5'; c.globalAlpha = .55; c.beginPath(); c.arc(E.W * .85, E.H * .3, 34, 0, 7); c.fill();
+  c.fillStyle = '#7ee8fa'; c.globalAlpha = .35; c.beginPath(); c.arc(E.W * .12, E.H * .55, 18, 0, 7); c.fill(); c.globalAlpha = 1;
+  stars.forEach(s => { c.fillStyle = '#fff'; c.globalAlpha = .4 + .6 * Math.abs(Math.sin(E.t * 2 + s.x * 9)); c.fillRect(s.x * E.W, s.y * E.H, s.s, s.s); });
+  c.globalAlpha = 1;
+}
+function cloud(c, x, y, s, a = .9) { c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); c.arc(x, y, 18 * s, 0, 7); c.arc(x + 20 * s, y - 10 * s, 22 * s, 0, 7); c.arc(x + 44 * s, y, 18 * s, 0, 7); c.rect(x, y, 44 * s, 18 * s); c.fill(); }
+
+// ---------------------------------------------------------------- 1 STILMITTEL-INVASION
+function mkInvasion(E) {
+  const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 2 + .6, v: 10 + Math.random() * 30 }));
+  let shipX = E.W / 2, tx = E.W / 2, bullets = [], enemies = [], items = [], spawnT = .6, target = null, hits = 0, cool = 0, n = 0;
+  const shipY = () => E.H - 56;
+  const newTarget = () => { target = pick(STILMITTEL.filter(s => s !== target)); E.banner(`Tippe auf die Aliens mit: <span class="tg">${target}</span>`, 'Stilmittel-Invasion · Feuer frei!'); };
+  newTarget();
+  const slots = () => E.W < 520 ? 2 : 3;
+  function spawn() {
+    n++;
+    const isT = Math.random() < .5 || (n % 3 === 0 && !enemies.some(e => e.q[1] === target));
+    const pool = QUOTES.filter(q => isT ? q[1] === target : q[1] !== target);
+    const q = pick(pool), S = slots(), sw = E.W / S;
+    let slot = rnd(S);
+    for (let k = 0; k < S; k++) { const s = (slot + k) % S; if (!enemies.some(e => e.slot === s && e.y < E.bannerH() + 110)) { slot = s; break; } }
+    enemies.push({ q, slot, bx: sw * slot + sw / 2, x: sw * slot + sw / 2, y: E.bannerH() - 20, ph: Math.random() * 6, col: pick(['#ff6fd8', '#4facfe', '#43e97b', '#ffb347', '#a66cff']), w: Math.min(170, sw * .78), h: 50 });
+  }
+  function fire(x) {
+    if (cool > 0) return; cool = .16; tx = x; shipX = lerp(shipX, x, .7);
+    bullets.push({ x, y: shipY() - 26, vx: 0 });
+    if (E.power === '⚡ Dreifach') { bullets.push({ x, y: shipY() - 26, vx: -140 }); bullets.push({ x, y: shipY() - 26, vx: 140 }); }
+    E.sound('shoot');
+  }
+  return {
+    down: x => fire(x), move: (x, y, pressed) => { if (pressed) tx = x; },
+    key: k => { if (k === 'ArrowLeft') tx = Math.max(20, tx - 50); if (k === 'ArrowRight') tx = Math.min(E.W - 20, tx + 50); if (k === ' ' || k === 'ArrowUp') fire(tx); },
+    update(dt) {
+      cool -= dt; shipX += (tx - shipX) * Math.min(1, dt * 14);
+      stars.forEach(s => { s.y += s.v * dt / E.H; if (s.y > 1) s.y = 0; });
+      spawnT -= dt; if (spawnT <= 0) { spawn(); spawnT = Math.max(1.05, 2.3 - E.level * .18); }
+      const sp = 26 + E.level * 6;
+      bullets.forEach(b => { b.y -= 560 * dt; b.x += b.vx * dt; });
+      enemies.forEach(e => { e.y += sp * dt; e.x = e.bx + Math.sin(E.t * 1.6 + e.ph) * 12; });
+      items.forEach(it => { it.y += 120 * dt; });
+      for (const b of bullets) for (const e of enemies) {
+        if (b.dead || e.dead) continue;
+        if (Math.abs(b.x - e.x) < e.w / 2 && Math.abs(b.y - e.y) < e.h / 2 + 8) {
+          b.dead = e.dead = true; E.burst(e.x, e.y, [e.col, '#fff', '#ffe259'], 22, 260); E.sound('boom');
+          if (e.q[1] === target) {
+            E.good(10, e.x, e.y); hits++;
+            if (Math.random() < .18) items.push({ x: e.x, y: e.y, k: pick(['⚡', '🛡️', '❤️']) });
+            if (hits % 6 === 0) { E.levelUp(); newTarget(); }
+          } else E.bad('✗ ' + e.q[1], `„${e.q[0]}“ ist <b>${e.q[1]}</b>, nicht ${target}.`, e.x, e.y);
+        }
+      }
+      enemies.forEach(e => {
+        if (!e.dead && e.y > shipY() - 34) {
+          e.dead = true;
+          if (e.q[1] === target) E.bad('Verpasst!', `„${e.q[0]}“ wäre <b>${target}</b> gewesen.`, e.x, shipY() - 60);
+        }
+      });
+      items.forEach(it => {
+        if (!it.dead && Math.abs(it.x - shipX) < 34 && Math.abs(it.y - shipY()) < 34) {
+          it.dead = true;
+          if (it.k === '⚡') E.setPower('⚡ Dreifach', 8); if (it.k === '🛡️') { E.shield = 1; E.sound('power'); E.hudUpd(); }
+          if (it.k === '❤️') { E.lives = Math.min(E.maxLives, E.lives + 1); E.sound('power'); E.hudUpd(); }
+          E.float(shipX, shipY() - 40, it.k === '⚡' ? 'Dreifach-Schuss!' : it.k === '🛡️' ? 'Schild!' : '+1 Herz', '#00c6ff');
+        }
+      });
+      bullets = bullets.filter(b => !b.dead && b.y > -20); enemies = enemies.filter(e => !e.dead); items = items.filter(i => !i.dead && i.y < E.H + 20);
+    },
+    draw(c) {
+      bgSpace(E, c, stars);
+      enemies.forEach(e => {
+        const bob = Math.sin(E.t * 4 + e.ph) * 2;
+        c.fillStyle = e.col; c.beginPath(); c.ellipse(e.x, e.y - e.h / 2 - 6 + bob, 26, 12, 0, 0, 7); c.fill();
+        c.fillStyle = 'rgba(200,240,255,.85)'; c.beginPath(); c.ellipse(e.x, e.y - e.h / 2 - 12 + bob, 13, 11, 0, Math.PI, 0); c.fill();
+        c.fillStyle = '#2a1640'; c.beginPath(); c.arc(e.x - 4, e.y - e.h / 2 - 14 + bob, 2.3, 0, 7); c.arc(e.x + 4, e.y - e.h / 2 - 14 + bob, 2.3, 0, 7); c.fill();
+        const r = label(c, e.q[0], e.x, e.y, { maxW: e.w, size: 13.5, border: e.col });
+        e.h = r.h;
+      });
+      items.forEach(it => { c.fillStyle = 'rgba(255,255,255,.25)'; c.beginPath(); c.arc(it.x, it.y, 20, 0, 7); c.fill(); emo(c, it.k, it.x, it.y, 26); });
+      bullets.forEach(b => { c.fillStyle = '#ffe259'; c.shadowColor = '#ffe259'; c.shadowBlur = 12; rr(c, b.x - 3.5, b.y - 12, 7, 20, 4); c.fill(); c.shadowBlur = 0; });
+      // Raumschiff
+      const x = shipX, y = shipY();
+      c.fillStyle = `rgba(255,${150 + rnd(80)},0,.9)`; c.beginPath(); c.moveTo(x - 9, y + 20); c.lineTo(x, y + 34 + Math.random() * 10); c.lineTo(x + 9, y + 20); c.fill();
+      c.fillStyle = '#ff5f6d'; c.beginPath(); c.moveTo(x - 30, y + 20); c.lineTo(x - 12, y - 2); c.lineTo(x - 12, y + 20); c.fill(); c.beginPath(); c.moveTo(x + 30, y + 20); c.lineTo(x + 12, y - 2); c.lineTo(x + 12, y + 20); c.fill();
+      c.fillStyle = '#f4f4ff'; c.beginPath(); c.moveTo(x, y - 30); c.quadraticCurveTo(x + 18, y - 6, x + 14, y + 22); c.lineTo(x - 14, y + 22); c.quadraticCurveTo(x - 18, y - 6, x, y - 30); c.fill();
+      c.fillStyle = '#4facfe'; c.beginPath(); c.arc(x, y - 4, 7, 0, 7); c.fill(); c.strokeStyle = '#2a1640'; c.lineWidth = 2; c.stroke();
+      if (E.shield) { c.strokeStyle = 'rgba(0,198,255,.8)'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 40, 0, 7); c.stroke(); }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- 2 MODUS-RUN
+function mkRun(E) {
+  const COL = { 'Indikativ': '#4facfe', 'Konjunktiv II': '#a66cff', 'Imperativ': '#ff9a44' };
+  let lane = 1, px = 1, scroll = 0, gate = null, coins = [], obst = [], pool = shuf(MODUS), passed = 0, runT = 0;
+  const hy = () => Math.max(E.bannerH() + 20, E.H * .3);
+  const P = z => .4 / (z + .4);
+  const Y = z => hy() + (E.H + 40 - hy()) * P(z);
+  const LW = () => E.W * .34;
+  const X = (z, l) => E.W / 2 + (l - 1) * LW() * P(z);
+  const zP = () => { const p = (E.H - 78 - hy()) / (E.H + 40 - hy()); return .4 / p - .4; };
+  function newGate() {
+    if (!pool.length) pool = shuf(MODUS);
+    const s = pool.pop(); const order = E.level >= 3 ? shuf(MODUS_LANES) : MODUS_LANES.slice();
+    gate = { z: 1.25, s, order };
+    E.banner(`„${escS(s[0])}“<br><small>${order.map((l, i) => `<span style="color:${COL[l]}">${['◀', '▲', '▶'][i]} ${l}</span>`).join(' · ')}</small>`, 'Lauf durchs richtige Tor');
+    for (let k = 0; k < 4; k++) coins.push({ z: .45 + k * .09 + Math.random() * .02, l: rnd(3) });
+    if (E.level >= 2 && Math.random() < .7) obst.push({ z: .55 + Math.random() * .3, l: rnd(3) });
+  }
+  newGate();
+  const go = d => { lane = clamp(lane + d, 0, 2); E.sound('flap'); };
+  E.btn('◀', '', () => go(-1)); E.btn('▶', '', () => go(1));
+  return {
+    swipe: d => { if (d === 'l') go(-1); if (d === 'r') go(1); },
+    down: x => { go(x < E.W / 2 ? -1 : 1); },
+    key: k => { if (k === 'ArrowLeft') go(-1); if (k === 'ArrowRight') go(1); },
+    update(dt) {
+      runT += dt;
+      const v = .2 + E.level * .028;
+      px += (lane - px) * Math.min(1, dt * 14);
+      scroll = (scroll + v * dt) % .1;
+      const zp = zP();
+      gate.z -= v * dt; coins.forEach(o => o.z -= v * dt); obst.forEach(o => o.z -= v * dt);
+      coins.forEach(o => { if (!o.dead && o.z <= zp && o.z > zp - .05) { if (o.l === lane) { o.dead = true; E.add(2); E.sound('coin'); E.burst(X(o.z, o.l), Y(o.z) - 20, '#ffe259', 8, 120); } } });
+      obst.forEach(o => { if (!o.dead && o.z <= zp && o.z > zp - .05 && o.l === lane) { o.dead = true; E.bad('Autsch! Baustelle', null, X(o.z, o.l), Y(o.z) - 40); } });
+      coins = coins.filter(o => !o.dead && o.z > -.1); obst = obst.filter(o => !o.dead && o.z > -.1);
+      if (gate.z <= zp && !gate.done) {
+        gate.done = true;
+        const chosen = gate.order[lane], right = MODUS_LANES[gate.s[1]];
+        if (chosen === right) { E.good(15, X(gate.z, lane), Y(gate.z) - 60, '✓'); passed++; if (passed % 5 === 0) E.levelUp('LEVEL ' + (E.level + 1) + ' · SCHNELLER!'); }
+        else E.bad('✗ ' + right, `„${gate.s[0]}“ steht im <b>${right}</b>. ${MODUS_TIPP[right]}`, X(gate.z, lane), Y(gate.z) - 60);
+      }
+      if (gate.z < -.15 && E.alive) newGate();
+    },
+    draw(c) {
+      const H = hy();
+      let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#c8f1ff'); c.fillStyle = g; c.fillRect(0, 0, E.W, H + 2);
+      c.fillStyle = '#ffe259'; c.beginPath(); c.arc(E.W * .82, H * .55, 26, 0, 7); c.fill();
+      cloud(c, (E.t * 12) % (E.W + 100) - 80, H * .5, .8); cloud(c, (E.t * 7 + 200) % (E.W + 100) - 80, H * .35, .6);
+      c.fillStyle = '#7ed957'; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= E.W; x += 20) c.lineTo(x, H - 14 - Math.sin(x * .03) * 10); c.lineTo(E.W, H); c.fill();
+      c.fillStyle = '#5cc24a'; c.fillRect(0, H, E.W, E.H - H);
+      // Straße
+      const yb = E.H + 40;
+      c.fillStyle = '#6b6f80'; c.beginPath(); c.moveTo(X(1.3, -.5), Y(1.3)); c.lineTo(X(1.3, 2.5), Y(1.3)); c.lineTo(E.W / 2 + 1.5 * LW() * 1.2, yb); c.lineTo(E.W / 2 - 1.5 * LW() * 1.2, yb); c.fill();
+      for (let k = 0; k < 14; k++) {
+        const z1 = k * .1 - scroll, z2 = z1 + .05; if (z1 < -.2) continue;
+        [.5, 1.5].forEach(l => { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = Math.max(1, 5 * P(z1)); c.beginPath(); c.moveTo(X(z1, l), Y(z1)); c.lineTo(X(z2, l), Y(z2)); c.stroke(); });
+        c.fillStyle = k % 2 ? '#ff5f6d' : '#fff';
+        [-.5, 2.5].forEach(l => { c.beginPath(); c.moveTo(X(z1, l), Y(z1)); c.lineTo(X(z2, l), Y(z2)); c.lineTo(X(z2, l) + (l < 1 ? -8 : 8) * P(z2), Y(z2)); c.lineTo(X(z1, l) + (l < 1 ? -8 : 8) * P(z1), Y(z1)); c.fill(); });
+      }
+      const things = [...coins.map(o => ({ z: o.z, f: () => { const p = P(o.z), x = X(o.z, o.l), y = Y(o.z) - 22 * p; c.fillStyle = '#ffcc00'; c.beginPath(); c.ellipse(x, y, 12 * p * Math.abs(Math.cos(E.t * 4)) + 2, 12 * p, 0, 0, 7); c.fill(); c.strokeStyle = '#c79100'; c.lineWidth = 2; c.stroke(); } })),
+        ...obst.map(o => ({ z: o.z, f: () => emo(c, '🚧', X(o.z, o.l), Y(o.z) - 22 * P(o.z), 64 * P(o.z)) })),
+        { z: gate.z, f: () => { if (gate.z < -.12) return; const p = P(gate.z), y = Y(gate.z);
+          gate.order.forEach((lab, l) => { const x = X(gate.z, l), w = LW() * p * .9, hh = Math.max(26, 74 * p);
+            c.fillStyle = '#5a3e2b'; c.fillRect(x - w / 2 + 2, y - hh * 2.2, 5 * p + 2, hh * 2.2); c.fillRect(x + w / 2 - 5 * p - 4, y - hh * 2.2, 5 * p + 2, hh * 2.2);
+            c.globalAlpha = gate.done && l !== lane ? .4 : 1;
+            c.fillStyle = COL[lab]; rr(c, x - w / 2, y - hh * 2.3, w, hh, 10 * p + 2); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke();
+            c.fillStyle = '#fff'; c.font = FONT(Math.max(11, 19 * p), 900); c.textAlign = 'center'; c.textBaseline = 'middle';
+            const ls = wrapLines(c, lab, w - 6); ls.forEach((t, i) => c.fillText(t, x, y - hh * 2.3 + hh / 2 + (i - (ls.length - 1) / 2) * Math.max(12, 19 * p)));
+            c.globalAlpha = 1; }); } }];
+      things.sort((a, b) => b.z - a.z).forEach(t => { if (t.z > zP() - .001) t.f(); });
+      // Läufer*in von hinten
+      const x = E.W / 2 + (px - 1) * LW() * P(zP()), y = E.H - 78, step = Math.sin(runT * 14);
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(x, y + 44, 22, 7, 0, 0, 7); c.fill();
+      c.strokeStyle = '#2a1640'; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x - 7, y + 14); c.lineTo(x - 9, y + 38 + step * 4); c.moveTo(x + 7, y + 14); c.lineTo(x + 9, y + 38 - step * 4); c.stroke();
+      c.fillStyle = '#ff5f6d'; rr(c, x - 17, y - 16, 34, 34, 12); c.fill();
+      c.strokeStyle = '#ff5f6d'; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 15, y - 8); c.lineTo(x - 24, y + 8 - step * 6); c.moveTo(x + 15, y - 8); c.lineTo(x + 24, y + 8 + step * 6); c.stroke();
+      c.fillStyle = '#6b3e26'; c.beginPath(); c.arc(x, y - 26, 13, 0, 7); c.fill();
+      c.fillStyle = '#ffe259'; c.fillRect(x - 12, y - 4, 24, 6);
+      // folgende Toren auf Spur ausgeblendet
+      things.sort((a, b) => b.z - a.z).forEach(t => { if (t.z <= zP() - .001) t.f(); });
+    },
+  };
+}
+const MODUS_TIPP = {
+  'Indikativ': 'Der Indikativ zeigt die Wirklichkeit: So ist es.',
+  'Konjunktiv II': 'Konjunktiv II erkennst du an würde, wäre, hätte, müsste, könnte, flöge. Er zeigt Wunsch, Vorstellung oder Nicht-Wirkliches.',
+  'Imperativ': 'Der Imperativ ist eine Aufforderung oder ein Befehl, oft mit Ausrufezeichen.',
+};
+
+// ---------------------------------------------------------------- 3 ENJAMBEMENT-FLUG
+function mkFlug(E) {
+  let by = E.H * .5, vy = -160, cols = [], pool = shuf(ENJ), inv = 0, passed = 0, cloudX = 0, started = false;
+  const bx = () => E.W * .24;
+  const top = () => E.bannerH() + 4, bot = () => E.H - 34;
+  const gapH = () => clamp((bot() - top() - 110) / 2, 74, 120);
+  function addCol(x) {
+    if (!pool.length) pool = shuf(ENJ);
+    const v = pool.pop(), up = Math.random() < .5;
+    cols.push({ x, v, upIsEnj: up, done: false });
+  }
+  function current() { return cols.find(c => !c.done); }
+  function showCur() { const c = current(); if (c && c !== showCur.last) { showCur.last = c; E.banner(`<i>${escS(c.v[0])}</i><br><i>${escS(c.v[1])}</i>`, 'Läuft der Satz über das Versende weiter?'); } }
+  const flap = () => { vy = -270; started = true; E.sound('flap'); };
+  E.btn('🪶 FLATTERN', 'b3', flap);
+  return {
+    down: flap, key: k => { if (k === ' ' || k === 'ArrowUp') flap(); },
+    update(dt) {
+      if (!cols.length) { addCol(E.W + 60); showCur(); }
+      const sp = 92 + E.level * 11;
+      cloudX += sp * .3 * dt;
+      vy = Math.min(380, vy + 760 * dt); by += vy * dt; inv -= dt;
+      if (by < top() + 12) { by = top() + 12; vy = 60; }
+      if (by > bot() - 12) { by = bot() - 12; vy = -260; if (inv <= 0) { inv = 1.2; E.bad('Boden!', null, bx(), by - 30); } }
+      cols.forEach(c => c.x -= sp * dt);
+      const last = cols[cols.length - 1]; if (last.x < E.W - 330) addCol(last.x + 330 + rnd(30));
+      const gh = gapH(), T = top(), B = bot(), mid = (T + B) / 2;
+      cols.forEach(c => {
+        const g1 = [T + 30, T + 30 + gh], g2 = [B - 30 - gh, B - 30];
+        c.g1 = g1; c.g2 = g2;
+        const cw = 64;
+        if (!c.done && bx() + 14 > c.x - cw / 2 && bx() - 14 < c.x + cw / 2) {
+          const inG1 = by - 12 > g1[0] && by + 12 < g1[1], inG2 = by - 12 > g2[0] && by + 12 < g2[1];
+          if (!inG1 && !inG2 && inv <= 0) { inv = 1.2; c.done = true; c.crash = true; E.bad('Autsch!', null, bx(), by - 30); showCur(); }
+        }
+        if (!c.done && bx() > c.x + 32) {
+          c.done = true;
+          const inUp = by < mid, enj = c.v[2], okEnj = inUp === c.upIsEnj;
+          if (okEnj === enj) { E.good(15, bx(), by - 30, enj ? '↪ Enjambement' : '⏸ Pause'); passed++; if (passed % 5 === 0) E.levelUp(); }
+          else E.bad(enj ? '↪ war Enjambement' : '⏸ war Pause', enj ? `„${c.v[0]} / ${c.v[1]}“: Der Satz läuft weiter, also <b>Enjambement</b>.` : `„${c.v[0]} / ${c.v[1]}“: Am Versende ist eine Pause (Satzzeichen, Sinn fertig), also <b>kein Enjambement</b>.`, bx(), by - 30);
+          showCur();
+        }
+      });
+      cols = cols.filter(c => c.x > -60);
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#74ebd5'); g.addColorStop(1, '#ACB6E5'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      for (let k = 0; k < 4; k++) cloud(c, ((k * 160 - cloudX) % (E.W + 160) + E.W + 160) % (E.W + 160) - 80, E.H * (.3 + .15 * (k % 3)), .9, .7);
+      const T = top(), B = bot(), gh = gapH();
+      cols.forEach(col => {
+        const x = col.x, cw = 64, g1 = col.g1 || [T + 30, T + 30 + gh], g2 = col.g2 || [B - 30 - gh, B - 30];
+        const seg = (y1, y2) => { if (y2 <= y1) return; const gr = c.createLinearGradient(x - cw / 2, 0, x + cw / 2, 0); gr.addColorStop(0, '#ff9a8b'); gr.addColorStop(1, '#ff6a88'); c.fillStyle = gr; rr(c, x - cw / 2, y1, cw, y2 - y1, 10); c.fill(); c.strokeStyle = '#b8325a'; c.lineWidth = 3; c.stroke(); };
+        seg(T - 40, g1[0]); seg(g1[1], g2[0]); seg(g2[1], E.H + 40);
+        const lab = (gy, enj) => label(c, enj ? '↪ Enjambement' : '⏸ Pause', x, (gy[0] + gy[1]) / 2, { size: 13, maxW: 96, bg: enj ? '#a66cff' : '#ffb347', fg: '#fff', r: 10 });
+        if (!col.done) { lab(g1, col.upIsEnj); lab(g2, !col.upIsEnj); }
+      });
+      c.fillStyle = '#7ed957'; c.fillRect(0, B, E.W, E.H - B); c.fillStyle = '#5cc24a'; for (let x = -((E.t * 100) % 24); x < E.W; x += 24) c.fillRect(x, B, 12, 6);
+      // Vogel
+      if (inv > 0 && Math.floor(E.t * 12) % 2) return;
+      const x = bx(), y = by, rot = clamp(vy / 600, -.5, .8);
+      c.save(); c.translate(x, y); c.rotate(rot);
+      c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(0, 0, 17, 0, 7); c.fill(); c.strokeStyle = '#c79100'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#ffb000'; c.beginPath(); c.ellipse(-6, 3 + Math.sin(E.t * 30) * 5, 10, 6, -.4, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(7, -5, 6, 0, 7); c.fill(); c.fillStyle = '#2a1640'; c.beginPath(); c.arc(9, -5, 3, 0, 7); c.fill();
+      c.fillStyle = '#ff6a3d'; c.beginPath(); c.moveTo(14, 0); c.lineTo(26, 4); c.lineTo(14, 8); c.fill();
+      c.restore();
+    },
+  };
+}
+
+// ---------------------------------------------------------------- 4 METRUM-BEAT
+function mkBeat(E) {
+  const verses = shuf(METRUM).slice(0, 10);
+  let vi = -1, syl = [], v = 0, beat = .5, phase = 'play', judge = [], lights = Array.from({ length: 6 }, (_, i) => i), ticked = new Set(), pulse = 0;
+  const zx = () => E.W * .2, ty = () => E.H * .58;
+  const drumBtn = () => { E.ctrl.innerHTML = ''; E.btn('🥁 TROMMELN', 'drum', hit); };
+  function nextVerse() {
+    vi++;
+    if (vi >= verses.length) { E.end({ title: 'Show vorbei!', win: true }); return; }
+    if (vi > 0 && vi % 3 === 0) { beat = Math.max(.34, beat - .06); E.levelUp('LEVEL ' + (E.level + 1) + ' · SCHNELLERER BEAT!'); }
+    const [txt, pat] = verses[vi]; const parts = txt.split(/[\s-]+/);
+    v = 90 / beat;
+    syl = parts.map((s, i) => ({ s, st: pat[i] === 'X', x: E.W + 40 + i * 90, res: null }));
+    phase = 'play'; ticked = new Set();
+    E.banner(`Vers ${vi + 1} von ${verses.length}: <b>${escS(txt.replace(/-/g, ''))}</b><br><small>Lies leise mit und trommle auf jede <b>betonte</b> Silbe.</small>`, 'Metrum-Beat');
+    drumBtn();
+  }
+  function hit() {
+    if (phase !== 'play') return;
+    pulse = .15; E.sound('kick');
+    let best = null, bd = 1e9;
+    syl.forEach(s => { if (s.res) return; const d = Math.abs(s.x - zx()); if (d < bd) { bd = d; best = s; } });
+    if (!best || bd > 48) { E.float(zx(), ty() - 70, 'zu früh', '#fff', 18); return; }
+    if (best.st) { best.res = 'hit'; const perf = bd < 18; E.good(perf ? 10 : 6, best.x, ty() - 40, perf ? 'PERFEKT' : 'GUT'); }
+    else { best.res = 'err'; E.combo = 0; E.hudUpd(); E.flashT = .2; E.flashC = 'rgba(255,40,60,.25)'; E.float(best.x, ty() - 40, 'unbetont!', '#ff5f6d', 20); E.sound('bad'); judge.push(best.s); }
+  }
+  function ask() {
+    phase = 'ask'; const [txt, pat, typ, src] = verses[vi];
+    const show = txt.split(/[\s-]+/).map((s, i) => pat[i] === 'X' ? `<b style="color:#f107a3">${escS(s.toUpperCase())}</b>` : escS(s)).join('·');
+    E.banner(`${show}<br><small>(${escS(src)}) Welches Metrum ist das?</small>`, 'So klingt der Vers');
+    E.ctrl.innerHTML = '';
+    const pickM = m => {
+      if (phase !== 'ask') return; phase = 'wait';
+      if (m === typ) E.good(25, E.W / 2, E.H * .45, m + ' ✓');
+      else E.bad('✗ ' + typ, `„${txt.replace(/-/g, '')}“: ${typ === 'Jambus' ? 'unbetont, betont (xX)' : 'betont, unbetont (Xx)'} = <b>${typ}</b>.`);
+      E.after(900, () => { if (E.alive) nextVerse(); });
+    };
+    E.btn('Jambus<br><small>x X · ge-HEN</small>', 'b4', () => pickM('Jambus'), true);
+    E.btn('Trochäus<br><small>X x · MA-de</small>', 'b2', () => pickM('Trochäus'), true);
+  }
+  nextVerse();
+  return {
+    down: () => hit(), key: k => { if (k === ' ' || k === 'ArrowUp') hit(); },
+    update(dt) {
+      pulse = Math.max(0, pulse - dt);
+      if (phase === 'play') {
+        syl.forEach((s, i) => {
+          s.x -= v * dt;
+          if (!ticked.has(i) && s.x <= zx()) { ticked.add(i); E.sound('tick'); }
+          if (!s.res && s.x < zx() - 50) { if (s.st) { s.res = 'miss'; E.combo = 0; E.hudUpd(); E.float(zx(), ty() + 50, 'verpasst', '#ff5f6d', 18); } else s.res = 'ok'; }
+        });
+        if (syl.length && syl[syl.length - 1].x < zx() - 90) ask();
+      }
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#20002c'); g.addColorStop(1, '#6a0572'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      lights.forEach(i => { const a = Math.sin(E.t * 1.3 + i) * .5; c.save(); c.translate(E.W * (i + .5) / 6, 0); c.rotate(a); const lg = c.createLinearGradient(0, 0, 0, E.H); lg.addColorStop(0, `hsla(${i * 60 + E.t * 40},100%,70%,.35)`); lg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = lg; c.beginPath(); c.moveTo(-6, 0); c.lineTo(6, 0); c.lineTo(60, E.H); c.lineTo(-60, E.H); c.fill(); c.restore(); });
+      const y = ty();
+      c.fillStyle = 'rgba(255,255,255,.12)'; rr(c, 0, y - 34, E.W, 68, 0); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.3)'; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(0, y); c.lineTo(E.W, y); c.stroke(); c.setLineDash([]);
+      const r = 40 + pulse * 60;
+      c.strokeStyle = '#ffe259'; c.lineWidth = 6; c.beginPath(); c.arc(zx(), y, r, 0, 7); c.stroke();
+      c.fillStyle = 'rgba(255,226,89,.18)'; c.fill();
+      syl.forEach(s => {
+        if (s.x < -60 || s.x > E.W + 60) return;
+        const bg = s.res === 'hit' ? '#5ee35e' : s.res === 'err' || s.res === 'miss' ? '#ff5f6d' : '#fff';
+        label(c, s.res === 'hit' || s.res === 'miss' ? s.s.toUpperCase() : s.s, s.x, y, { size: 17, maxW: 120, bg, fg: s.res && s.res !== 'ok' ? '#fff' : '#2a1640', r: 99, pad: 10, weight: 900 });
+      });
+      emo(c, '🥁', zx(), y + 74, 40 + pulse * 40);
+    },
+  };
+}
+// =====================================================================
+// LYRIK-ARCADE · Spiele 5–8, Endgegner, Bonus
+// =====================================================================
+
+// ---------------------------------------------------------------- 5 REIM-NINJA
+function mkNinja(E) {
+  let fam = null, word = null, fruits = [], halves = [], trail = [], pressed = false, waveT = .5, got = 0, frenzy = 0;
+  const FR = ['🍉', '🍊', '🍎', '🍋', '🍑', '🍍', '🥝', '🍇'];
+  const others = () => REIMFAM.filter(f => f !== fam).flat();
+  function newTarget() {
+    fam = pick(REIMFAM.filter(f => f !== fam)); word = pick(fam);
+    E.banner(`Schneide alles, was sich reimt auf: <span class="tg">${escS(word)}</span>`, 'Reim-Ninja · Wisch mit dem Finger');
+  }
+  newTarget();
+  function throwOne(forceRhyme) {
+    const kind = Math.random();
+    let w, r;
+    if (forceRhyme || kind < .45 || frenzy > 0) { w = pick(fam.filter(x => x !== word)); r = true; }
+    else if (E.level >= 2 && kind > .88) { w = '💣'; r = false; }
+    else { w = pick(others()); r = false; }
+    const x = E.W * (.15 + Math.random() * .7), H = E.H;
+    const peak = E.bannerH() + 40 + Math.random() * (H * .25);
+    const vy = -Math.sqrt(2 * 620 * (H + 40 - peak));
+    fruits.push({ w, r, x, y: H + 40, vx: (E.W / 2 - x) * (.25 + Math.random() * .3), vy, rot: 0, vr: (Math.random() - .5) * 3, f: pick(FR), bomb: w === '💣', star: false });
+  }
+  function slice(f, dx, dy) {
+    f.dead = true; E.sound('slice');
+    if (f.bomb) { E.burst(f.x, f.y, ['#333', '#ff8a00', '#ffe259'], 30, 320); E.sound('boom'); E.bad('BOMBE!', null, f.x, f.y); return; }
+    if (f.star) { E.setPower('⭐ Reimrausch', 5); frenzy = 5; E.good(30, f.x, f.y, 'Reimrausch!'); return; }
+    const ang = Math.atan2(dy, dx);
+    halves.push({ x: f.x, y: f.y, vx: -Math.sin(ang) * 120 + f.vx * .3, vy: f.vy * .3 - 80, f: f.f, side: 0, rot: 0, ang }, { x: f.x, y: f.y, vx: Math.sin(ang) * 120 + f.vx * .3, vy: f.vy * .3 - 80, f: f.f, side: 1, rot: 0, ang });
+    E.burst(f.x, f.y, ['#ff5f6d', '#ffe259', '#5ee35e'], 20, 240);
+    if (f.r) { E.good(10, f.x, f.y, f.w); got++; if (got % 5 === 0) { newTarget(); if (got % 10 === 0) E.levelUp(); } }
+    else E.bad('✗ ' + f.w, `„${f.w}“ reimt sich nicht auf „${word}“. Reim heißt: gleicher Klang ab dem letzten betonten Vokal, z. B. ${word} – ${pick(fam.filter(x => x !== word))}.`, f.x, f.y);
+  }
+  function cut(x1, y1, x2, y2) {
+    fruits.forEach(f => {
+      if (f.dead) return;
+      const vx = x2 - x1, vy = y2 - y1, L = vx * vx + vy * vy || 1;
+      const t = clamp(((f.x - x1) * vx + (f.y - y1) * vy) / L, 0, 1);
+      if (Math.hypot(x1 + vx * t - f.x, y1 + vy * t - f.y) < 40) slice(f, vx, vy);
+    });
+  }
+  return {
+    down: (x, y) => { pressed = true; trail = [{ x, y, t: E.t }]; cut(x, y, x + 1, y + 1); },
+    move: (x, y) => { if (!pressed) return; const l = trail[trail.length - 1]; trail.push({ x, y, t: E.t }); if (l) cut(l.x, l.y, x, y); },
+    up: () => { pressed = false; },
+    update(dt) {
+      frenzy = Math.max(0, frenzy - dt);
+      waveT -= dt;
+      if (waveT <= 0) {
+        const n = frenzy > 0 ? 3 : 1 + rnd(Math.min(3, 1 + E.level));
+        const forced = !fruits.some(f => f.r && !f.dead);
+        for (let k = 0; k < n; k++) E.after(k * 260, () => throwOne(forced && k === 0));
+        if (Math.random() < .07) E.after(n * 260, () => { throwOne(); const f = fruits[fruits.length - 1]; f.star = true; f.w = '⭐'; f.r = false; f.bomb = false; });
+        waveT = Math.max(1.1, 2.1 - E.level * .15);
+      }
+      fruits.forEach(f => { f.vy += 620 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt; });
+      fruits.forEach(f => { if (!f.dead && f.vy > 0 && f.y > E.H + 50) { f.dead = true; if (f.r) { E.combo = 0; E.hudUpd(); E.float(f.x, E.H - 60, 'verpasst: ' + f.w, '#fff', 17); } } });
+      halves.forEach(hh => { hh.vy += 620 * dt; hh.x += hh.vx * dt; hh.y += hh.vy * dt; hh.rot += (hh.side ? 3 : -3) * dt; });
+      fruits = fruits.filter(f => !f.dead); halves = halves.filter(hh => hh.y < E.H + 80);
+      trail = trail.filter(p => E.t - p.t < .15);
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#8b5a2b'); g.addColorStop(1, '#5c3a1a'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 3; for (let x = 0; x < E.W; x += 70) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, E.H); c.stroke(); }
+      c.strokeStyle = 'rgba(255,255,255,.05)'; for (let y = 30; y < E.H; y += 90) { c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(E.W * .3, y + 10, E.W * .6, y - 10, E.W, y); c.stroke(); }
+      halves.forEach(hh => { c.save(); c.translate(hh.x, hh.y); c.rotate(hh.rot + hh.ang); c.beginPath(); if (hh.side) c.rect(-40, 0, 80, 40); else c.rect(-40, -40, 80, 40); c.clip(); c.rotate(-hh.ang); emo(c, hh.f, 0, 0, 62); c.restore(); });
+      fruits.forEach(f => {
+        if (f.bomb) { c.save(); c.translate(f.x, f.y); c.rotate(f.rot); emo(c, '💣', 0, 0, 62); c.restore(); return; }
+        if (f.star) { c.save(); c.translate(f.x, f.y); c.rotate(f.rot); emo(c, '🌟', 0, 0, 66); c.restore(); return; }
+        c.save(); c.translate(f.x, f.y); c.rotate(f.rot * .3); emo(c, f.f, 0, 0, 66); c.restore();
+        label(c, f.w, f.x, f.y + 34, { size: 16, maxW: 150, r: 99, pad: 7, weight: 900 });
+      });
+      if (trail.length > 1) {
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        for (let i = 1; i < trail.length; i++) { const a = trail[i - 1], b = trail[i]; c.strokeStyle = `rgba(255,255,255,${i / trail.length})`; c.lineWidth = 2 + 10 * i / trail.length; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+      }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- 6 KONJUNKTIONS-KORBJAGD
+function mkKorb(E) {
+  E.timeLeft = 75;
+  let pool = shuf(KONJ), cur = null, order = KONJ_LANES.slice(), ball = null, hoopPhase = 0, made = 0, aim = null;
+  const hy = () => E.bannerH() + 64, bY = () => E.H - 70;
+  const hoopX = i => { const base = E.W * (i + .5) / 4; const amp = E.level >= 3 ? 16 : E.level >= 2 ? 8 : 0; return base + Math.sin(hoopPhase + i * 1.7) * amp; };
+  function next() {
+    if (!pool.length) pool = shuf(KONJ);
+    cur = pool.pop(); order = shuf(KONJ_LANES);
+    E.banner(markHTML(cur[0]), 'Was drückt die Konjunktion aus? Wirf in den richtigen Korb!');
+  }
+  next();
+  function shoot(i) {
+    if (ball || !E.alive) return;
+    const tx = hoopX(i);
+    ball = { t: 0, x0: E.W / 2, y0: bY(), x1: tx, y1: hy() + 10, i, dur: .62 };
+    E.sound('flap');
+  }
+  function shootAt(dx, dy) {
+    if (dy >= -20) return;
+    const k = (hy() - bY()) / dy, tx = E.W / 2 + dx * k;
+    let best = 0, bd = 1e9; for (let i = 0; i < 4; i++) { const d = Math.abs(hoopX(i) - tx); if (d < bd) { bd = d; best = i; } }
+    if (bd < E.W / 6) shoot(best);
+    else { ball = { t: 0, x0: E.W / 2, y0: bY(), x1: tx, y1: hy() + 10, i: -1, dur: .62 }; }
+  }
+  function land(b) {
+    if (b.i < 0) { E.combo = 0; E.hudUpd(); E.float(clamp(b.x1, 40, E.W - 40), hy() + 40, 'Daneben!', '#fff'); return; }
+    const chosen = order[b.i], right = cur[1], x = hoopX(b.i);
+    if (chosen === right) {
+      made++; E.good(15, x, hy() + 30, 'SWISH!'); E.timeLeft += 2; E.float(x, hy() + 70, 'Ersatz: ' + cur[2], '#fff', 17); E.burst(x, hy() + 20, ['#ff8a00', '#ffe259', '#fff'], 24);
+      if (made % 5 === 0) E.levelUp('LEVEL ' + (E.level + 1) + ' · KÖRBE BEWEGEN SICH!');
+    } else { E.timeLeft = Math.max(0, E.timeLeft - 3); E.bad('✗ ' + right + ' (−3 s)', `${markHTML(cur[0])}: <b>${right}</b>, Ersatzwort „${cur[2]}“.`, x, hy() + 40); }
+    E.hudUpd(); next();
+  }
+  return {
+    down: (x, y) => {
+      if (y < hy() + 60 && y > hy() - 60) { let best = -1, bd = 60; for (let i = 0; i < 4; i++) { const d = Math.abs(hoopX(i) - x); if (d < bd) { bd = d; best = i; } } if (best >= 0) { shoot(best); return; } }
+      aim = { x, y };
+    },
+    move: (x, y) => { if (aim) aim.cx = x, aim.cy = y; },
+    up: () => { aim = null; },
+    swipe: (d, dx, dy) => shootAt(dx, dy),
+    key: k => { const m = { 1: 0, 2: 1, 3: 2, 4: 3 }; if (m[k] != null) shoot(m[k]); },
+    update(dt) {
+      hoopPhase += dt * (E.level >= 3 ? 2.2 : 1.4);
+      if (ball) { ball.t += dt / ball.dur; if (ball.i >= 0) ball.x1 = hoopX(ball.i); if (ball.t >= 1) { const b = ball; ball = null; land(b); } }
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#1e3c72'); g.addColorStop(.55, '#2a5298'); g.addColorStop(.55, '#e0a96d'); g.addColorStop(1, '#c47e3c'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.beginPath(); c.ellipse(E.W / 2, E.H, E.W * .35, 70, 0, Math.PI, 0); c.stroke();
+      for (let i = 0; i < 30; i++) { c.fillStyle = `hsla(${i * 37},70%,70%,.5)`; c.beginPath(); c.arc((i * 53) % E.W, E.H * .5 - 8 - (i % 3) * 12, 7, 0, 7); c.fill(); }
+      const Y = hy();
+      const COLS = ['#ff6fd8', '#4facfe', '#43e97b', '#ffb347'];
+      order.forEach((lab, i) => {
+        const x = hoopX(i), bw = Math.min(E.W / 4 - 8, 110);
+        c.fillStyle = '#fff'; rr(c, x - bw / 2, Y - 58, bw, 50, 8); c.fill(); c.strokeStyle = COLS[i]; c.lineWidth = 4; c.stroke();
+        c.fillStyle = '#2a1640'; c.font = FONT(bw < 90 ? 12 : 14, 900); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lab, x, Y - 33);
+        c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.5; for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(x + k * 7, Y); c.lineTo(x + k * 4, Y + 28); c.stroke(); }
+        c.strokeStyle = '#ff5a00'; c.lineWidth = 4; c.beginPath(); c.ellipse(x, Y, 24, 6, 0, 0, 7); c.stroke();
+      });
+      let bx = E.W / 2, by = bY(), s = 1;
+      if (ball) { const t = ball.t; bx = lerp(ball.x0, ball.x1, t); by = lerp(ball.y0, ball.y1, t) - Math.sin(t * Math.PI) * 120; s = 1 - .45 * t; }
+      if (aim && aim.cy != null) { c.strokeStyle = 'rgba(255,255,255,.5)'; c.setLineDash([5, 6]); c.lineWidth = 3; c.beginPath(); c.moveTo(E.W / 2, bY()); c.lineTo(E.W / 2 + (E.W / 2 - aim.cx) * -1, bY() - (aim.y - aim.cy)); c.stroke(); c.setLineDash([]); }
+      c.save(); c.translate(bx, by); c.rotate(E.t * 6 * (ball ? 1 : 0)); c.scale(s, s);
+      c.fillStyle = '#ff8a00'; c.beginPath(); c.arc(0, 0, 24, 0, 7); c.fill(); c.strokeStyle = '#7a3b00'; c.lineWidth = 2.5; c.stroke();
+      c.beginPath(); c.moveTo(-24, 0); c.lineTo(24, 0); c.moveTo(0, -24); c.lineTo(0, 24); c.stroke(); c.beginPath(); c.arc(-30, 0, 22, -.9, .9); c.stroke(); c.beginPath(); c.arc(30, 0, 22, Math.PI - .9, Math.PI + .9); c.stroke();
+      c.restore();
+      if (!ball) { c.fillStyle = 'rgba(255,255,255,.85)'; c.font = FONT(13, 800); c.textAlign = 'center'; c.fillText('nach oben wischen oder Korb antippen', E.W / 2, E.H - 20); }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- 7 ELFMETER-KÖNIG
+function mkElfer(E) {
+  const items = shuf([...shuf(THEMA_Q).slice(0, 4), ...shuf(UEBER_Q).slice(0, 3), ...shuf(SPRECHER_Q).slice(0, 3)]);
+  let k = -1, cur = null, opts = [], shot = null, keeperX = 0, keeperTo = 0, goals = 0, net = 0, crowd = 0;
+  const ZC = ['#ff6fd8', '#ffe259', '#4facfe'];
+  E.ctrl.style.flexDirection = 'column';
+  const goalY = () => E.bannerH() + 18, goalH = () => Math.min(130, E.H * .3), zoneX = i => E.W / 2 + (i - 1) * Math.min(E.W * .29, 150);
+  function next() {
+    k++;
+    if (k >= items.length) { E.end({ title: goals >= 8 ? '🏆 ELFMETER-KÖNIG*IN!' : goals >= 5 ? 'Starkes Spiel!' : 'Abpfiff', text: `${goals} von ${items.length} Toren`, win: goals >= 6 }); return; }
+    if (k === 5) E.levelUp('HALBZEIT!');
+    cur = items[k]; opts = shuf([0, 1, 2]);
+    E.banner(`<b>${escS(cur.q)}</b>${cur.ex ? `<br><i style="font-weight:600">${escS(cur.ex)}</i>` : ''}`, `Schuss ${k + 1} von ${items.length} · ${cur.typ}`);
+    E.ctrl.innerHTML = '';
+    opts.forEach((o, i) => { const b = E.btn(`<span style="display:inline-block;width:22px;height:22px;border-radius:99px;background:${ZC[i]};vertical-align:middle;margin-right:6px"></span>${escS(cur.a[o])}`, '', () => shoot(i), true); b.style.cssText = 'text-align:left;font-size:14.5px;min-height:52px;padding:8px 12px'; });
+    keeperX = 0; keeperTo = 0;
+  }
+  function shoot(i) {
+    if (shot || !E.alive) return;
+    const right = opts[i] === 0;
+    shot = { t: 0, i, right };
+    keeperTo = right ? pick([0, 1, 2].filter(z => z !== i)) - 1 : i - 1;
+    E.ctrl.querySelectorAll('button').forEach((b, j) => { b.style.opacity = j === i ? 1 : .45; if (opts[j] === 0) b.style.outline = '4px solid #5ee35e'; });
+    E.sound('kick');
+  }
+  next();
+  return {
+    down: x => { if (shot) return; let best = 0, bd = 1e9; for (let i = 0; i < 3; i++) { const d = Math.abs(zoneX(i) - x); if (d < bd) { bd = d; best = i; } } shoot(best); },
+    key: k2 => { if ('123'.includes(k2)) shoot(+k2 - 1); },
+    update(dt) {
+      net = Math.max(0, net - dt); crowd += dt;
+      if (shot) {
+        shot.t += dt / .55; keeperX = lerp(keeperX, keeperTo, Math.min(1, dt * 9));
+        if (shot.t >= 1 && !shot.done) {
+          shot.done = true;
+          if (shot.right) { goals++; net = .8; E.good(20, zoneX(shot.i), goalY() + goalH() / 2, 'TOOOR!'); E.sound('whistle'); confettiLite(E); }
+          else E.bad('GEHALTEN!', `${escS(cur.q)} Richtig: <b>${escS(cur.a[0])}</b>${cur.why ? ' · ' + escS(cur.why) : ''}`, zoneX(shot.i), goalY() + goalH() / 2);
+          E.after(1300, () => { shot = null; if (E.alive) next(); });
+        }
+      }
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#2b5876'); g.addColorStop(1, '#4e4376'); c.fillStyle = g; c.fillRect(0, 0, E.W, goalY() + goalH() * .45);
+      for (let i = 0; i < 90; i++) { const x = (i * 37) % E.W, y = goalY() - 10 + (i % 5) * 9 + Math.sin(crowd * 6 + i) * (net > 0 ? 4 : 1); c.fillStyle = `hsl(${i * 47},70%,65%)`; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); }
+      const top = goalY() + goalH() * .45;
+      for (let y = top; y < E.H; y += 26) { c.fillStyle = Math.floor((y - top) / 26) % 2 ? '#3fa34d' : '#4cb35a'; c.fillRect(0, y, E.W, 26); }
+      const gw = Math.min(E.W * .9, 470), gx = E.W / 2 - gw / 2, gy = goalY() + 6, gh = goalH();
+      c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(gx, gy, gw, gh);
+      for (let i = 0; i < 3; i++) { c.fillStyle = ZC[i]; c.globalAlpha = .22; c.fillRect(gx + gw * i / 3, gy, gw / 3, gh); }
+      c.globalAlpha = 1;
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1; const wob = net > 0 ? Math.sin(net * 30) * 4 : 0;
+      for (let x = gx; x <= gx + gw; x += 14) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x + wob, gy + gh); c.stroke(); }
+      for (let y = gy; y <= gy + gh; y += 14) { c.beginPath(); c.moveTo(gx, y + wob); c.lineTo(gx + gw, y + wob); c.stroke(); }
+      c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.moveTo(gx, gy + gh); c.lineTo(gx, gy); c.lineTo(gx + gw, gy); c.lineTo(gx + gw, gy + gh); c.stroke();
+      // Torwart*in
+      const kx = E.W / 2 + keeperX * gw / 3, ky = gy + gh - 34, dive = shot ? keeperX * .6 : Math.sin(E.t * 3) * .05;
+      c.save(); c.translate(kx, ky); c.rotate(dive);
+      c.fillStyle = '#ff5f6d'; rr(c, -16, -10, 32, 36, 10); c.fill(); c.fillStyle = '#f2c094'; c.beginPath(); c.arc(0, -22, 12, 0, 7); c.fill();
+      c.strokeStyle = '#ff5f6d'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(-14, -4); c.lineTo(-32, -26); c.moveTo(14, -4); c.lineTo(32, -26); c.stroke();
+      emo(c, '🧤', -34, -30, 18); emo(c, '🧤', 34, -30, 18); c.restore();
+      // Ball
+      let bx = E.W / 2, by = E.H - 46, s = 1;
+      if (shot) { const t = Math.min(1, shot.t); bx = lerp(E.W / 2, shot.right ? zoneX(shot.i) : kx + (zoneX(shot.i) - kx) * .3, t); by = lerp(E.H - 46, gy + gh * .55, t) - Math.sin(t * Math.PI) * 40; s = 1 - .5 * t; }
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(E.W / 2, E.H - 24, 20, 6, 0, 0, 7); c.fill();
+      c.save(); c.translate(bx, by); c.scale(s, s); emo(c, '⚽', 0, 0, 42); c.restore();
+      if (!shot) for (let i = 0; i < 3; i++) { c.fillStyle = ZC[i]; c.beginPath(); c.arc(zoneX(i), gy + gh / 2, 14 + Math.sin(E.t * 5 + i) * 2, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); }
+    },
+  };
+}
+function confettiLite(E) { for (let i = 0; i < 40; i++) E.parts.push({ x: Math.random() * E.W, y: -10, vx: (Math.random() - .5) * 80, vy: Math.random() * 100, life: 1.6, col: pick(['#ff6fd8', '#ffe259', '#4facfe', '#5ee35e']), r: 4 }); }
+
+// ---------------------------------------------------------------- 8 PRONOMEN-BALLONS
+function mkBallons(E) {
+  let pool = shuf(ANREDE), cur = null, balloons = [], darts = [], wave = 0, rightN = 0, spawnQ = [];
+  const COLS = ['#ff5f6d', '#4facfe', '#43e97b', '#ffb347', '#a66cff', '#ff6fd8'];
+  function next() {
+    if (!pool.length) pool = shuf(ANREDE);
+    cur = pool.pop(); wave++;
+    E.banner(markHTML(cur[0]), 'Wie wirkt das markierte Pronomen? Triff den richtigen Ballon!');
+    const wrong = shuf(ANREDE_W.map((w, i) => i).filter(i => i !== cur[1])).slice(0, E.level >= 2 ? 3 : 2);
+    const ws = shuf([cur[1], ...wrong]), slots = shuf(ws.map((_, i) => i));
+    spawnQ = ws.map((wi, k) => ({ wi, slot: slots[k], n: ws.length, at: E.t + .2 + k * .7 }));
+  }
+  next();
+  function spawnB(wi, slot, n) {
+    const x = slot == null ? E.W * (.2 + Math.random() * .6) : E.W * (slot + .5) / n;
+    balloons.push({ wi, x, bx: x, y: E.H + 70, ph: Math.random() * 6, col: COLS[wi % COLS.length], round: wave, star: false });
+  }
+  function hitB(b) {
+    b.dead = true; E.sound('pop'); E.burst(b.x, b.y, [b.col, '#fff'], 22, 260);
+    if (b.star) { E.shield = 1; E.good(20, b.x, b.y, '🛡️ Schild'); return; }
+    if (b.round !== wave) return;
+    if (b.wi === cur[1]) {
+      E.good(15, b.x, b.y, '✓'); rightN++;
+      balloons.forEach(o => { if (o.round === wave && !o.dead) { o.fly = true; } });
+      if (rightN % 5 === 0) E.levelUp();
+      if (Math.random() < .2) E.after(300, () => { spawnB(0); const s = balloons[balloons.length - 1]; s.star = true; s.round = -1; });
+      E.after(500, () => { if (E.alive) next(); });
+    } else E.bad('✗', `${markHTML(cur[0])}: wirkt <b>${ANREDE_W[cur[1]]}</b>, nicht „${ANREDE_W[b.wi]}“.`, b.x, b.y);
+  }
+  return {
+    down: (x, y) => {
+      let best = null, bd = 1e9;
+      balloons.forEach(b => { if (b.dead) return; const d = Math.hypot((b.x - x) / 1.1, b.y - y); if (d < 64 && d < bd) { bd = d; best = b; } });
+      if (best) { darts.push({ x0: E.W / 2, y0: E.H - 20, b: best, t: 0 }); E.sound('shoot'); }
+    },
+    update(dt) {
+      const sp = 52 + E.level * 9;
+      spawnQ = spawnQ.filter(s => { if (E.t >= s.at) { spawnB(s.wi, s.slot, s.n); return false; } return true; });
+      balloons.forEach(b => { b.y -= (b.fly ? sp * 4 : sp) * dt; b.x = clamp(b.bx + Math.sin(E.t * 1.4 + b.ph) * 10, 52, E.W - 52); });
+      darts.forEach(d => { d.t += dt / .18; if (d.t >= 1 && !d.done) { d.done = true; if (!d.b.dead) hitB(d.b); } });
+      darts = darts.filter(d => !d.done);
+      balloons.forEach(b => {
+        if (!b.dead && b.y < -60) {
+          b.dead = true;
+          if (b.round === wave && b.wi === cur[1] && !b.fly) { E.bad('Entwischt!', `${markHTML(cur[0])}: wirkt <b>${ANREDE_W[cur[1]]}</b>.`, b.x, 80); E.after(300, () => { if (E.alive) next(); }); }
+        }
+      });
+      balloons = balloons.filter(b => !b.dead);
+    },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#ff9a9e'); g.addColorStop(.6, '#fad0c4'); g.addColorStop(1, '#ffecd2'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      cloud(c, (E.t * 10) % (E.W + 120) - 90, E.H * .4, 1, .7); cloud(c, (E.t * 6 + 250) % (E.W + 120) - 90, E.H * .65, .7, .6);
+      c.fillStyle = '#e07a5f'; for (let x = 0; x < E.W; x += 40) { c.beginPath(); c.moveTo(x, E.H); c.lineTo(x + 20, E.H - 30); c.lineTo(x + 40, E.H); c.fill(); }
+      balloons.forEach(b => {
+        c.strokeStyle = 'rgba(80,40,40,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(b.x, b.y + 50); c.quadraticCurveTo(b.x + Math.sin(E.t * 3 + b.ph) * 10, b.y + 75, b.x, b.y + 100); c.stroke();
+        if (b.star) { emo(c, '🌟', b.x, b.y, 60); return; }
+        const rx = Math.min(62, E.W / 8 + 10); c.fillStyle = b.col; c.beginPath(); c.ellipse(b.x, b.y, rx, 52, 0, 0, 7); c.fill();
+        c.beginPath(); c.moveTo(b.x - 6, b.y + 52); c.lineTo(b.x + 6, b.y + 52); c.lineTo(b.x, b.y + 46); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(b.x - 26, b.y - 20, 12, 18, -.5, 0, 7); c.fill();
+        label(c, ANREDE_W[b.wi], b.x, b.y + 2, { size: 13.5, maxW: rx * 2 - 10, bg: null, fg: '#fff', weight: 900 });
+      });
+      darts.forEach(d => { const x = lerp(d.x0, d.b.x, d.t), y = lerp(d.y0, d.b.y, d.t), a = Math.atan2(d.b.y - d.y0, d.b.x - d.x0); c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#2a1640'; c.fillRect(-22, -2, 30, 4); c.fillStyle = '#ff5f6d'; c.beginPath(); c.moveTo(8, -5); c.lineTo(16, 0); c.lineTo(8, 5); c.fill(); c.restore(); });
+      emo(c, '🎯', E.W / 2, E.H - 24, 34);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- ENDGEGNER: DER PANTHER
+function mkBoss(E) {
+  const qs = BOSS.slice(), HP = qs.length; let hp = HP, k = 0, busy = false, anim = null, px = 0, hurt = 0, heroHurt = 0;
+  const poem = (window.PANTHER || []).map(st => st.map(escS).join('<br>')).join('<br><br>');
+  E.ctrl.style.flexDirection = 'column';
+  function render() {
+    const q = qs[k], order = shuf([0, 1, 2]);
+    E.banner(`<b>${k + 1}. ${escS(q[0])}</b>`, `Rilke, „Der Panther“ · Runde ${k + 1} von ${HP}`);
+    E.ctrl.innerHTML = `<details class="ax-poem"><summary>📜 Gedicht anzeigen</summary><div style="margin-top:6px">${poem}</div></details>`;
+    order.forEach(o => { const b = E.btn(escS(q[1][o]), '', () => answer(b, o === q[2]), true); b.style.cssText = 'text-align:left;font-size:14.5px;min-height:52px;padding:8px 12px'; b.dataset.ok = o === q[2] ? 1 : 0; });
+  }
+  function answer(b, ok) {
+    if (busy || !E.alive) return; busy = true;
+    E.ctrl.querySelectorAll('button').forEach(x => { if (x.dataset.ok === '1') x.className = 'b3'; });
+    if (ok) { anim = { t: 0, type: 'hero' }; E.sound('power'); }
+    else { b.className = 'b2'; anim = { t: 0, type: 'boss' }; }
+    E.after(650, () => {
+      if (ok) { hp--; hurt = .5; E.good(25, E.W * .72, E.H * .3, 'TREFFER!'); E.burst(E.W * .72, E.H * .42, ['#ffe259', '#fff', '#ff6fd8'], 30, 300); E.sound('boom'); }
+      else { heroHurt = .6; if (!E.bad('Der Panther schlägt zu!', `${escS(qs[k][0])} Richtig: <b>${escS(qs[k][1][qs[k][2]])}</b>`, E.W * .3, E.H * .5)) return; }
+    });
+    E.after(1700, () => {
+      busy = false; anim = null; k++;
+      if (k >= qs.length) {
+        if (hp <= 0) { badge('boss', 'Bossbezwinger*in'); confetti(120); E.end({ title: '🏆 PANTHER BESIEGT!', xp: 75, text: 'Du hast alle acht KÜ-Aufgaben an einem fremden Gedicht gemeistert.', win: true }); }
+        else E.end({ title: 'Knapp!', text: `Der Panther hat noch ${hp} von ${HP} Lebenspunkten. Lies die Lernkarte und versuch es nochmal!` });
+        return;
+      }
+      render();
+    });
+  }
+  render();
+  return {
+    update(dt) { hurt = Math.max(0, hurt - dt); heroHurt = Math.max(0, heroHurt - dt); if (anim) anim.t += dt; px = Math.sin(E.t * (0.6 + hp / HP * 1.4)) * 40; },
+    draw(c) {
+      let g = c.createLinearGradient(0, 0, 0, E.H); g.addColorStop(0, '#0f2027'); g.addColorStop(.5, '#203a43'); g.addColorStop(1, '#2c5364'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      const fy = E.H * .78; c.fillStyle = '#1b2f2a'; c.fillRect(0, fy, E.W, E.H - fy);
+      const top = E.bannerH();
+      // Käfig
+      const cx = E.W * .72, cw = Math.min(200, E.W * .48);
+      c.strokeStyle = '#8899a6'; c.lineWidth = 5; for (let x = cx - cw / 2; x <= cx + cw / 2; x += 22) { c.beginPath(); c.moveTo(x, top + 18); c.lineTo(x, fy); c.stroke(); }
+      c.lineWidth = 8; c.beginPath(); c.moveTo(cx - cw / 2 - 6, top + 18); c.lineTo(cx + cw / 2 + 6, top + 18); c.stroke();
+      // Lebensbalken
+      const bw = cw, bx = cx - bw / 2, by = top + 2;
+      c.fillStyle = 'rgba(0,0,0,.5)'; rr(c, bx, by, bw, 12, 6); c.fill(); c.fillStyle = hp / HP > .4 ? '#5ee35e' : '#ff5f6d'; rr(c, bx, by, bw * hp / HP, 12, 6); c.fill();
+      // Panther
+      let lunge = anim && anim.type === 'boss' ? Math.sin(Math.min(1, anim.t / .6) * Math.PI) * -E.W * .3 : 0;
+      c.save(); c.translate(cx + px * (anim ? 0 : 1) + lunge + (hurt > 0 ? Math.sin(hurt * 60) * 8 : 0), fy - 50); c.scale(px > 0 && !anim ? 1 : -1, 1);
+      if (hurt > 0) c.filter = 'brightness(2.5)';
+      emo(c, '🐆', 0, 0, Math.min(110, E.H * .22)); c.filter = 'none'; c.restore();
+      // Held*in
+      const hx = E.W * .2, hy2 = fy - 40;
+      if (!(heroHurt > 0 && Math.floor(heroHurt * 14) % 2)) emo(c, '🧑‍🎓', hx, hy2, 70);
+      if (anim && anim.type === 'hero') { const t = Math.min(1, anim.t / .6); emo(c, '✨', lerp(hx + 30, cx, t), lerp(hy2 - 20, fy - 60, t) - Math.sin(t * Math.PI) * 60, 40); }
+      if (anim && anim.type === 'boss' && anim.t > .4 && anim.t < .9) emo(c, '💥', hx, hy2 - 10, 70);
+    },
+  };
+}
+
+// ---------------------------------------------------------------- BONUS: MILLIONÄR
+function mkMillionaer(E) {
+  const LADDER = [50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000];
+  const box = h('div', 'ax-dom pe'); E.layer.appendChild(box);
+  const pools = MIL.map(p => shuf(p));
+  let step = 0, jk = { half: true, tip: true, swap: true }, cur, opts, locked = false;
+  const lvlOf = s => s < 3 ? 0 : s < 7 ? 1 : 2;
+  function nextQ() { cur = pools[lvlOf(step)].pop(); opts = shuf([cur[1], cur[2], cur[3], cur[4]]); locked = false; render(); }
+  function render() {
+    E.level = step + 1; E.hudUpd();
+    box.innerHTML = `<div class="ax-ladder">${LADDER.map((p, i) => `<span class="${i === step ? 'on' : ''}${i === 4 ? ' safe' : ''}">${p}</span>`).join('')}</div>
+      <div class="ax-q">Frage ${step + 1} für ${LADDER[step]} Punkte:<br>${escS(cur[0])}</div><div class="ax-ans two"></div>
+      <div class="ax-jk"><button type="button" data-j="half">50:50</button><button type="button" data-j="tip">💡 Tipp</button><button type="button" data-j="swap">🔄 Tausch</button></div><div class="tipp" style="color:#ffe259;font-weight:800"></div>`;
+    const ans = box.querySelector('.ax-ans');
+    opts.forEach((o, i) => { const b = h('button', '', `<b>${'ABCD'[i]}</b>${escS(o)}`); b.type = 'button'; b.dataset.o = o; b.onclick = () => choose(b, o); ans.appendChild(b); });
+    box.querySelectorAll('.ax-jk button').forEach(b => { b.disabled = !jk[b.dataset.j]; b.onclick = () => joker(b.dataset.j); });
+  }
+  function joker(j) {
+    if (!jk[j] || locked) return; jk[j] = false; E.sound('power');
+    if (j === 'half') { let n = 0; box.querySelectorAll('.ax-ans button').forEach(b => { if (b.dataset.o !== cur[1] && n < 2) { b.style.visibility = 'hidden'; n++; } }); box.querySelector('[data-j=half]').disabled = true; }
+    if (j === 'tip') { box.querySelector('.tipp').textContent = 'Tipp: ' + cur[5]; box.querySelector('[data-j=tip]').disabled = true; }
+    if (j === 'swap') { const p = pools[lvlOf(step)]; if (p.length) { p.unshift(cur); cur = p.pop(); } opts = shuf([cur[1], cur[2], cur[3], cur[4]]); render(); }
+  }
+  function choose(b, o) {
+    if (locked || !E.alive) return; locked = true;
+    box.querySelectorAll('.ax-ans button').forEach(x => { x.disabled = true; if (x.dataset.o === cur[1]) x.classList.add('ok'); });
+    if (o === cur[1]) {
+      E.score = LADDER[step]; E.hudUpd(); E.float(E.W / 2, E.H * .5, LADDER[step] + '!', '#ffe259', 36); E.sound('good');
+      step++;
+      if (step >= 10) { badge('millionaer', 'Lyrik-Millionär*in'); E.after(900, () => E.end({ title: '💰 LYRIK-MILLIONÄR*IN!', win: true })); return; }
+      E.after(1100, nextQ);
+    } else {
+      b.classList.add('bad'); E.mistakes.push(`${escS(cur[0])} Richtig: <b>${escS(cur[1])}</b>`);
+      E.score = step >= 5 ? LADDER[4] : 0; E.hudUpd(); E.sound('bad');
+      E.after(1500, () => E.end({ title: 'Leider falsch', text: step >= 5 ? 'Aber deine 500 Punkte sind sicher!' : '' }));
+    }
+  }
+  nextQ();
+  return {
+    update() {},
+    draw(c) {
+      const g = c.createRadialGradient(E.W / 2, E.H * .3, 10, E.W / 2, E.H * .4, E.H); g.addColorStop(0, '#3a2a8a'); g.addColorStop(1, '#0b0530'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      for (let i = 0; i < 5; i++) { const a = Math.sin(E.t * .8 + i) * .5; c.save(); c.translate(E.W * (i + .5) / 5, E.H); c.rotate(a); c.fillStyle = 'rgba(120,180,255,.08)'; c.beginPath(); c.moveTo(-10, 0); c.lineTo(10, 0); c.lineTo(80, -E.H); c.lineTo(-80, -E.H); c.fill(); c.restore(); }
+    },
+  };
+}
+
+// ---------------------------------------------------------------- BONUS: MEMORY
+function mkMemory(E) {
+  const terms = shuf(Object.keys(MEMO)).slice(0, 8);
+  const cards = shuf(terms.flatMap(t => [{ t, txt: t, k: 'T' }, { t, txt: pick(MEMO[t]), k: 'B' }]));
+  const box = h('div', 'ax-dom pe'); E.layer.appendChild(box);
+  const grid = h('div', 'ax-mem'); box.appendChild(grid);
+  let open = [], moves = 0, found = 0, lock = false;
+  E.banner('Finde die Paare: Stilmittel und Beispiel', 'Stilmittel-Memory');
+  box.style.paddingTop = (E.bannerH() + 4) + 'px';
+  cards.forEach(cd => {
+    const b = h('button', '', '❓'); b.type = 'button'; cd.b = b; grid.appendChild(b);
+    b.onclick = () => {
+      if (lock || cd.open || cd.done || !E.alive) return;
+      cd.open = true; b.classList.add('open'); b.textContent = cd.txt; open.push(cd); E.sound('flap');
+      if (open.length === 2) {
+        moves++; const [a, d] = open; open = [];
+        if (a.t === d.t && a.k !== d.k) {
+          a.done = d.done = true; a.b.classList.add('done'); d.b.classList.add('done'); found++;
+          const r = a.b.getBoundingClientRect(), s = E.stage.getBoundingClientRect(); E.good(10, r.left - s.left + r.width / 2, r.top - s.top, 'Paar!');
+          if (found === 8) { const bonus = Math.max(0, 120 - moves * 4 - Math.round(E.t)); E.add(bonus); E.after(700, () => E.end({ title: 'Alle Paare!', text: `${moves} Züge in ${Math.round(E.t)} Sekunden · Zeitbonus +${bonus}`, win: true })); }
+        } else {
+          lock = true; E.combo = 0; E.hudUpd(); E.mistakes.push(`„${a.k === 'B' ? a.txt : d.txt}“ gehört zu <b>${a.k === 'B' ? a.t : d.t}</b>.`);
+          E.after(900, () => { [a, d].forEach(x => { x.open = false; x.b.classList.remove('open'); x.b.textContent = '❓'; }); lock = false; });
+        }
+      }
+    };
+  });
+  return {
+    update() {},
+    draw(c) {
+      const g = c.createLinearGradient(0, 0, E.W, E.H); g.addColorStop(0, '#43cea2'); g.addColorStop(1, '#185a9d'); c.fillStyle = g; c.fillRect(0, 0, E.W, E.H);
+      for (let i = 0; i < 12; i++) { c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.arc((i * 97 + E.t * 15) % (E.W + 60) - 30, (i * 61) % E.H, 20 + i % 4 * 10, 0, 7); c.fill(); }
+    },
+  };
+}
+// =====================================================================
+// LYRIK-ARCADE · zusätzliche Daten, Lernkarten, Spieleliste
+// =====================================================================
+METRUM.push(
+  ['Man müss-te mal den Bild-schirm mei-den', 'xXxXxXxXx', 'Jambus', 'Übungsgedicht „Man müsste mal“'],
+  ['Man könn-te wie-der Brie-fe schrei-ben', 'xXxXxXxXx', 'Jambus', 'Übungsgedicht „Man müsste mal“'],
+  ['Die Luft ging durch die Fel-der', 'xXxXxXx', 'Jambus', 'Eichendorff, „Mondnacht“'],
+  ['Still er-leuch-tet je-des Haus', 'XxXxXxX', 'Trochäus', 'Eichendorff, „Weihnachten“'],
+  ['Ster-ne hoch die Krei-se schlin-gen', 'XxXxXxXx', 'Trochäus', 'Eichendorff, „Weihnachten“'],
+  ['Sie ist Wit-we, denn der Gat-te', 'XxXxXxXx', 'Trochäus', 'Erhardt, „Die Made“'],
+  ['Und seufz-te lang und bang', 'xXxXxX', 'Jambus', 'Heine'],
+  ['Ich bin ein klei-ner, mü-der Zwerg', 'xXxXxXxX', 'Jambus', 'Übungsgedicht „Ein herrlicher Montag“'],
+);
+const REIMFAM = [
+  ['Made', 'grade', 'fade', 'Gnade', 'schade', 'Pfade'], ['Kinde', 'Rinde', 'Linde', 'finde', 'Winde'], ['Gatte', 'Blatte', 'hatte', 'Matte', 'Ratte'],
+  ['Specht', 'schlecht', 'recht', 'echt', 'Knecht'], ['Haus', 'aus', 'Maus', 'raus', 'Applaus'], ['Meer', 'schwer', 'sehr', 'leer', 'mehr'],
+  ['Nacht', 'sacht', 'lacht', 'Macht', 'gedacht'], ['Hand', 'Fensterrand', 'Strand', 'Land', 'Sand'], ['Gesicht', 'nicht', 'Licht', 'dicht', 'Gedicht'],
+  ['Schnecken', 'verstecken', 'Ecken', 'wecken', 'Decken'], ['Papier', 'hier', 'dir', 'Tier', 'Klavier'], ['zwei', 'frei', 'dabei', 'Schrei', 'vorbei'],
+  ['Kohl', 'wohl', 'hohl', 'Pol', 'Idol'], ['Zeit', 'Einsamkeit', 'weit', 'bereit', 'Streit'], ['Felder', 'Wälder', 'Gelder', 'Melder'],
+];
+const THEMA_Q = THEMA.map(t => ({ typ: 'Aufgabe 1: Thema', q: `Welches Thema passt zu ${t[1]}?`, ex: t[0], a: t[2], why: 'Das Thema fasst das ganze Gedicht zusammen.' }));
+const UEBER_Q = [
+  { ex: 'Als sie einander acht Jahre kannten / … / kam ihre Liebe plötzlich abhanden.', src: 'Kästner, Str. 1', a: ['Die Liebe ist plötzlich weg', 'Ein neuer Hut', 'Acht schöne Jahre'] },
+  { ex: 'Sie gingen ins kleinste Café am Ort / … / Sie saßen allein, und sie sprachen kein Wort', src: 'Kästner, Str. 4', a: ['Stumm im Café', 'Ein lustiger Abend', 'Kaffee und Kuchen'] },
+  { ex: '„Liebes Kind, ich sehe grade, / drüben gibt es frischen Kohl, / … / geh nicht aus, denk an Papa!“', src: 'Erhardt, Str. 3', a: ['Die Mutter warnt ihr Kind', 'Das Kind geht einkaufen', 'Der Specht hat Hunger'] },
+  { ex: 'Made junior aber schlich / hinterdrein; und das war schlecht! / Denn schon kam ein bunter Specht …', src: 'Erhardt, Str. 4 (als Aufruf)', a: ['Hör auf deine Mutter!', 'Iss mehr Kohl!', 'Komm, wir feiern!'] },
+  { ex: 'Es rauscht kein Wald, es schlägt im Mai / Kein Vogel ohn’ Unterlaß; …', src: 'Storm, Str. 2', a: ['Eine stille, leere Natur', 'Ein lauter Frühling', 'Vögel überall'] },
+  { ex: 'Doch hängt mein ganzes Herz an dir, / Du graue Stadt am Meer; …', src: 'Storm, Str. 3', a: ['Trotzdem liebe ich dich, Stadt', 'Ich verlasse die Stadt', 'Das Meer ist grau'] },
+  { ex: 'Doch mittags klopft die Sonne an, / ich schalte alles, alles aus. …', src: '„Ein herrlicher Montag“, Str. 4', a: ['Endlich frei', 'Der Bus kommt zu spät', 'Noch mehr Schule'] },
+  { ex: 'Doch morgens flüstert’s auf dem Tisch, / der Daumen tanzt wie ganz allein. …', src: '„Man müsste mal“, Str. 3', a: ['Das Handy gewinnt', 'Ein Brief kommt an', 'Ein Tag im Wald'] },
+  { ex: 'An den Fenstern haben Frauen / Buntes Spielzeug fromm geschmückt, / Tausend Kindlein stehn und schauen …', src: 'Eichendorff, „Weihnachten“, Str. 2', a: ['Staunende Kinder vor den Fenstern', 'Frauen gehen einkaufen', 'Ein lauter Markt'] },
+  { ex: 'Und meine Seele spannte / Weit ihre Flügel aus, / Flog durch die stillen Lande, / Als flöge sie nach Haus.', src: 'Eichendorff, „Mondnacht“, Str. 3', a: ['Die Seele fliegt heim', 'Ein Vogel verirrt sich', 'Gewitter über dem Land'] },
+  { ex: 'Mein Fräulein! sein Sie munter, / Das ist ein altes Stück; …', src: 'Heine, Str. 2', a: ['Der Sprecher macht sich lustig', 'Das Fräulein ertrinkt', 'Ein neues Theaterstück'] },
+].map(u => ({ typ: 'Aufgabe 2: Überschrift', q: `Welche Überschrift passt zu ${u.src}?`, ex: u.ex, a: u.a, why: 'Eine Überschrift trifft den Kern der Strophe.' }));
+const SPRECHER_Q = [
+  { ex: 'Ich will noch nicht, ich kann noch nicht, / die Decke hält mich an der Hand.', a: ['Ein lyrisches Ich, das müde ist und nicht aufstehen will.', 'Ein neutraler Sprecher, der jemanden beobachtet.', 'Ein Sprecher, der sich auf den Montag freut.'] },
+  { ex: 'Sie waren traurig, betrugen sich heiter, / versuchten Küsse, als ob nichts sei (Kästner)', a: ['Ein neutraler Sprecher, der das Paar von außen beobachtet.', 'Ein lyrisches Ich, das selbst verliebt ist.', 'Ein Sprecher, der das Paar direkt anspricht.'] },
+  { ex: 'Doch hängt mein ganzes Herz an dir, / Du graue Stadt am Meer (Storm)', a: ['Ein lyrisches Ich, das die Stadt direkt anspricht und liebt.', 'Ein neutraler Sprecher ohne Gefühle.', 'Ein lyrisches Ich, das die Stadt hasst.'] },
+  { ex: 'Und meine Seele spannte / Weit ihre Flügel aus (Eichendorff)', a: ['Ein lyrisches Ich, das sich frei und geborgen fühlt.', 'Ein neutraler Sprecher, der einen Vogel beobachtet.', 'Ein lyrisches Ich, das Angst vor der Nacht hat.'] },
+  { ex: 'Man sollte nicht mehr pünktlich wie bisher / Um acht Uhr zehn den Omnibus besteigen. (Kaléko)', a: ['Ein Sprecher, der sich hinter „man“ versteckt und vom Ausbruch aus dem Alltag träumt.', 'Ein Sprecher, der Pünktlichkeit lobt.', 'Ein Busfahrer, der den Fahrplan erklärt.'] },
+  { ex: 'Mein Fräulein! sein Sie munter, / Das ist ein altes Stück (Heine)', a: ['Ein spöttischer Sprecher, der das Fräulein direkt anspricht.', 'Ein trauriger Sprecher, der mitweint.', 'Ein neutraler Sprecher ohne Meinung.'] },
+  { ex: 'Sinnend geh ich durch die Gassen, / Alles sieht so festlich aus. (Eichendorff)', a: ['Ein nachdenkliches, ergriffenes lyrisches Ich.', 'Ein gestresstes lyrisches Ich beim Einkaufen.', 'Ein neutraler Sprecher, der Häuser zählt.'] },
+  { ex: 'Die Welt ist laut, die Welt ist frisch, / und du willst wieder online sein. („Man müsste mal“)', a: ['Ein Sprecher, der mit „du“ die Leser*innen anspricht und sie ertappt.', 'Ein Sprecher, der einen Freund beschimpft.', 'Ein neutraler Sprecher, der über Technik informiert.'] },
+  { ex: 'Also sprach sie und entwich. – / Made junior aber schlich / hinterdrein (Erhardt)', a: ['Ein neutraler Sprecher, der wie in einer Geschichte erzählt.', 'Die Made selbst als lyrisches Ich.', 'Der Specht als Sprecher.'] },
+].map(s => ({ typ: 'Aufgabe 7: Sprecher', q: 'Welche Aussage über den Sprecher stimmt?', ex: s.ex, a: s.a, why: 'Achte auf ich/wir/man/du oder er/sie und auf die Haltung.' }));
+
+// ---------------------------------------------------------------- LERNKARTEN
+const LERN = {
+  invasion: { t: 'Die sieben Stilmittel', h: `<div class="tab-scroll"><table><tr><th>Stilmittel</th><th>So erkennst du es</th><th>Beispiel aus unseren Gedichten</th><th>Typische Wirkung</th></tr>
+    <tr><td><b>Metapher</b></td><td>Bild ohne „wie“, ein Wort wird übertragen</td><td>„Die Schule ist ein grauer Berg“, „glatte Geleise“ (Kaléko)</td><td>macht anschaulich, verdichtet ein Gefühl</td></tr>
+    <tr><td><b>Vergleich</b></td><td>Bild mit „wie“, „als“ oder „als ob“</td><td>„wie Hühner dicht“, „Wie andern Leuten ein Stock oder Hut“ (Kästner)</td><td>man kann es sich genau vorstellen</td></tr>
+    <tr><td><b>Personifikation</b></td><td>Dinge oder Natur handeln wie Menschen</td><td>„der Morgen gähnt“, „Der Nebel drückt die Dächer“ (Storm)</td><td>macht lebendig, zeigt die Stimmung</td></tr>
+    <tr><td><b>Symbol</b></td><td>ein Gegenstand steht für eine Idee</td><td>„Schiffen winken“ = Abschied (Kästner)</td><td>deutet etwas an, ohne es zu sagen</td></tr>
+    <tr><td><b>Ironie</b></td><td>man sagt das Gegenteil von dem, was man meint</td><td>Titel „Ein herrlicher Montag“, „Das ist ein altes Stück“ (Heine)</td><td>spöttisch, kritisch, witzig</td></tr>
+    <tr><td><b>Anapher</b></td><td>gleicher Anfang bei mehreren Versen</td><td>„Man sollte … / Man müßte …“ (Kaléko)</td><td>betont, macht eindringlich</td></tr>
+    <tr><td><b>Alliteration</b></td><td>gleicher Anfangslaut bei Wörtern nebeneinander</td><td>„Köpfe krumm“, „Hehres … heil’ges“ (Eichendorff)</td><td>klingt einprägsam, betont</td></tr></table></div>
+    <div class="merke">In der KÜ (Aufgabe 6) gibt es für jedes Stilmittel volle Punkte nur mit drei Teilen: Name, zwei Zitate mit Versangabe und die Wirkung mit „weil“.</div>
+    <p class="bsp">Beispiel: In V. 2 „der Morgen gähnt“ steht eine Personifikation. Sie wirkt müde und träge, weil der Morgen sich so fühlt wie der Sprecher.</p>` },
+  run: { t: 'Modus: Indikativ, Konjunktiv II, Imperativ', h: `<table><tr><th>Modus</th><th>Das zeigt er</th><th>Beispiel</th></tr>
+    <tr><td><b>Indikativ</b></td><td>Wirklichkeit, so ist es</td><td>„Sie waren traurig.“ (Kästner)</td></tr>
+    <tr><td><b>Konjunktiv II</b></td><td>Wunsch, Vorstellung, Nicht-Wirkliches, auch wiedergegebene Rede</td><td>„Man müßte sich aus dem Staube machen“ (Kaléko), „der Kopf wär leer“</td></tr>
+    <tr><td><b>Imperativ</b></td><td>Aufforderung, Befehl, Bitte</td><td>„geh nicht aus, denk an Papa!“ (Erhardt)</td></tr></table>
+    <h4>So erkennst du den Konjunktiv II</h4><p>Typische Formen: <b>würde, wäre, hätte, müsste, könnte, sollte</b> (als Wunsch), <b>käme, flöge, gäbe</b>. Test: Passt „würde“ hinein? Dann ist es meistens Konjunktiv II.</p>
+    <h4>Modalverben</h4><p>sollen, müssen, können, dürfen, wollen, mögen zeigen, wie der Sprecher zu etwas steht: Pflicht (müssen), Möglichkeit (können), Wunsch (wollen). Bei Kaléko stehen sie im Konjunktiv II: „Man sollte … man müßte …“, also ein Traum, der (noch) nicht wahr ist.</p>
+    <div class="merke">KÜ-Antwortmuster (Aufgabe 3): „In V. … steht der Konjunktiv II („müßte“). Er zeigt, dass der Sprecher sich etwas wünscht, das in Wirklichkeit nicht passiert.“</div>` },
+  flug: { t: 'Enjambement, Rhythmus, Atmosphäre', h: `<p><b>Enjambement</b> (Zeilensprung): Der Satz läuft über das Versende hinaus in den nächsten Vers. Am Versende ist keine Pause.</p>
+    <p class="bsp">„Einmal sollte man seine Siebensachen<br>Fortrollen aus diesen glatten Geleisen.“ (Kaléko) → Ohne V. 2 ist der Satz nicht fertig: <b>Enjambement</b>.</p>
+    <p class="bsp">„Es rauschten leis die Wälder,<br>So sternklar war die Nacht.“ (Eichendorff) → V. 1 ist in sich fertig, das Komma macht eine Pause: <b>kein Enjambement</b>.</p>
+    <h4>Trick</h4><p>Lies den Vers laut. Musst du ohne Pause weiterlesen, damit es Sinn ergibt? Dann ist es ein Enjambement. Steht am Versende ein Punkt, Ausrufezeichen oder ein Komma nach einem fertigen Gedanken, ist dort meist eine Pause.</p>
+    <h4>Wirkung</h4><p>Enjambements lassen ein Gedicht fließen oder drängen, und das Wort am Anfang des nächsten Verses wird besonders betont. Viele Pausen wirken dagegen ruhig, stockend oder feierlich. Das ist der <b>Rhythmus</b>. Die <b>Atmosphäre</b> ist die Stimmung, die aus Wörtern, Bildern und Klang entsteht.</p>
+    <div class="merke">Antwortmuster: „In V. 1–2 steht ein Enjambement. Dadurch wirkt der Wunsch drängend, weil der Satz nicht anhält.“</div>` },
+  beat: { t: 'Metrum: Jambus und Trochäus', h: `<p>Das <b>Metrum</b> ist das Muster aus betonten (X) und unbetonten (x) Silben.</p>
+    <table><tr><th>Metrum</th><th>Muster</th><th>Wort zum Merken</th><th>Beispiel</th></tr>
+    <tr><td><b>Jambus</b></td><td>x X</td><td>ge-HEN</td><td>„das HAN-dy SUMMT mir INS ge-SICHT“</td></tr>
+    <tr><td><b>Trochäus</b></td><td>X x</td><td>MA-de</td><td>„HIN-ter EI-nes BAU-mes RIN-de“ (Erhardt)</td></tr></table>
+    <h4>So findest du die Betonung</h4><p>1. Sprich ein Wort mit mehreren Silben normal aus: „MA-de“, „Ge-SICHT“, „Fens-ter“. Die Betonung im Wort ist fest. 2. Kleine Wörter (der, die, und, am, ein) sind meist unbetont. 3. Klatsche beim lauten Lesen auf die betonten Silben. 4. Schau auf den Anfang: Beginnt der Vers betont, ist es oft ein Trochäus, beginnt er unbetont, oft ein Jambus.</p>
+    <div class="merke">Das Metrum ist das Gerüst, der Rhythmus ist der Klang beim Lesen: hüpfend, gleichmäßig, fließend oder holprig.</div>` },
+  ninja: { t: 'Reim und Reimschema', h: `<p>Zwei Wörter reimen sich, wenn sie <b>ab dem letzten betonten Vokal gleich klingen</b>: Ma-<b>de</b> und gra-<b>de</b>, R<b>inde</b> und K<b>inde</b>. Es zählt der Klang, nicht die Schreibweise: „Meer“ reimt sich auf „schwer“ und „sehr“.</p>
+    <p>Kein Reim: „Made“ und „Mode“ (anderer Vokal), „Haus“ und „Hase“ (anderes Ende).</p>
+    <table><tr><th>Reimschema</th><th>Muster</th><th>Beispiel</th></tr>
+    <tr><td><b>Paarreim</b></td><td>aabb</td><td>„Rinde / Kinde“, „Gatte / Blatte“ (Erhardt)</td></tr>
+    <tr><td><b>Kreuzreim</b></td><td>abab</td><td>„Himmel … geküßt / Blütenschimmer … müßt’“ (Eichendorff)</td></tr>
+    <tr><td><b>umarmender Reim</b></td><td>abba</td><td>„bisher / besteigen / neigen / wär“ (Kaléko)</td></tr></table>
+    <div class="merke">So bestimmst du das Reimschema: Gib dem ersten Versende ein a. Reimt sich ein späteres Versende darauf, bekommt es auch ein a. Ein neuer Klang bekommt b, dann c …</div>` },
+  korb: { t: 'Konjunktionen erklären und ersetzen', h: `<p>Konjunktionen verbinden Sätze und zeigen, <b>wie</b> zwei Gedanken zusammenhängen. In der KÜ (Aufgabe 5) brauchst du zwei Dinge: die Bedeutung und ein Ersatzwort.</p>
+    <table><tr><th>Bedeutung</th><th>Konjunktionen</th><th>Ersatzwort</th><th>Beispiel</th></tr>
+    <tr><td><b>Gegensatz</b></td><td>doch, aber, jedoch</td><td>trotzdem, aber</td><td>„Doch hängt mein ganzes Herz an dir“ (Storm)</td></tr>
+    <tr><td><b>Grund</b></td><td>denn, weil, da</td><td>weil, da</td><td>„Sie ist Witwe, denn der Gatte … fiel vom Blatte“</td></tr>
+    <tr><td><b>Bedingung</b></td><td>wenn, falls</td><td>falls, wenn</td><td>„Wenn man früh am Morgen unbekannt verreisen würde …“</td></tr>
+    <tr><td><b>Vergleich</b></td><td>als ob, wie, als</td><td>als, als ob</td><td>„Als flöge sie nach Haus“ (Eichendorff)</td></tr></table>
+    <div class="merke">Antwortmuster: „Die Konjunktion ‚doch‘ in V. 11 drückt einen Gegensatz aus. Man kann sie durch ‚trotzdem‘ ersetzen.“</div>` },
+  elfmeter: { t: 'Thema, Überschriften, Sprecher', h: `<h4>Aufgabe 1: Thema</h4><p>Das Thema sagt, worum es im <b>ganzen</b> Gedicht geht, nicht nur in einer Strophe. Satzanfang: „Das Gedicht handelt von …“. Falle: Antworten, die nur ein Detail nennen („Ein Specht sucht Futter“) oder etwas erfinden.</p>
+    <p class="bsp">Erhardt, „Die Made“: Ein Kind hört nicht auf seine Mutter und wird gefressen, komisch erzählt.</p>
+    <h4>Aufgabe 2: Überschriften</h4><p>Pro Strophe eine Überschrift, die den <b>Kern</b> trifft. Lies genau, ob eine kurze Zusammenfassung („Stumm im Café“) oder ein Aufruf („Hör auf deine Mutter!“) verlangt ist.</p>
+    <h4>Aufgabe 7: Sprecher</h4><table><tr><th>Sprecher</th><th>Erkennungszeichen</th><th>Beispiel</th></tr>
+    <tr><td><b>lyrisches Ich</b></td><td>sagt „ich“, „mein“, „wir“, spricht über eigene Gefühle</td><td>„Ich will noch nicht, ich kann noch nicht“</td></tr>
+    <tr><td><b>neutraler Sprecher</b></td><td>sagt kein „ich“, beobachtet von außen (er, sie, man)</td><td>„Sie waren traurig, betrugen sich heiter“ (Kästner)</td></tr></table>
+    <div class="merke">Bei Aufgabe 1 und 7 reicht Ankreuzen nicht. Du begründest immer mit einem Zitat und der Versangabe.</div>` },
+  ballons: { t: 'Wirkung von Pronomen und Anrede', h: `<table><tr><th>Pronomen</th><th>Wirkung</th><th>Beispiel</th></tr>
+    <tr><td><b>man</b></td><td>allgemein, gilt für alle; das Ich versteckt sich dahinter</td><td>„Man sollte nicht mehr pünktlich …“ (Kaléko)</td></tr>
+    <tr><td><b>du</b></td><td>direkt angesprochen, die Leser*innen fühlen sich gemeint</td><td>„und du willst wieder online sein“</td></tr>
+    <tr><td><b>ich, mein</b></td><td>persönlich, wir erleben die Gefühle von innen</td><td>„Und meine Seele spannte …“ (Eichendorff)</td></tr>
+    <tr><td><b>wir</b></td><td>Gemeinschaft, alle stecken zusammen drin</td><td>„Im Bus stehn wir wie Hühner dicht“</td></tr>
+    <tr><td><b>er, sie, sein</b></td><td>von außen beobachtet, mit Abstand</td><td>„Sein Blick ist vom Vorübergehn der Stäbe …“ (Rilke)</td></tr>
+    <tr><td><b>Sie</b> (höflich)</td><td>höflich, mit Abstand, manchmal spöttisch</td><td>„Mein Fräulein! sein Sie munter“ (Heine)</td></tr></table>
+    <div class="merke">Antwortmuster (Aufgabe 4): „Das Pronomen ‚man‘ in V. 5 wirkt allgemein, weil der Wunsch so für alle Menschen gilt und nicht nur für den Sprecher.“</div>` },
+  boss: { t: 'Die acht KÜ-Aufgaben auf einen Blick', h: `<table><tr><th>Nr.</th><th>Aufgabe</th><th>P.</th><th>Darauf achte ich</th></tr>
+    <tr><td>1</td><td>Thema wählen und begründen</td><td>2</td><td>ankreuzen und mit Zitat und Vers begründen</td></tr>
+    <tr><td>2</td><td>Überschriften zu den Strophen</td><td>3</td><td>eine pro Strophe, wie verlangt (Aufruf oder Zusammenfassung)</td></tr>
+    <tr><td>3</td><td>Modus oder Modalverb erklären</td><td>2</td><td>Fachbegriff und was er zeigt</td></tr>
+    <tr><td>4</td><td>Wirkung eines Pronomens</td><td>2</td><td>Pronomen, Wirkung, Begründung mit „weil“</td></tr>
+    <tr><td>5</td><td>Konjunktion erklären und ersetzen</td><td>2</td><td>Bedeutung und Ersatzwort</td></tr>
+    <tr><td>6</td><td>zwei wiederkehrende Stilmittel</td><td>4</td><td>Name, zwei Zitate mit Vers, Wirkung mit „weil“</td></tr>
+    <tr><td>7</td><td>Aussage zum Sprecher</td><td>2</td><td>ankreuzen und mit Zitat belegen</td></tr>
+    <tr><td>8</td><td>Stellung nehmen</td><td>3</td><td>Meinung, zwei Begründungen, zwei Situationen von heute, Schluss</td></tr></table>
+    <div class="merke">Die drei häufigsten Punktverluste: Zitat ohne Versangabe. Stilmittel ohne Wirkung. Stellungnahme ohne konkrete Situation von heute.</div>` },
+  millionaer: { t: 'Der Werkzeugkasten', h: `<table><tr><th>Begriff</th><th>Das bedeutet es</th></tr>
+    <tr><td>Vers, Strophe</td><td>Ein Vers ist eine Gedichtzeile. Mehrere Verse bilden eine Strophe.</td></tr>
+    <tr><td>Reimschema</td><td>Paarreim aabb, Kreuzreim abab, umarmender Reim abba</td></tr>
+    <tr><td>Metrum</td><td>Jambus xX (ge-HEN), Trochäus Xx (MA-de)</td></tr>
+    <tr><td>Enjambement</td><td>Der Satz läuft über das Versende weiter.</td></tr>
+    <tr><td>Atmosphäre</td><td>die Stimmung: friedlich, bedrückend, feierlich, heiter …</td></tr>
+    <tr><td>lyrisches Ich</td><td>Der Sprecher sagt „ich“. Achtung: nicht der Autor!</td></tr>
+    <tr><td>Modus</td><td>Indikativ (Wirklichkeit), Konjunktiv II (Wunsch, Vorstellung), Imperativ (Aufforderung)</td></tr></table>
+    <div class="merke">Ab Frage 5 sind 500 Punkte sicher. Nutze die Joker erst bei den schweren Fragen.</div>` },
+  memory: { t: 'Stilmittel und Beispiele', h: `<p>Jedes Paar besteht aus einem Stilmittel und einem Beispiel aus unseren Gedichten.</p>
+    <p><b>Metapher</b>: Bild ohne „wie“ (glatte Geleise). <b>Vergleich</b>: mit „wie“ (wie Hühner dicht). <b>Personifikation</b>: Dinge handeln wie Menschen (der Morgen gähnt). <b>Symbol</b>: Gegenstand steht für eine Idee (Schiffen winken = Abschied). <b>Ironie</b>: das Gegenteil ist gemeint (Ein herrlicher Montag). <b>Anapher</b>: gleicher Versanfang (Man sollte … / Man müßte …). <b>Alliteration</b>: gleicher Anlaut (Köpfe krumm). <b>Enjambement</b>: Satz läuft über das Versende.</p>
+    <div class="merke">Merk dir zu jedem Stilmittel ein Beispiel aus „unseren“ Gedichten. Dann erkennst du es auch in einem fremden Gedicht.</div>` },
+};
+
+// ---------------------------------------------------------------- SPIELE
+const GAMES = [
+  { id: 'invaders', frame: true, ic: '👾', name: 'Vers-Invaders', kue: 'alle 8 KÜ-Aufgaben · Retro-Arcade', gold: 1500, col: ['#2a1f4a', '#16112b', '#05050c'], d: '' },
+  { id: 'invasion', main: true, ic: '👾', name: 'Stilmittel-Invasion', kue: 'Aufgabe 6 · Stilmittel', gold: 400, make: mkInvasion, col: ['#7b2ff7', '#2b1055', '#1a0b3d'], bg: '#1a0b3d', d: 'Aliens greifen an! Jeder trägt ein Zitat. Tippe auf die Aliens mit dem gesuchten Stilmittel und schieß sie ab. Triffst du ein falsches oder lässt ein richtiges durch, kostet das ein Herz. Power-ups: ⚡ Dreifach-Schuss, 🛡️ Schild, ❤️ Herz.' },
+  { id: 'run', main: true, ic: '🏃', name: 'Modus-Run', kue: 'Aufgabe 3 · Modus', gold: 350, make: mkRun, col: ['#4fc3f7', '#1e88e5', '#0d47a1'], bg: '#4fc3f7', d: 'Renn durch das Tor mit dem richtigen Modus: Indikativ, Konjunktiv II oder Imperativ. Wisch nach links oder rechts. Sammle Münzen und weich den Baustellen aus. Es wird immer schneller!' },
+  { id: 'flug', main: true, ic: '🐤', name: 'Enjambement-Flug', kue: 'Enjambement · Rhythmus', gold: 250, make: mkFlug, col: ['#43e97b', '#16a085', '#0b6b55'], bg: '#74ebd5', d: 'Tippe, um zu flattern. Oben stehen zwei Verse. Läuft der Satz über das Versende weiter? Dann flieg durch die Lücke „Enjambement“. Ist dort eine Pause, flieg durch „Pause“.' },
+  { id: 'beat', main: true, ic: '🥁', name: 'Metrum-Beat', kue: 'Metrum · Jambus/Trochäus', gold: 400, make: mkBeat, col: ['#ff6fd8', '#b5179e', '#6d0b5f'], bg: '#20002c', d: 'Die Silben eines Verses rollen auf den Kreis zu. Trommle genau dann, wenn eine betonte Silbe im Kreis ist. Danach entscheidest du: Jambus oder Trochäus?' },
+  { id: 'ninja', main: true, ic: '🍉', name: 'Reim-Ninja', kue: 'Reim · Reimschema', gold: 350, make: mkNinja, col: ['#ff9a44', '#fc6076', '#b83a4b'], bg: '#8b5a2b', d: 'Früchte fliegen hoch, auf jeder steht ein Wort. Wisch mit dem Finger durch alle Wörter, die sich auf das Zielwort reimen. Finger weg von falschen Wörtern und Bomben! Der Stern bringt einen Reimrausch.' },
+  { id: 'korb', main: true, ic: '🏀', name: 'Konjunktions-Korbjagd', kue: 'Aufgabe 5 · Konjunktion', gold: 300, noLives: true, make: mkKorb, col: ['#f7971e', '#e65c00', '#a33f00'], bg: '#1e3c72', d: '75 Sekunden Zeit! Lies den Satz und wirf den Ball in den Korb mit der richtigen Bedeutung: Gegensatz, Grund, Bedingung oder Vergleich. Treffer bringen +2 Sekunden, Fehler kosten 3.' },
+  { id: 'elfmeter', main: true, ic: '⚽', name: 'Elfmeter-König*in', kue: 'Aufgaben 1, 2, 7 · Thema, Überschrift, Sprecher', gold: 300, noLives: true, make: mkElfer, col: ['#56ab2f', '#2f7d16', '#1d520c'], bg: '#2b5876', stageH: 'min(52vh,400px)', d: 'Zehn Schüsse. Wähle die richtige Antwort, dann schießt du in diese Ecke. Ist sie richtig, ist der Ball drin. Ist sie falsch, hält die Torhüterin.' },
+  { id: 'ballons', main: true, ic: '🎈', name: 'Pronomen-Ballons', kue: 'Aufgabe 4 · Pronomen', gold: 300, make: mkBallons, col: ['#ff9a9e', '#f3637b', '#b0304a'], bg: '#ff9a9e', d: 'Oben steht ein Vers mit einem markierten Pronomen. Ballons steigen auf, auf jedem steht eine Wirkung. Tippe auf den richtigen Ballon und lass ihn platzen, bevor er wegfliegt!' },
+  { id: 'boss', boss: true, ic: '🐆', name: 'Endgegner: Der Panther', kue: 'alle acht KÜ-Aufgaben', gold: 300, make: mkBoss, col: ['#434343', '#1a1a1a', '#000'], bg: '#0f2027', stageH: 'min(42vh,320px)', d: 'Rilkes „Der Panther“ ist ein Gedicht, das du noch nicht kennst. Jede richtige KÜ-Antwort trifft den Panther. Jede falsche kostet dich ein Herz. Zehn Runden, drei Herzen.' },
+  { id: 'millionaer', bonus: true, ic: '💰', name: 'Lyrik-Millionär', kue: 'alles zur Lyrik', gold: 1000, xpDiv: 10, noLives: true, make: mkMillionaer, col: ['#3a2a8a', '#1a0f5c', '#0b0530'], bg: '#0b0530', d: 'Zehn Fragen, immer schwerer. Drei Joker: 50:50, Tipp und Tausch. Ab Stufe 5 sind deine Punkte sicher.' },
+  { id: 'memory', bonus: true, ic: '🃏', name: 'Stilmittel-Memory', kue: 'Stilmittel', gold: 150, noLives: true, make: mkMemory, col: ['#43cea2', '#185a9d', '#0f3d6b'], bg: '#185a9d', d: 'Finde die Paare: Stilmittel und Beispiel. Je weniger Züge und je schneller, desto mehr Punkte.' },
+];
+GAMES.forEach(g => { if (!g.learn) g.learn = g.id; });
+// =====================================================================
+// LYRIK-ARCADE · Spiel-Engine (Canvas), Sound, Spielhalle, Lernkarten
+// =====================================================================
+if (PL.sound == null) PL.sound = false;
+let CUR = null;
+
+// ---------------------------------------------------------------- SOUND (WebAudio, standardmäßig aus)
+const SND = (() => {
+  let ac = null;
+  const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } } if (ac && ac.state === 'suspended') ac.resume(); return ac; };
+  function tone(f1, f2, dur, type = 'square', vol = .12, delay = 0) {
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  function noise(dur = .3, vol = .2) {
+    const a = ctx(); if (!a) return;
+    const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+    const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(a.destination); s.start();
+  }
+  const fx = {
+    coin: () => { tone(988, 0, .07, 'square', .08); tone(1319, 0, .18, 'square', .08, .07); },
+    good: () => { tone(523, 0, .08, 'triangle', .15); tone(659, 0, .08, 'triangle', .15, .07); tone(784, 0, .16, 'triangle', .15, .14); },
+    bad: () => { tone(220, 70, .35, 'sawtooth', .12); },
+    level: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0, .14, 'square', .08, i * .09)),
+    count: () => tone(440, 0, .15, 'square', .1), go: () => tone(880, 0, .35, 'square', .1),
+    shoot: () => tone(1200, 300, .08, 'square', .04), boom: () => noise(.35, .25), pop: () => { tone(700, 90, .12, 'triangle', .18); noise(.08, .12); },
+    flap: () => tone(400, 700, .08, 'triangle', .07), kick: () => tone(160, 40, .18, 'sine', .5), tick: () => tone(1500, 0, .03, 'square', .03),
+    slice: () => { noise(.12, .15); tone(1800, 600, .1, 'sawtooth', .03); }, whistle: () => tone(2000, 2400, .4, 'sine', .08),
+    power: () => [660, 880, 1100, 1320].forEach((f, i) => tone(f, 0, .1, 'sine', .1, i * .05)),
+    win: () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, 0, .18, 'square', .08, i * .12)),
+    lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, 0, .25, 'triangle', .12, i * .18)),
+  };
+  return { play: n => { if (PL.sound && fx[n]) try { fx[n](); } catch (e) {} }, unlock: () => { if (PL.sound) ctx(); } };
+})();
+
+// ---------------------------------------------------------------- Zeichen-Helfer
+function rr(c, x, y, w, hh, r) { r = Math.min(r, w / 2, hh / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + hh, r); c.arcTo(x + w, y + hh, x, y + hh, r); c.arcTo(x, y + hh, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+const FONT = (s, w = 800) => `${w} ${s}px ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Trebuchet MS",system-ui,sans-serif`;
+function wrapLines(c, text, maxW) {
+  const words = String(text).split(' '); const out = []; let line = '';
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+  if (line) out.push(line); return out;
+}
+// Beschriftete Box, zentriert bei (cx, cy). Gibt {w,h} zurück.
+function label(c, text, cx, cy, o = {}) {
+  const size = o.size || 14, pad = o.pad == null ? 8 : o.pad, maxW = o.maxW || 150;
+  c.font = FONT(size, o.weight || 800);
+  const lines = wrapLines(c, text, maxW - pad * 2);
+  const lh = size * 1.2, w = o.w || Math.min(maxW, Math.max(...lines.map(l => c.measureText(l).width)) + pad * 2), hh = lines.length * lh + pad * 2 - (lh - size);
+  if (o.bg !== null) {
+    if (o.shadow !== false) { c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, cx - w / 2, cy - hh / 2 + 4, w, hh, o.r || 12); c.fill(); }
+    c.fillStyle = o.bg || '#fff'; rr(c, cx - w / 2, cy - hh / 2, w, hh, o.r || 12); c.fill();
+    if (o.border) { c.lineWidth = 3; c.strokeStyle = o.border; c.stroke(); }
+  }
+  c.fillStyle = o.fg || '#2a1640'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach((l, i) => c.fillText(l, cx, cy - hh / 2 + pad + size / 2 + i * lh));
+  return { w, h: hh };
+}
+function emo(c, e, x, y, size) { c.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(e, x, y); }
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const markHTML = t => escS(t).replace(/\[(.+?)\]/g, '<mark>$1</mark>');
+
+// ---------------------------------------------------------------- SPIELHALLE
+function stars(g, sc) { return sc >= g.gold ? 3 : sc >= g.gold * .6 ? 2 : sc >= g.gold * .25 ? 1 : 0; }
+const starHTML = n => [0, 1, 2].map(i => `<span class="${i < n ? '' : 'off'}">⭐</span>`).join('');
+function renderHall() {
+  const hall = document.getElementById('hall'); if (!hall) return;
+  const i = lvlIdx(PL.xp), cur = LEVELS[i], nxt = LEVELS[i + 1];
+  const pct = nxt ? (PL.xp - cur[0]) / (nxt[0] - cur[0]) * 100 : 100;
+  const card = g => {
+    const lock = g.boss && PL.xp < BOSS_XP, hs = PL.hs[g.id] || 0;
+    return `<button type="button" class="ax-card${lock ? ' lock' : ''}" data-game="${g.id}" style="--c1:${g.col[0]};--c2:${g.col[1]};--c3:${g.col[2]}">
+      ${!hs && !lock ? '<span class="new">NEU</span>' : ''}<span class="ic">${lock ? '🔒' : g.ic}</span><b>${g.name}</b><span class="chip">${g.kue}</span>
+      <span class="stars">${lock ? '' : starHTML(stars(g, hs))}</span><span class="rec">${lock ? `ab ${BOSS_XP} XP freigeschaltet` : hs ? 'Rekord: ' + hs : 'noch nicht gespielt'}</span></button>`;
+  };
+  hall.innerHTML = `<div class="ax-hero"><span class="deco">🕹️</span><h2>Lyrik-Arcade</h2>
+    <p>Starte mit dem Hauptspiel Vers-Invaders: ein ganzes Gedicht, alle acht KÜ-Aufgaben. Im Einzeltraining übst du jede Aufgabe isoliert. Unter jedem Spiel steht eine Lernkarte.</p>
+    <div class="ax-lvl">★ ${escS(cur[1])}<span class="bar"><i style="width:${pct}%"></i></span>${PL.xp} XP<button type="button" class="urk2">🏅 Urkunde</button></div></div>
+    <div class="ax-sec">⭐ Hauptspiel <small>ganzes Gedicht, alle acht KÜ-Aufgaben</small></div><div class="ax-grid ax-hero-grid">${GAMES.filter(g => g.frame).map(card).join('')}</div>
+    <div class="ax-sec">🎯 Einzeltraining <small>je eine Aufgabe isoliert üben</small></div><div class="ax-grid">${GAMES.filter(g => g.main).map(card).join('')}</div>
+    <div class="ax-sec">🐆 Endgegner <small>alle acht Aufgaben an einem Gedicht</small></div><div class="ax-grid">${GAMES.filter(g => g.boss).map(card).join('')}</div>
+    <div class="ax-sec">🎁 Bonus</div><div class="ax-grid">${GAMES.filter(g => g.bonus).map(card).join('')}</div>
+    <div class="ax-reset"><button type="button" class="rs">Punkte auf diesem Gerät zurücksetzen</button></div>`;
+  hall.querySelectorAll('.ax-card').forEach(b => b.onclick = () => {
+    const g = GAMES.find(x => x.id === b.dataset.game);
+    if (g.boss && PL.xp < BOSS_XP) { toast(`Sammle erst noch ${BOSS_XP - PL.xp} XP in den anderen Spielen.`); return; }
+    openGame(g);
+  });
+  hall.querySelector('.urk2').onclick = urkunde;
+  hall.querySelector('.rs').onclick = resetProfil;
+}
+function learnHTML(g) { const L = LERN[g.learn || g.id]; return L ? `<h3>📖 Lernkarte: ${L.t}</h3>${L.h.replace(/<div class="tab-scroll">|<\/table><\/div>/g, m => m.startsWith('<div') ? '' : '</table>').replace(/<table>/g, '<div class="tab-scroll"><table>').replace(/<\/table>/g, '</table></div>')}` : ''; }
+
+function openGame(g) {
+  stopGame();
+  const hall = document.getElementById('hall'), ar = document.getElementById('arena');
+  hall.hidden = true; ar.hidden = false;
+  if (g.frame) return openFrame(g, ar);
+  ar.innerHTML = `<div class="ax-arena"><div class="ax-top"><button type="button" class="ax-rbtn back">← Halle</button><span class="ttl">${g.ic} ${g.name}</span>
+    <button type="button" class="ax-rbtn snd" aria-label="Ton an oder aus">${PL.sound ? '🔊' : '🔇'}</button></div>
+    <div class="ax-stage"><canvas></canvas><div class="ax-layer"></div>
+      <div class="ax-hud"><span class="ax-pill sc">0</span><span class="ax-pill hearts"></span><span class="ax-pill combo" hidden></span><span class="ax-pill pw" hidden></span><span class="ax-pill lv">Lv 1</span></div></div>
+    <div class="ax-ctrl"></div><section class="ax-learn">${learnHTML(g)}</section></div>`;
+  ar.querySelector('.back').onclick = closeGame;
+  ar.querySelector('.snd').onclick = e => { PL.sound = !PL.sound; persist(); e.target.textContent = PL.sound ? '🔊' : '🔇'; SND.unlock(); SND.play('coin'); };
+  const stage = ar.querySelector('.ax-stage');
+  stage.style.background = g.bg || '#2a1640';
+  if (g.stageH) { stage.style.height = g.stageH; stage.style.minHeight = '300px'; }
+  ar.querySelector('.ax-hud').style.visibility = 'hidden';
+  const hs = PL.hs[g.id] || 0;
+  const ov = h('div', 'ax-ov', `<div class="big">${g.ic}</div><h3>${g.name}</h3><p>${g.d}</p>
+    <p class="sub">${g.kue} · Rekord: ${hs} · ⭐⭐⭐ ab ${g.gold} Punkten</p>
+    <button type="button" class="ax-play">▶ SPIELEN</button><button type="button" class="ax-btn2 spick">📖 Spickzettel</button>`);
+  stage.appendChild(ov);
+  ov.querySelector('.ax-play').onclick = () => { SND.unlock(); ov.remove(); countdown(g, ar); };
+  ov.querySelector('.spick').onclick = () => spick(g, stage);
+  ar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function spick(g, stage) {
+  const m = h('div', 'ax-modal', `<div class="ax-learn"><button type="button" class="x" aria-label="Schließen">✕</button>${learnHTML(g)}</div>`);
+  stage.appendChild(m); m.querySelector('.x').onclick = () => m.remove();
+}
+function countdown(g, ar) {
+  const stage = ar.querySelector('.ax-stage');
+  const ov = h('div', 'ax-ov', ''); ov.style.background = 'rgba(20,8,40,.45)'; stage.appendChild(ov);
+  let n = 3;
+  const step = () => {
+    if (!document.body.contains(ov)) return;
+    if (n === 0) { ov.innerHTML = '<div class="ax-count">LOS!</div>'; SND.play('go'); setTimeout(() => { ov.remove(); startGame(g, ar); }, 450); return; }
+    ov.innerHTML = `<div class="ax-count">${n}</div>`; SND.play('count'); n--; setTimeout(step, 600);
+  };
+  step();
+}
+function closeGame() {
+  stopGame();
+  const ar = document.getElementById('arena'); ar.hidden = true; ar.innerHTML = '';
+  document.getElementById('hall').hidden = false; renderHall();
+}
+function stopGame() { if (CUR) { CUR.alive = false; CUR.cleanup.forEach(f => { try { f(); } catch (e) {} }); CUR = null; } }
+
+// ---------------------------------------------------------------- ENGINE
+function startGame(g, ar) {
+  stopGame();
+  const stage = ar.querySelector('.ax-stage'), canvas = stage.querySelector('canvas'), layer = stage.querySelector('.ax-layer'), ctrl = ar.querySelector('.ax-ctrl');
+  stage.querySelectorAll('.ax-ov,.ax-modal').forEach(e => e.remove()); layer.innerHTML = ''; ctrl.innerHTML = ''; ctrl.style.flexDirection = '';
+  const hud = ar.querySelector('.ax-hud'); hud.style.visibility = 'visible';
+  const c = canvas.getContext('2d');
+  const E = { alive: true, cleanup: [], score: 0, lives: g.lives || 3, maxLives: g.lives || 3, combo: 0, level: 1, t: 0, parts: [], floats: [], shakeT: 0, shakeA: 0, flashT: 0, flashC: '', mistakes: [], shield: 0, power: null, powerT: 0, c, stage, layer, ctrl, g, W: 0, H: 0, paused: false };
+  CUR = E;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { const r = stage.getBoundingClientRect(); E.W = r.width; E.H = r.height; canvas.width = E.W * dpr; canvas.height = E.H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size();
+  const onRes = () => { size(); if (game && game.resize) game.resize(); };
+  window.addEventListener('resize', onRes); E.cleanup.push(() => window.removeEventListener('resize', onRes));
+  E.after = (ms, f) => { const t = setTimeout(() => { if (E.alive && CUR === E) f(); }, ms); E.cleanup.push(() => clearTimeout(t)); return t; };
+  E.on = (el, ev, f, opt) => { el.addEventListener(ev, f, opt); E.cleanup.push(() => el.removeEventListener(ev, f, opt)); };
+  E.sound = SND.play;
+  E.hudUpd = () => {
+    const sc = hud.querySelector('.sc'); sc.textContent = E.score; sc.classList.remove('pump'); void sc.offsetWidth; sc.classList.add('pump');
+    hud.querySelector('.hearts').textContent = g.noLives ? (E.timeLeft != null ? '⏱ ' + Math.ceil(E.timeLeft) : '') : '❤️'.repeat(Math.max(0, E.lives)) + '🤍'.repeat(Math.max(0, E.maxLives - E.lives)) + (E.shield ? ' 🛡️' : '');
+    hud.querySelector('.hearts').hidden = g.noLives && E.timeLeft == null;
+    const m = E.mult(), cb = hud.querySelector('.combo'); cb.hidden = m < 2; cb.textContent = '🔥 Combo x' + m;
+    hud.querySelector('.lv').textContent = 'Lv ' + E.level;
+    const pw = hud.querySelector('.pw'); pw.hidden = !E.power; if (E.power) pw.textContent = E.power + ' ' + Math.ceil(E.powerT);
+  };
+  E.mult = () => E.combo >= 10 ? 4 : E.combo >= 6 ? 3 : E.combo >= 3 ? 2 : 1;
+  E.burst = (x, y, col, n = 18, sp = 220) => { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (.3 + Math.random()); E.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: .7 + Math.random() * .4, col: Array.isArray(col) ? pick(col) : col, r: 3 + Math.random() * 4 }); } };
+  E.float = (x, y, txt, col = '#ffe259', size = 22) => E.floats.push({ x, y, txt, col, size, life: 1 });
+  E.shake = (a = 10) => { E.shakeA = a; E.shakeT = .35; };
+  E.good = (base = 10, x = E.W / 2, y = E.H / 2, msg) => {
+    if (!E.alive) return 0;
+    E.combo++; const m = E.mult(), pts = base * m; E.score += pts;
+    if (E.combo === 3 || E.combo === 6 || E.combo === 10) { E.float(E.W / 2, E.H * .42, `COMBO x${m}!`, '#ff8a00', 30); SND.play('power'); }
+    if (E.combo === 10) badge('serie10', 'Zehn am Stück');
+    E.float(x, y - 10, (msg ? msg + ' ' : '') + '+' + pts, '#ffe259'); E.burst(x, y, ['#ffe259', '#5ee35e', '#ff6fd8', '#4facfe'], 16);
+    SND.play('coin'); E.hudUpd(); return pts;
+  };
+  E.bad = (msg, fix, x = E.W / 2, y = E.H / 2) => {
+    if (!E.alive) return true;
+    E.combo = 0; if (fix) E.mistakes.push(fix);
+    E.flashT = .35; E.flashC = 'rgba(255,40,60,.35)'; E.shake(12);
+    if (msg) E.float(x, y, msg, '#ff5f6d', 22);
+    if (g.noLives) { SND.play('bad'); E.hudUpd(); return true; }
+    if (E.shield) { E.shield = 0; E.float(x, y + 28, '🛡️ Schild hält!', '#00c6ff', 20); SND.play('power'); E.hudUpd(); return true; }
+    E.lives--; SND.play('bad'); E.hudUpd();
+    if (E.lives <= 0) { E.after(700, () => E.end()); return false; }
+    return true;
+  };
+  E.add = p => { E.score += p; E.hudUpd(); };
+  E.levelUp = (txt) => { E.level++; E.float(E.W / 2, E.H * .35, txt || `LEVEL ${E.level}!`, '#5ee35e', 34); SND.play('level'); E.hudUpd(); };
+  E.setPower = (name, sec) => { E.power = name; E.powerT = sec; SND.play('power'); E.hudUpd(); };
+  E.banner = (html, key) => {
+    let b = layer.querySelector('.ax-banner'); if (!b) { b = h('div', 'ax-banner'); layer.appendChild(b); }
+    b.innerHTML = (key ? `<span class="k">${key}</span>` : '') + html; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    return b;
+  };
+  E.bannerH = () => { const b = layer.querySelector('.ax-banner'); return b ? b.offsetTop + b.offsetHeight + 6 : 46; };
+  E.btn = (lab, cls, f, click) => { const b = h('button', cls || '', lab); b.type = 'button'; if (click) b.onclick = () => { if (E.alive) f(b); }; else b.onpointerdown = e => { e.preventDefault(); if (E.alive) f(b); }; ctrl.appendChild(b); return b; };
+  E.end = (o = {}) => {
+    if (!E.alive) return; E.alive = false;
+    const sc = E.score, old = PL.hs[g.id] || 0, rec = sc > old;
+    if (rec) PL.hs[g.id] = sc;
+    badge('erstes', 'Erstes Spiel'); if (sc >= g.gold) badge('gold_' + g.id, 'Gold: ' + g.name);
+    persist();
+    const xp = Math.round(sc / (g.xpDiv || 2)) + (o.xp || 0), st = stars(g, sc);
+    const fixes = [...new Set(E.mistakes)].slice(-4);
+    SND.play(st >= 2 || o.win ? 'win' : 'lose');
+    ctrl.innerHTML = '';
+    const ov = h('div', 'ax-ov', `<h3>${o.title || (E.lives <= 0 && !g.noLives ? 'GAME OVER' : 'GESCHAFFT!')}</h3>
+      <div class="ax-stars">${[0, 1, 2].map(i => `<span class="${i < st ? '' : 'off'}" style="animation-delay:${.2 + i * .25}s">⭐</span>`).join('')}</div>
+      <div class="ax-score">${sc}</div>${rec && sc > 0 ? '<span class="ax-rec">🎉 NEUER REKORD!</span>' : `<p class="sub">Rekord: ${old}</p>`}
+      <p class="sub">+${xp} XP · ⭐⭐⭐ ab ${g.gold}</p>${o.text ? `<p>${o.text}</p>` : ''}
+      ${fixes.length ? `<div class="ax-fix"><b>Merk dir:</b>${fixes.map(f => `<div>• ${f}</div>`).join('')}</div>` : ''}
+      <div class="ax-row"><button type="button" class="ax-play again" style="font-size:18px;padding:12px 26px">↻ Nochmal</button><button type="button" class="ax-btn2 hall2">Spielhalle</button></div>`);
+    stage.appendChild(ov);
+    ov.querySelector('.again').onclick = () => { ov.remove(); countdown(g, ar); };
+    ov.querySelector('.hall2').onclick = closeGame;
+    if ((rec && sc > 0) || st === 3) confetti(60);
+    addXP(xp);
+  };
+  // Eingabe
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let sw = null;
+  E.on(canvas, 'pointerdown', e => { e.preventDefault(); const [x, y] = pos(e); sw = { x, y, t: performance.now() }; if (game.down) game.down(x, y); });
+  E.on(canvas, 'pointermove', e => { const [x, y] = pos(e); if (game.move) game.move(x, y, e.buttons || e.pointerType === 'touch'); });
+  E.on(canvas, 'pointerup', e => {
+    const [x, y] = pos(e); if (game.up) game.up(x, y);
+    if (sw && game.swipe) { const dx = x - sw.x, dy = y - sw.y; if (Math.hypot(dx, dy) > 30 && performance.now() - sw.t < 600) game.swipe(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u'), dx, dy, sw); }
+    sw = null;
+  });
+  E.on(document, 'keydown', e => { if (game.key && E.alive) { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault(); game.key(e.key); } });
+  const vis = () => { E.paused = document.hidden; }; E.on(document, 'visibilitychange', vis);
+
+  const game = g.make(E);
+  E.hudUpd();
+  let last = performance.now();
+  const frame = now => {
+    if (!E.alive && E.endFrames == null) E.endFrames = 30;
+    if (CUR !== E || (E.endFrames != null && E.endFrames-- <= 0)) return;
+    let dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (E.paused) dt = 0;
+    if (E.alive) {
+      E.t += dt;
+      if (E.power) { E.powerT -= dt; if (E.powerT <= 0) { E.power = null; E.hudUpd(); } }
+      if (E.timeLeft != null) { const before = Math.ceil(E.timeLeft); E.timeLeft -= dt; if (Math.ceil(E.timeLeft) !== before) { E.hudUpd(); if (E.timeLeft <= 5 && E.timeLeft > 0) SND.play('tick'); } if (E.timeLeft <= 0) { E.timeLeft = 0; E.end(); } }
+      game.update(dt);
+    }
+    c.save();
+    if (E.shakeT > 0) { E.shakeT -= dt; const a = E.shakeA * (E.shakeT / .35); c.translate((Math.random() - .5) * a, (Math.random() - .5) * a); }
+    game.draw(c);
+    E.parts = E.parts.filter(p => (p.life -= dt) > 0);
+    E.parts.forEach(p => { p.vy += 500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; c.globalAlpha = Math.min(1, p.life * 1.5); c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); });
+    c.globalAlpha = 1;
+    E.floats = E.floats.filter(f => (f.life -= dt * .9) > 0);
+    E.floats.forEach(f => { f.y -= 50 * dt; c.globalAlpha = Math.min(1, f.life * 2); c.font = FONT(f.size, 900); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 5; c.strokeStyle = 'rgba(40,10,60,.85)'; c.strokeText(f.txt, f.x, f.y); c.fillStyle = f.col; c.fillText(f.txt, f.x, f.y); });
+    c.globalAlpha = 1;
+    if (E.flashT > 0) { E.flashT -= dt; c.fillStyle = E.flashC; c.globalAlpha = clamp(E.flashT / .35, 0, 1); c.fillRect(-20, -20, E.W + 40, E.H + 40); c.globalAlpha = 1; }
+    c.restore();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------- VERS-INVADERS (eigenständig im Rahmen)
+function openFrame(g, ar) {
+  ar.innerHTML = `<div class="ax-arena"><div class="ax-top"><button type="button" class="ax-rbtn back">← Halle</button><span class="ttl">${g.ic} ${g.name}</span></div>
+    <iframe class="ax-frame" title="${g.name}" style="width:100%;border:0;border-radius:18px;display:block;background:#0b0b16;min-height:640px"></iframe></div>`;
+  ar.querySelector('.back').onclick = closeGame;
+  const f = ar.querySelector('iframe');
+  f.srcdoc = INVADERS_HTML;
+  f.onload = () => {
+    const d = f.contentDocument; if (!d) return;
+    const fit = () => { f.style.height = Math.max(640, d.documentElement.scrollHeight) + 'px'; };
+    fit(); try { new ResizeObserver(fit).observe(d.body); } catch (e) { setInterval(fit, 800); }
+  };
+  ar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.setHS = (id, sc) => { if (sc > (PL.hs[id] || 0)) { PL.hs[id] = sc; persist(); } if (sc >= 1500) badge('gold_invaders', 'Gold: Vers-Invaders'); };
+// ---------------------------------------------------------------- URKUNDE
+function urkunde() {
+  const lv = LEVELS[lvlIdx(PL.xp)][1];
+  const top = GAMES.filter(g => PL.hs[g.id]).sort((a, b) => PL.hs[b.id] - PL.hs[a.id]).slice(0, 3);
+  const m = h('div', 'modal', `<div class="urk"><div style="font-size:40px">🏅</div><h2>Urkunde</h2><p>Deutsch Klasse 10 · Elsenztalschule Bammental</p>
+    <input type="text" placeholder="Dein Name" aria-label="Name" value="${escS(PL.name || '')}">
+    <p>hat in der Lyrik-Spielhalle <b>${PL.xp} XP</b> gesammelt und das Level</p><h2>${escS(lv)}</h2><p>erreicht.</p>
+    <div class="badges">${Object.values(PL.badges).map(b => `<span>${escS(b)}</span>`).join('') || '<span>noch keine Abzeichen</span>'}</div>
+    ${top.length ? `<p class="muted">Beste Spiele: ${top.map(g => `${g.name} (${PL.hs[g.id]})`).join(' · ')}</p>` : ''}
+    <p class="muted">${new Date().toLocaleDateString('de-DE')}</p>
+    <div class="row" style="justify-content:center"><button class="btn primary pr" type="button">Drucken</button><button class="btn ghost cl" type="button">Schließen</button></div></div>`);
+  document.body.appendChild(m);
+  m.querySelector('input').oninput = e => { PL.name = e.target.value; persist(); };
+  m.querySelector('.pr').onclick = () => window.print();
+  m.querySelector('.cl').onclick = () => m.remove();
+  m.onclick = e => { if (e.target === m) m.remove(); };
+}
+function resetProfil() { if (confirm('Alle Punkte, Rekorde und Abzeichen auf diesem Gerät löschen?')) { PL = { xp: 0, hs: {}, badges: {}, name: '' }; persist(); renderProfile(); renderHall(); } }
+
+window.PANTHER = [["Sein Blick ist vom Vorübergehn der Stäbe", "so müd geworden, daß er nichts mehr hält.", "Ihm ist, als ob es tausend Stäbe gäbe", "und hinter tausend Stäben keine Welt."], ["Der weiche Gang geschmeidig starker Schritte,", "der sich im allerkleinsten Kreise dreht,", "ist wie ein Tanz von Kraft um eine Mitte,", "in der betäubt ein großer Wille steht."], ["Nur manchmal schiebt der Vorhang der Pupille", "sich lautlos auf –. Dann geht ein Bild hinein,", "geht durch der Glieder angespannte Stille –", "und hört im Herzen auf zu sein."]];
+renderProfile(); renderHall();
+document.getElementById('urk-btn').onclick = urkunde;
+
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== 'pane-' + b.dataset.pane);
+  if (b.dataset.pane !== 'sh' && typeof CUR !== 'undefined' && CUR) closeGame();
 });
 </script>
 </body>
